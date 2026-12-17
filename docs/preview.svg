@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="200" viewBox="0 0 640 200">
+  <rect width="640" height="200" rx="12" fill="#f4f8f5"/>
+  <g fill="none" stroke="#2f6f4f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M60 36h70l30 30v98H60z"/>
+    <path d="M130 36v30h30"/>
+    <path d="M84 112l18 18 34-40"/>
+  </g>
+  <text x="200" y="98" font-family="Microsoft YaHei, sans-serif" font-size="34" fill="#1f4d37">优先审查评判技能</text>
+  <text x="200" y="140" font-family="Microsoft YaHei, sans-serif" font-size="18" fill="#4b6b5a">2026 办法 · 三表匹配 · 证据分级</text>
+</svg>

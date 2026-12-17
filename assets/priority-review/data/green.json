@@ -1,0 +1,2697 @@
+{
+ "source": "绿色技术专利分类体系",
+ "ipc_base": "IPC 2023",
+ "entries": [
+  {
+   "code": "1",
+   "name": "化石能源降碳",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 4
+  },
+  {
+   "code": "1.1",
+   "name": "煤炭清洁高效利用",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 4
+  },
+  {
+   "code": "1.1.1",
+   "name": "煤炭低碳开采",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 4
+  },
+  {
+   "code": "1.1.1.1",
+   "name": "保水开采技术",
+   "ipc": "E02D17/20,E02D19/06；E21C41/16,E21F15/00,E21F17/00",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "E02D17/20,E02D19/06；E21C41/16,E21F15/00,E21F17/00"
+    }
+   ],
+   "keywords": "(煤 OR COAL) (2N) (采 OR 矿 OR 井 OR EXCAVAT* OR MINE OR MINING OR PRODUCTING)",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(E02D17/20 OR E02D19/06) AND TIABC=((煤 OR COAL) (2N) (采 OR 矿 OR 井 OR EXCAVAT* OR MINE OR MINING OR PRODUCTING)))",
+   "page": 4,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "1.1.1.2",
+   "name": "褐煤开采",
+   "ipc": "E21C41/18,E21C41/28,E21C47/02",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "E21C41/18,E21C41/28,E21C47/02"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND IPCM-LOW=(E21C41/18 OR E21C41/28 OR E21C47/02)",
+   "page": 4,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "1.1.1.3",
+   "name": "资源综合利用技术",
+   "ipc": "B01D21/01,C02F1/48,C02F1/52,C02F9/00；C02F103/10,E21B21/01,E21F5/00,E21F7/00",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "B01D21/01,C02F1/48,C02F1/52,C02F9/00；C02F103/10,E21B21/01,E21F5/00,E21F7/00"
+    }
+   ],
+   "keywords": "(煤 OR COAL) (2N) (采 OR 矿 OR 井 OR EXCAVAT* OR MINE OR MINING OR PRODUCTING)",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(B01D21/01 OR C02F1/48 OR C02F1/52 OR C02F9/00) AND TIABC=((煤 OR COAL) (2N) (采 OR 矿 OR 井 OR EXCAVAT* OR MINE OR MINING OR PRODUCTING)))",
+   "page": 4,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "1.1.1.4",
+   "name": "地下气化技术",
+   "ipc": "E21B43/295；E21C41/16",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "E21B43/295；E21C41/16"
+    }
+   ],
+   "keywords": "煤 OR COAL",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=E21B43/295 AND TIABC=(煤 OR COAL))",
+   "page": 4,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "1.1.1.5",
+   "name": "井下处理技术",
+   "ipc": "部分涉及：E21B43/24,E21F15/00",
+   "segments": [],
+   "keywords": "煤 OR COAL",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(E21B43/24 OR E21F15/00) AND TIABC=(煤 OR COAL))",
+   "page": 4
+  },
+  {
+   "code": "1.1.1.6",
+   "name": "智能控制技术",
+   "ipc": "E21B21/08,E21B44/00,E21F17/18",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "E21B21/08,E21B44/00,E21F17/18"
+    }
+   ],
+   "keywords": "煤 OR COAL",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(E21B21/08 OR E21B44/00 OR E21F17/18) AND TIABC=(煤 OR COAL))",
+   "page": 5,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "1.1.1.7",
+   "name": "先进绿色选煤技术",
+   "ipc": "B03,B07B,B07C5/00；B03B13/00,B07B13/04",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "B03,B07B,B07C5/00；B03B13/00,B07B13/04"
+    }
+   ],
+   "keywords": "(煤 OR COAL) AND (控制 OR 监控 OR 智能 OR CONTROL* OR INTELLIGENT*)",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(B03 OR B07B OR B07C5/00) AND TIABC=((煤 OR COAL) AND (控制 OR 监控 OR 智能 OR CONTROL* OR INTELLIGENT*)))",
+   "page": 5,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "1.1.1.8",
+   "name": "水源热泵技术",
+   "ipc": "F24D3/18,F24D12/02,F24H4/00,F25B30/06",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "F24D3/18,F24D12/02,F24H4/00,F25B30/06"
+    }
+   ],
+   "keywords": "(煤 OR COAL) (2N) (采 OR 矿 OR 井 OR EXCAVAT* OR MINE OR MINING OR PRODUCTING)",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(F24D3/18 OR F24D12/02 OR F24H4/00 OR F25B30/06) AND TIABC=((煤 OR COAL) (2N) (采 OR 矿 OR 井 OR EXCAVAT* OR MINE OR MINING OR PRODUCTING)))",
+   "page": 5,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "1.1.1.9",
+   "name": "设备节能改造技术",
+   "ipc": "E21B43/12,E21B43/16,E21B43/25,E21C25/00,E21C27/00,E21C29/00,E21C31/00,E21C35/00,E21C37/00,E21C39/00,E21F1/00,E21F13/00,E21F17/00",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "E21B43/12,E21B43/16,E21B43/25,E21C25/00,E21C27/00,E21C29/00,E21C31/00,E21C35/00,E21C37/00,E21C39/00,E21F1/00,E21F13/00,E21F17/00"
+    }
+   ],
+   "keywords": "((煤 OR COAL) (2N) (采 OR 矿 OR 井 OR EXCAVAT* OR MINE OR MINING OR PRODUCTING)) AND (节能 OR 节碳 OR 节约 OR 绿色 OR 低碳 OR SAV* OR ENERGY OR ECONOMIZ* OR RETRENCH* OR RECYCL* OR CLEAN* OR SUBSTITUT* OR ALTERNATIVE OR GREEN OR",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(E21B43/12 OR E21B43/16 OR E21B43/25 OR E21C25/00 OR E21C27/00 OR E21C29/00 OR E21C31/00 OR E21C35/00 OR E21C37/00 OR E21C39/00 OR E21F1/00 OR E21F13/00 OR E21F17/00) AND TIABC=(((煤 OR COAL) (2N) (采 OR 矿 OR 井 OR EXCAVAT* OR MINE OR MINING OR PRODUCTING)) AND (节能 OR 节碳 OR 节约 OR 绿色 OR 低碳 OR SAV* OR ENERGY OR ECONOMIZ* OR RETRENCH* OR RECYCL* OR CLEAN* OR SUBSTITUT* OR",
+   "page": 5,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "1.1.2",
+   "name": "煤炭发电",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 5
+  },
+  {
+   "code": "1.1.2.1",
+   "name": "整体煤气化联合循环发电系统",
+   "ipc": "F01D15/10,F01K23/02,F02C6/00",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "F01D15/10,F01K23/02,F02C6/00"
+    }
+   ],
+   "keywords": "整体气化联合循环 OR 联 合循环发电 OR IGCC OR (INTEGRATED GASIFICATION COMBINED CYCLE) OR ((COMBINED CYCLE) (2N) (POWER OR GENERATION))",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(F01D15/10 OR F01K23/02 OR F02C6/00) AND TIABC=(整体 气化联合循环 OR 联合循环发电 OR IGCC OR (INTEGRATED GASIFICATION COMBINED CYCLE) OR ((COMBINED CYCLE) (2N) (POWER OR GENERATION))))",
+   "page": 5,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "1.1.2.2",
+   "name": "超临界发电技术",
+   "ipc": "F01K7/32,F22B3/08,F22B35/12；F01K25/10",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "F01K7/32,F22B3/08,F22B35/12"
+    },
+    {
+     "scope": "部分涉及",
+     "ipc": "F01K25/10"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND IPCM-LOW=(F01K7/32 OR F22B3/08 OR F22B35/12)",
+   "page": 5,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "1.1.2.3",
+   "name": "热电联产",
+   "ipc": "F01K9/00,F01K13/00,F01K17/00,F01K19/00,F02G5/02,F25B27/02",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "F01K9/00,F01K13/00,F01K17/00,F01K19/00,F02G5/02,F25B27/02"
+    }
+   ],
+   "keywords": "热电联产 OR 热电联供 OR 多联产 OR 多联供 OR COGENERATION OR",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(F01K9/00 OR F01K13/00 OR F01K17/00 OR F01K19/00 OR F02G5/02 OR F25B27/02) AND TIABC=(热电联",
+   "page": 5,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "1.1.2.4",
+   "name": "分布式发电",
+   "ipc": "H02J3/38",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "H02J3/38"
+    }
+   ],
+   "keywords": "节能 OR 节碳 OR 节约 OR 减排 OR 减碳 OR 绿色 OR 低碳 OR SAV* OR ENERGY OR ECONOMIZ* OR RETRENCH* OR RECYCL* OR CLEAN* OR SUBSTITUT* OR ALTERNATIVE OR GREEN OR ((LOW* OR REDUC*) (2N) CARBON)",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=H02J3/38 AND TIABC=(节能 OR 节碳 OR 节约 OR 减排 OR 减碳 OR 绿色 OR 低碳 OR SAV* OR ENERGY OR ECONOMIZ* OR RETRENCH* OR RECYCL* OR CLEAN* OR SUBSTITUT* OR ALTERNATIVE OR GREEN OR ((LOW* OR REDUC*) (2N) CARBON)))",
+   "page": 5,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "1.1.3",
+   "name": "工业用煤",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 5
+  },
+  {
+   "code": "1.1.3.1",
+   "name": "煤粉制备技术",
+   "ipc": "F23K1/00；C10J3/00,C10L5/02,C10L9/00,C10L10/00",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "F23K1/00；C10J3/00,C10L5/02,C10L9/00,C10L10/00"
+    }
+   ],
+   "keywords": "节能 OR 节碳 OR 节约 OR 减排 OR 减碳 OR 绿色 OR 低碳 OR SAV* OR ENERGY OR ECONOMIZ* OR RETRENCH* OR RECYCL* OR CLEAN* OR SUBSTITUT* OR ALTERNATIVE OR GREEN OR ((LOW* OR REDUC*) (2N) CARBON)",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=F23K1/00 AND TIABC=(节能 OR 节碳 OR 节约 OR 减排 OR 减碳 OR 绿色 OR 低碳 OR SAV* OR ENERGY OR ECONOMIZ* OR RETRENCH* OR RECYCL* OR CLEAN* OR SUBSTITUT* OR ALTERNATIVE OR GREEN OR ((LOW* OR REDUC*) (2N) CARBON)))",
+   "page": 5,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "1.1.3.2",
+   "name": "高效燃烧技术",
+   "ipc": "F02B45/02；F23D14/26,F23D14/32,F23D14/58,F23D14/66,F23D23/00,F23L7/00,F23L15/00,F23R3/28,F24V30/00,F27B1/26,F27B1/28,F27B3/28,F27B5/18,F27B7/42,F27B9/40,F27B13/14,F27B14/20,F27D19/00,F27D21/00；F23B10/00,F23B70/00,F23C6/00,F23K3/00,F23N,F23R",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "F02B45/02"
+    },
+    {
+     "scope": "部分涉及",
+     "ipc": "F23D14/26,F23D14/32,F23D14/58,F23D14/66,F23D23/00,F23L7/00,F23L15/00,F23R3/28,F24V30/00,F27B1/26,F27B1/28,F27B3/28,F27B5/18,F27B7/42,F27B9/40,F27B13/14,F27B14/20,F27D19/00,F27D21/00；F23B10/00,F23B70/00,F23C6/00,F23K3/00,F23N,F23R"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND IPCM-LOW=F02B45/02",
+   "page": 5,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "1.1.3.3",
+   "name": "干熄焦技术",
+   "ipc": "C10B53/04；C10B21/00,C10B39/00,C10B41/00,C10B47/00,C10B49/00,C10B55/00,C10B57/00",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "C10B53/04"
+    },
+    {
+     "scope": "部分涉及",
+     "ipc": "C10B21/00,C10B39/00,C10B41/00,C10B47/00,C10B49/00,C10B55/00,C10B57/00"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND IPCM-LOW=C10B53/04",
+   "page": 6,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "1.1.3.4",
+   "name": "烟气处理技术",
+   "ipc": "B01D53/00,F23J15/02；C21C5/38",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "B01D53/00,F23J15/02；C21C5/38"
+    }
+   ],
+   "keywords": "煤 OR COAL",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(B01D53/00 OR F23J15/02) AND TIABC=(煤 OR COAL))",
+   "page": 6,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "1.1.3.5",
+   "name": "工业炉节能改造",
+   "ipc": "C21B13/00,C22B1/16,C22B15/02,C22B15/04,C22B15/06,F23C9/00,F23C99/00,F25B27/02,F25B29/00",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "C21B13/00,C22B1/16,C22B15/02,C22B15/04,C22B15/06,F23C9/00,F23C99/00,F25B27/02,F25B29/00"
+    }
+   ],
+   "keywords": "节能 OR 节碳 OR 节约 OR 减排 OR 减碳 OR 绿色 OR 低碳 OR SAV* OR ENERGY OR ECONOMIZ* OR RETRENCH* OR RECYCL* OR CLEAN* OR SUBSTITUT* OR ALTERNATIVE OR GREEN OR ((LOW* OR REDUC*) (2N) CARBON)",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(C21B13/00 OR C22B1/16 OR C22B15/02 OR C22B15/04 OR C22B15/06 OR F23C9/00 OR F23C99/00 OR F25B27/02 OR F25B29/00) AND TIABC=(节能 OR 节碳 OR 节约 OR 减排 OR 减碳 OR 绿色 OR 低碳 OR SAV* OR ENERGY OR ECONOMIZ* OR RETRENCH* OR RECYCL* OR CLEAN* OR SUBSTITUT* OR ALTERNATIVE OR GREEN OR ((LOW* OR REDUC*) (2N) CARBON)))",
+   "page": 6,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "1.1.4",
+   "name": "煤化工（气化，液化和焦化）",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 6
+  },
+  {
+   "code": "1.1.4.1",
+   "name": "煤制燃料",
+   "ipc": "C10L1/00",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "C10L1/00"
+    }
+   ],
+   "keywords": "(煤 OR COAL) AND (节能 OR 节碳 OR 节约 OR 绿色 OR 低碳 OR 减排 OR 减碳 OR SAV* OR ENERGY OR ECONOMIZ* OR RETRENCH* OR RECYCL* OR CLEAN* OR",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=C10L1/00 AND TIABC=((煤 OR COAL) AND (节能 OR 节碳 OR 节约 OR 绿色 OR 低碳 OR 减排 OR 减碳 OR SAV* OR ENERGY OR ECONOMIZ* OR RETRENCH* OR RECYCL* OR CLEAN* OR SUBSTITUT* OR ALTERNATIVE OR GREEN OR ((DECREAS* OR LOW*",
+   "page": 6,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "1.1.4.2",
+   "name": "煤制化学品（包括煤制甲醇，煤制烯烃，煤制芳烃）",
+   "ipc": "C07C2/06,C07C2/40,C07C2/44,C07C2/54,C07C2/74,C07C11/02,C07C11/12,C07C11/21,C07C15/00,C07C25/00,C07C31/04,C10G1/00,C10G45/00,C10G47/00,C10G49/00,C10G65/00,C10G67/00,C10G69/00；C07C",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "C07C2/06,C07C2/40,C07C2/44,C07C2/54,C07C2/74,C07C11/02,C07C11/12,C07C11/21,C07C15/00,C07C25/00,C07C31/04,C10G1/00,C10G45/00,C10G47/00,C10G49/00,C10G65/00,C10G67/00,C10G69/00；C07C"
+    }
+   ],
+   "keywords": "煤 OR COAL",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(C07C2/06 OR C07C2/40 OR C07C2/44 OR C07C2/54 OR C07C2/74 OR C07C11/02 OR C07C11/12 OR C07C11/21 OR C07C15/00 OR C07C25/00 OR C07C31/04 OR C10G1/00 OR C10G45/00 OR C10G47/00 OR C10G49/00 OR C10G65/00 OR C10G67/00 OR C10G69/00) AND TIABC=(煤 OR COAL))",
+   "page": 6,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "1.1.4.3",
+   "name": "煤气化",
+   "ipc": "C10B,C10J3/00,C10L3/00",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "C10B,C10J3/00,C10L3/00"
+    }
+   ],
+   "keywords": "",
+   "search_expr": "C10B,C10J3/00,C10L3/ 00",
+   "page": 6,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "1.2",
+   "name": "石油及天然气清洁化",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 6
+  },
+  {
+   "code": "1.2.1",
+   "name": "石油低碳开采",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 6
+  },
+  {
+   "code": "1.2.1.1",
+   "name": "油田高效开采技术",
+   "ipc": "E21B43/12,E21B43/16,E21B43/25,E21B43/34",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "E21B43/12,E21B43/16,E21B43/25,E21B43/34"
+    }
+   ],
+   "keywords": "",
+   "search_expr": "E21B43/12,E21B43/16, E21B43/25,E21B43/34",
+   "page": 6,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "1.2.1.2",
+   "name": "CO驱油技术2",
+   "ipc": "C09K8/00；E21B43/16；E21B43/22",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "C09K8/00；E21B43/16；E21B43/22"
+    }
+   ],
+   "keywords": "",
+   "search_expr": "C09K8/00",
+   "page": 6,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "1.2.1.3",
+   "name": "瓦斯利用技术",
+   "ipc": "E21F7/00",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "E21F7/00"
+    }
+   ],
+   "keywords": "石油 OR 原油 OR 页岩油 OR 油页岩 OR 油井 OR PETROLEUM OR PETRO CRUDE OR OIL OR (SHALE (1N) OIL)",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=E21F7/00 AND TIABC=(石油 OR 原油 OR 页岩油 OR 油页 岩 OR 油井 OR PETROLEUM OR PETRO CRUDE OR OIL OR (SHALE (2N) OIL)))",
+   "page": 6,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "1.2.1.4",
+   "name": "智能控制技术",
+   "ipc": "E21B43/00；E21B43/00",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "E21B43/00；E21B43/00"
+    }
+   ],
+   "keywords": "控制 OR 监控 OR CONTROL*",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPC-LOW=E21B43/00 AND TIABC=(石油 OR 原油 OR 页岩油 OR 油页 岩 OR 油井 OR PETROLEUM OR PETRO CRUDE OR OIL OR (SHALE (2N) OIL)) AND TIAB=(控制 OR 监控 OR 检测 OR 监测 OR DETECT* OR CONTROL* ))",
+   "page": 6,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "1.2.1.5",
+   "name": "其他低碳开采技术",
+   "ipc": "E21B",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "E21B"
+    }
+   ],
+   "keywords": "(石油 OR 原油 OR 页岩油 OR 油页岩 OR 油井 OR PETROLEUM OR PETRO CRUDE OR OIL OR (SHALE (1N) OIL)) (3N) (开采 OR 采油 OR EXPLOIT* OR MINING OR DRIV* OR DISPLAC*) AND (节能 OR 节碳 OR 节约 OR 减排 OR 减碳 OR 绿色 OR 低碳 OR SAV* OR ENERGY OR ECONOMIZ* OR RETRENCH* OR RECYCL* OR CLEAN* OR SUBSTITUT* OR ALTERNATIVE OR GREEN OR ((LOW* OR REDUC*) (2N) CARBON))",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=E21B AND TIABC=((石油 OR 原油 OR 页岩油 OR 油页岩 OR 油井 OR PETROLEUM OR PETRO OR CRUDE OR OIL OR (SHALE (2N) OIL)) AND (开采 OR 采油 OR EXPLOIT* OR MINING OR DRIV* OR DISPLAC*) AND (节能 OR 节碳 OR 节约 OR 减排 OR 减碳 OR 绿色 OR 低碳 OR SAV* OR ENERGY OR ECONOMIZ* OR RETRENCH* OR RECYCL* OR CLEAN* OR SUBSTITUT* OR ALTERNATIVE OR GREEN OR ((LOW* OR REDUC*) (2N) CARBON))))",
+   "page": 6,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "1.2.2",
+   "name": "清洁石油化工及转化",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 7
+  },
+  {
+   "code": "1.2.2.1",
+   "name": "加氢技术",
+   "ipc": "C10G1/06,C10G45/00,C10G47/00,C10G49/00,C10G65/00,C10G67/00,C10G69/00；；C07C7/163",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "C10G1/06,C10G45/00,C10G47/00,C10G49/00,C10G65/00,C10G67/00,C10G69/00；"
+    },
+    {
+     "scope": "部分涉及",
+     "ipc": "C07C7/163"
+    }
+   ],
+   "keywords": "石油 OR PETROLEUM OR 原 油 OR CRUDE OR OIL",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=C07C7/163 AND TIABC=(石油 OR PETROLEUM OR 原油 OR CRUDE OR OIL))",
+   "page": 7,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "1.2.2.2",
+   "name": "炼化制氢",
+   "ipc": "C01B3/00(NOT:C01B3/04)",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "C01B3/00(NOT:C01B3/04)"
+    }
+   ],
+   "keywords": "石油 OR PETROLEUM OR 原 油 OR CRUDE OR OIL",
+   "search_expr": "PDY=[2016 TO 2025] AND ((IPCM-LOW=C01B3/00 NOT IPCM-LOW=C01B3/04) AND TIABC=(石油 OR PETROLEUM OR 原油 OR CRUDE OR OIL))",
+   "page": 7,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "1.2.2.3",
+   "name": "先进炼油技术（包括组分炼油，分子炼油）",
+   "ipc": "C10G11/05,C10G11/14；C07C7/04,C07C11/02,F25J3/02；C10",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "C10G11/05,C10G11/14"
+    },
+    {
+     "scope": "部分涉及",
+     "ipc": "C07C7/04,C07C11/02,F25J3/02；C10"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND IPCM-LOW=(C10G11/05 OR C10G11/14)",
+   "page": 7,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "1.2.3",
+   "name": "天然气开采与转化",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 7
+  },
+  {
+   "code": "1.2.3.1",
+   "name": "天然气低碳开采技术",
+   "ipc": "E21B43/12,E21B43/14,E21B43/16,E21B43/25,E21B43/34,E21F7/00,E21F17/18；E21",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "E21B43/12,E21B43/14,E21B43/16,E21B43/25,E21B43/34,E21F7/00,E21F17/18；E21"
+    }
+   ],
+   "keywords": "天然气 OR 甲烷 OR 页岩 气 OR (NATURAL (1W) GAS) OR (SHALE (1W) GAS)",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(E21B43/12 OR E21B43/14 OR E21B43/16 OR E21B43/25 OR E21B43/34 OR E21F7/00 OR E21F17/18) AND TIABC=(天然气 OR 甲烷 OR 页岩气 OR (NATURAL (1W) GAS) OR (SHALE (1W) GAS)))",
+   "page": 7,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "1.2.3.2",
+   "name": "天然气制液体燃料",
+   "ipc": "C01B3/32,C07C2/00,C07C7/00,C07C11/02,C07C11/24,C07C29/151",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "C01B3/32,C07C2/00,C07C7/00,C07C11/02,C07C11/24,C07C29/151"
+    }
+   ],
+   "keywords": "天然气 OR 甲烷 OR 页岩 气 OR (NATURAL (1W) GAS) OR (SHALE (1W) GAS)",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(C01B3/32 OR C07C2/00 OR C07C7/00 OR C07C11/0 OR C07C11/24 OR C07C29/151) AND TIABC=(天然气 OR 甲烷 OR 页岩气 OR (NATURAL (1W) GAS) OR (SHALE (1W) GAS)))",
+   "page": 7,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "1.2.3.3",
+   "name": "天然气制甲醇",
+   "ipc": "C07C31/04；C10L3/06",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "C07C31/04；C10L3/06"
+    }
+   ],
+   "keywords": "天然气 OR 甲烷 OR 页岩 气 OR (NATURAL (1W) GAS) OR (SHALE (1W) GAS)",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=C07C31/04 AND TIABC=(天然气 OR 甲烷 OR 页岩气 OR (NATURAL (1W) GAS) OR (SHALE (1W) GAS)))",
+   "page": 7,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "2",
+   "name": "清洁能源",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 7
+  },
+  {
+   "code": "2.1",
+   "name": "水能",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 7
+  },
+  {
+   "code": "2.1.1",
+   "name": "水力发电",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 7
+  },
+  {
+   "code": "2.1.1.1",
+   "name": "流体发动机",
+   "ipc": "F03B1/00,F03B3/00,F03B13/00(NOT:F03B13/02ORF03B13/04ORF03B13/12),F03B15/00,H02P101/10；H02K",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "F03B1/00,F03B3/00,F03B13/00(NOT:F03B13/02ORF03B13/04ORF03B13/12),F03B15/00,H02P101/10"
+    },
+    {
+     "scope": "部分涉及",
+     "ipc": "H02K"
+    }
+   ],
+   "keywords": "水力 OR 水轮 OR (WATER (3W) POWER) OR (WATER (3W) WHEEL*)",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(H02K) AND TIABC=(水力 OR 水轮 OR (WATER (3W) POWER) OR (WATER (3W) WHEEL*)))",
+   "page": 7,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "2.1.1.2",
+   "name": "水力发电站",
+   "ipc": "E02B9/00(NOT:E02B9/08)",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "E02B9/00(NOT:E02B9/08)"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(E02B9/00 NOT E02B9/08))",
+   "page": 7,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "2.1.2",
+   "name": "水力机械",
+   "ipc": "F03B7/00,F03B17/02(NOT:F03B17/04),F03B17/06",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "F03B7/00,F03B17/02(NOT:F03B17/04),F03B17/06"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(F03B7/00 OR (F03B17/02 NOT F03B17/04) OR F03B17/06))",
+   "page": 7,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "2.2",
+   "name": "太阳能",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 7
+  },
+  {
+   "code": "2.2.1",
+   "name": "光热转换",
+   "ipc": "全部涉及：F02C1/05,F24C9/00,F24D101/40,F24J2/00,F24S",
+   "segments": [],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(F02C1/05 OR F24C9/00 OR F24D101/40 OR F24J2/00 OR F24S))",
+   "page": 7
+  },
+  {
+   "code": "2.2.2",
+   "name": "光伏转换",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 8
+  },
+  {
+   "code": "2.2.2.1",
+   "name": "染料敏化太阳能电池",
+   "ipc": "H01G9/20,H01M14/00",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "H01G9/20,H01M14/00"
+    }
+   ],
+   "keywords": "光伏 OR 太阳能 OR 染料 敏化 OR SOLAR OR PHOTOVOLTAIC OR DYE-SENSITIZED",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(H01G9/20 OR H01M14/00) AND TIABC=(光伏 OR 太阳能 OR 染料敏化 OR SOLAR OR PHOTOVOLTAIC OR DYE-SENSITIZED))",
+   "page": 8,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "2.2.2.2",
+   "name": "有机化合物太阳能电池",
+   "ipc": "H01L51/42,H10K30/00,H10K39/10",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "H01L51/42,H10K30/00,H10K39/10"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND IPCM-LOW=(H01L51/42 OR H10K30/00 OR H10K39/10)",
+   "page": 8,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "2.2.2.3",
+   "name": "硅及多元化合物太阳能电池",
+   "ipc": "H01L31/0248",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "H01L31/0248"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND IPCM-LOW=(H01L31/0248)",
+   "page": 8,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "2.2.2.4",
+   "name": "太阳能电池封装、模块、零部件等",
+   "ipc": "E04D13/18,H01L31/02,H01L31/04",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "E04D13/18,H01L31/02,H01L31/04"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND IPCM-LOW=(E04D13/18 OR H01L31/02 OR H01L31/04)",
+   "page": 8,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "2.2.2.5",
+   "name": "光伏系统",
+   "ipc": "H02S",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "H02S"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(H02S))",
+   "page": 8,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "2.2.3",
+   "name": "太阳能机械",
+   "ipc": "F03G6/00",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "F03G6/00"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(F03G6/00))",
+   "page": 8,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "2.3",
+   "name": "风能",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 8
+  },
+  {
+   "code": "2.3.1",
+   "name": "风力发电",
+   "ipc": "F03D,H02P101/15",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "F03D,H02P101/15"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(F03D OR H02P101/15))",
+   "page": 8,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "2.3.2",
+   "name": "风力机械",
+   "ipc": "F04B17/02",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "F04B17/02"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(F04B17/02))",
+   "page": 8,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "2.4",
+   "name": "海洋能",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 8
+  },
+  {
+   "code": "2.4.1",
+   "name": "潮汐能或波能",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 8
+  },
+  {
+   "code": "2.4.1.1",
+   "name": "潮汐能或波能发动机",
+   "ipc": "F03B13/12",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "F03B13/12"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(F03B13/12))",
+   "page": 8,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "2.4.1.2",
+   "name": "潮汐能或波能发电站",
+   "ipc": "E02B9/08",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "E02B9/08"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(E02B9/08))",
+   "page": 8,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "2.4.2",
+   "name": "海洋热能转换（OTEC）",
+   "ipc": "F03G7/05",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "F03G7/05"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(F03G7/05))",
+   "page": 8,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "2.5",
+   "name": "地热能",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 8
+  },
+  {
+   "code": "2.5.1",
+   "name": "地热直接利用",
+   "ipc": "F24J3/08,F24T",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "F24J3/08,F24T"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(F24J3/08 OR F24T))",
+   "page": 8,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "2.5.2",
+   "name": "地热产生机械能",
+   "ipc": "F03G4/00",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "F03G4/00"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(F03G4/00))",
+   "page": 8,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "2.6",
+   "name": "氢能",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 8
+  },
+  {
+   "code": "2.6.1",
+   "name": "制氢技术",
+   "ipc": "C01B3/00；B01J27/24,C12P3/00,C25B1/00,C25B9/00,C25B15/00",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "C01B3/00"
+    },
+    {
+     "scope": "部分涉及",
+     "ipc": "B01J27/24,C12P3/00,C25B1/00,C25B9/00,C25B15/00"
+    }
+   ],
+   "keywords": "氢 OR HYDROGEN OR \"H2\"",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(B01J27/24 OR C12P3/00 OR C25B1/00 OR C25B9/00 OR C25B15/00) AND TIABC=(氢 OR HYDROGEN OR \"H2\"))",
+   "page": 8,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "2.6.2",
+   "name": "储氢技术",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 8
+  },
+  {
+   "code": "2.6.2.1",
+   "name": "物理储氢",
+   "ipc": "部分涉及：F17C",
+   "segments": [],
+   "keywords": "氢 OR HYDROGEN OR \"H2\"",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(F17C) AND TIABC=(氢 OR HYDROGEN OR \"H2\"))",
+   "page": 8
+  },
+  {
+   "code": "2.6.2.2",
+   "name": "合金储氢",
+   "ipc": "B22F,B82Y,C01B6/00,C22C",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "B22F,B82Y,C01B6/00,C22C"
+    }
+   ],
+   "keywords": "储氢 OR 贮氢 OR (氢 (1W) 吸收) OR HYDROGEN (3N) (STORAGE OR ABSORB*)",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(B22F OR B82Y OR C01B6/00 OR C22C) AND TIABC=(储氢 OR 贮氢 OR (氢 (1W) 吸收) OR HYDROGEN (3N) (STORAGE OR ABSORB*) ）)",
+   "page": 9,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "2.6.2.3",
+   "name": "无机储氢",
+   "ipc": "F25B17/12；B01J20/00,C01B31/00,C01B32/00",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "F25B17/12"
+    },
+    {
+     "scope": "部分涉及",
+     "ipc": "B01J20/00,C01B31/00,C01B32/00"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND",
+   "page": 9,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "2.6.2.4",
+   "name": "有机储氢",
+   "ipc": "C08G18/00,C08G59/00,C08G77/00,C08K3/00,C08K5/00,C08L63/00,C08L83/00,C08L101/00",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "C08G18/00,C08G59/00,C08G77/00,C08K3/00,C08K5/00,C08L63/00,C08L83/00,C08L101/00"
+    }
+   ],
+   "keywords": "储氢 OR 贮氢 OR (氢 (1W) 吸收) OR HYDROGEN (3N) (STORAGE OR ABSORB*)",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(C08G18/00 OR C08G59/00 OR C08G77/00 OR C08K3/00 OR C08K5/00 OR C08L63/00 OR C08L83/00 OR C08L101/00) AND TIABC=(储氢 OR 贮氢 OR (氢 (1W) 吸收) OR HYDROGEN (3N) (STORAGE OR ABSORB*) ）)",
+   "page": 9,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "2.6.3",
+   "name": "氢燃料电池",
+   "ipc": "H01M4/86,H01M8/00,H01M12/00",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "H01M4/86,H01M8/00,H01M12/00"
+    }
+   ],
+   "keywords": "质子交换膜 OR 氢 OR HYDROGEN OR PEMFC OR (PROTON EXCHANGE MEMBRANE) OR \"H2\"",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(H01M4/86 OR H01M8/00 OR H01M12/00) AND TIABC=(质子 交换膜 OR 氢 OR HYDROGEN OR PEMFC OR (PROTON EXCHANGE MEMBRANE) OR \"H2\"))",
+   "page": 9,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "2.6.4",
+   "name": "氢制冷",
+   "ipc": "F25J1/02",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "F25J1/02"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(F25J1/02))",
+   "page": 9,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "2.7",
+   "name": "生物质能",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 9
+  },
+  {
+   "code": "2.7.1",
+   "name": "生物燃料",
+   "ipc": "C10G1/00(NOT:C10G1/10),C10L1/02,C10L3/00(NOT:C10L3/02,C10L3/04,C10L3/06,C10L3/10,C10L3/12),C10L5/40,C12P7/06",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "C10G1/00(NOT:C10G1/10),C10L1/02,C10L3/00(NOT:C10L3/02,C10L3/04,C10L3/06,C10L3/10,C10L3/12),C10L5/40,C12P7/06"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(C10G1/00 OR C10L1/02 OR C10L3/00 OR C10L5/40 OR C12P7/06) NOT IPCM-LOW=(C10G1/10 OR C10L3/02 OR C10L3/04 OR C10L3/06 OR C10L3/10 OR C10L3/12))",
+   "page": 9,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "2.7.2",
+   "name": "生物发酵或厌氧处理",
+   "ipc": "C02F11/04,C12M1/107",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "C02F11/04,C12M1/107"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(C02F11/04 OR C12M1/107))",
+   "page": 9,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "2.7.3",
+   "name": "生物质高温分解或气化",
+   "ipc": "C10B53/00,C10J3/00",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "C10B53/00,C10J3/00"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(C10B53/00 OR C10J3/00))",
+   "page": 9,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "2.8",
+   "name": "核能",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 9
+  },
+  {
+   "code": "2.8.1",
+   "name": "核聚变",
+   "ipc": "G21B",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "G21B"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(G21B))",
+   "page": 9,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "2.8.2",
+   "name": "核裂变",
+   "ipc": "G21C",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "G21C"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(G21C))",
+   "page": 9,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "2.8.3",
+   "name": "核动力",
+   "ipc": "G21H,G21J3/00",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "G21H,G21J3/00"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(G21H OR G21J3/00))",
+   "page": 9,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "2.8.4",
+   "name": "核能发电",
+   "ipc": "G21D",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "G21D"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(G21D))",
+   "page": 9,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "3",
+   "name": "储能",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 9
+  },
+  {
+   "code": "3.1",
+   "name": "机械储能",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 9
+  },
+  {
+   "code": "3.1.1",
+   "name": "压缩空气",
+   "ipc": "F02C6/16,F04B41/02",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "F02C6/16,F04B41/02"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(F02C6/16 OR F04B41/02))",
+   "page": 9,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "3.1.2",
+   "name": "动能存储",
+   "ipc": "B60K6/10,B60K6/12,B60K6/30,B60L50/30,H02J1/16,F03D9/12,F03G7/08,F16H33/02,H02J3/28,H02J3/30,H02J15/00,H02K7/02",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "B60K6/10,B60K6/12,B60K6/30,B60L50/30,H02J1/16,F03D9/12,F03G7/08,F16H33/02,H02J3/28,H02J3/30,H02J15/00,H02K7/02"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(B60K6/10 OR B60K6/12 OR B60K6/30 OR B60L50/30 OR H02J1/16 OR F03D9/12 OR F03G7/08 OR F16H33/02 OR H02J3/28 OR H02J3/30 OR H02J15/00 OR H02K7/02))",
+   "page": 9,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "3.2",
+   "name": "热储能",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 9
+  },
+  {
+   "code": "3.2.1",
+   "name": "储热设备",
+   "ipc": "F24H7/00,F28D20/00",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "F24H7/00,F28D20/00"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(F24H7/00 OR F28D20/00))",
+   "page": 10,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "3.2.2",
+   "name": "储热材料",
+   "ipc": "C09K5/00,F22B1/06",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "C09K5/00,F22B1/06"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(C09K5/00 OR F22B1/06))",
+   "page": 10,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "3.3",
+   "name": "电化学储能",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 10
+  },
+  {
+   "code": "3.3.1",
+   "name": "二次电池",
+   "ipc": "H01M2/00,H01M4/00,H01M10/00,H01M50/00",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "H01M2/00,H01M4/00,H01M10/00,H01M50/00"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(H01M2/00 OR H01M4/00 OR H01M10/00 OR H01M50/00))",
+   "page": 10,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "3.3.2",
+   "name": "电容器",
+   "ipc": "H01G11/00",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "H01G11/00"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(H01G11/00))",
+   "page": 10,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "3.3.3",
+   "name": "车用电池或电容器",
+   "ipc": "B60K1/04,B60K6/28,B60L50/40,B60L50/50,B60L58/00,B60R16/033,B60R16/04,B60W10/26",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "B60K1/04,B60K6/28,B60L50/40,B60L50/50,B60L58/00,B60R16/033,B60R16/04,B60W10/26"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(B60K1/04 OR B60K6/28 OR B60L50/40 OR B60L50/50 OR B60L58/00 OR B60R16/033 OR B60R16/04 OR B60W10/26))",
+   "page": 10,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "4",
+   "name": "节能节水",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 10
+  },
+  {
+   "code": "4.1",
+   "name": "节油技术",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 10
+  },
+  {
+   "code": "4.1.1",
+   "name": "燃烧发动机怠速控制",
+   "ipc": "F02D17/00",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "F02D17/00"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND IPCM-LOW=F02D17/00",
+   "page": 10,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "4.1.2",
+   "name": "气体燃料内燃机",
+   "ipc": "F02B43/00",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "F02B43/00"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND IPCM-LOW=F02B43/00",
+   "page": 10,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "4.1.3",
+   "name": "燃料控制技术",
+   "ipc": "F02C9/32,F02C9/36,F02C9/38",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "F02C9/32,F02C9/36,F02C9/38"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND IPCM-LOW=(F02C9/32 OR F02C9/36 OR F02C9/38)",
+   "page": 10,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "4.1.4",
+   "name": "电气控制技术",
+   "ipc": "F02D43/00",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "F02D43/00"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND IPCM-LOW=F02D43/00",
+   "page": 10,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "4.1.5",
+   "name": "燃料回收技术",
+   "ipc": "F02M33/02",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "F02M33/02"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND IPCM-LOW=F02M33/02",
+   "page": 10,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "4.1.6",
+   "name": "燃烧优化技术",
+   "ipc": "F02D41/00",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "F02D41/00"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND IPCM-LOW=F02D41/00",
+   "page": 10,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "4.2",
+   "name": "节气技术",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 10
+  },
+  {
+   "code": "4.2.1",
+   "name": "气体燃烧器",
+   "ipc": "F02B69/04,F02C3/22,F02C3/28,F02M21/00,F23D14/02,F23D14/20,F23D14/28,F23D14/32,F23D14/34,F23D14/60,F23Q2/16,F23Q7/10,F23R3/00,F24C3/00",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "F02B69/04,F02C3/22,F02C3/28,F02M21/00,F23D14/02,F23D14/20,F23D14/28,F23D14/32,F23D14/34,F23D14/60,F23Q2/16,F23Q7/10,F23R3/00,F24C3/00"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND IPCM-LOW=(F02B69/04 OR F02C3/22 OR F02C3/28 OR F02M21/00 OR F23D14/02 OR F23D14/20 OR F23D14/28 OR F23D14/32 OR F23D14/34 OR F23D14/60 OR F23Q2/16 OR F23Q7/10 OR F23R3/00 OR F24C3/00)",
+   "page": 10,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "4.2.2",
+   "name": "燃料预混技术",
+   "ipc": "F02B1/00,F02B11/00,F02B13/02,F02B13/06",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "F02B1/00,F02B11/00,F02B13/02,F02B13/06"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND IPCM-LOW=(F02B1/00 OR F02B11/00 OR F02B13/02 OR F02B13/06)",
+   "page": 10,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "4.2.3",
+   "name": "燃烧优化技术",
+   "ipc": "F02B3/00,F02B7/00,F02B9/00,F02B23/10,F02B51/00,F02B57/02,F02D19/00,F02D21/00,F02M13/08,F23D14/22,F23D17/00,F23G5/12,F23N5/18,F23Q1/04",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "F02B3/00,F02B7/00,F02B9/00,F02B23/10,F02B51/00,F02B57/02,F02D19/00,F02D21/00,F02M13/08,F23D14/22,F23D17/00,F23G5/12,F23N5/18,F23Q1/04"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND IPCM-LOW=(F02B3/00 OR F02B7/00 OR F02B9/00 OR F02B23/10 OR F02B51/00 OR F02B57/02 OR F02D19/00 OR F02D21/00 OR F02M13/08 OR F23D14/22 OR F23D17/00 OR F23G5/12 OR F23N5/18 OR",
+   "page": 10,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "4.2.4",
+   "name": "燃料预热技术",
+   "ipc": "F23D14/66",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "F23D14/66"
+    }
+   ],
+   "keywords": "",
+   "search_expr": "F23D14/66",
+   "page": 10,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "4.3",
+   "name": "节电技术",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 11
+  },
+  {
+   "code": "4.3.1",
+   "name": "新型照明",
+   "ipc": "F21K9/00,F21Y115/00,H05B33/00,H05B45/00；F21S2/00,F21S4/00,F21S6/00,F21S8/00,F21S9/00,F21S10/00,F21S11/00,F21S13/00,F21S15/00,F21S19/00,F21V,F21Y,H01L33/00,H05B35/00,H05B47/00",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "F21K9/00,F21Y115/00,H05B33/00,H05B45/00"
+    },
+    {
+     "scope": "部分涉及",
+     "ipc": "F21S2/00,F21S4/00,F21S6/00,F21S8/00,F21S9/00,F21S10/00,F21S11/00,F21S13/00,F21S15/00,F21S19/00,F21V,F21Y,H01L33/00,H05B35/00,H05B47/00"
+    }
+   ],
+   "keywords": "",
+   "search_expr": "F21K9/00,F21Y115/00, H05B33/00,H05B45/00",
+   "page": 11,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "4.3.2",
+   "name": "用电控制",
+   "ipc": "F15B9/03,F15B9/17,F15B21/08,F16D27/00,F16D28/00,F16D48/06,H04W52/02",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "F15B9/03,F15B9/17,F15B21/08,F16D27/00,F16D28/00,F16D48/06,H04W52/02"
+    }
+   ],
+   "keywords": "",
+   "search_expr": "F15B9/03,F15B9/17,F1 5B21/08,F16D27/00,F1 6D28/00,F16D48/06,H0 4W52/02",
+   "page": 11,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "4.3.3",
+   "name": "智能电网",
+   "ipc": "G01R31/00(NOTG01R31/01,G01R31/24,G01R31/26,G01R31/34,G01R31/44),G05B19/02,G06Q50/06,H02J3/00,H02J4/00,H02J5/00,H02J13/00；H02B,H02J,H02M；H02J1/00,H02J7/35",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "G01R31/00(NOTG01R31/01,G01R31/24,G01R31/26,G01R31/34,G01R31/44),G05B19/02,G06Q50/06,H02J3/00,H02J4/00,H02J5/00,H02J13/00；H02B,H02J,H02M；H02J1/00,H02J7/35"
+    }
+   ],
+   "keywords": "",
+   "search_expr": "G01R31/00(NOT G01R31/01,G01R31/24, G01R31/26,G01R31/34, G01R31/44),G05B19/02 ,G06Q50/06,H02J3/00, H02J4/00,H02J5/00,H0 2J13/00",
+   "page": 11,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "4.4",
+   "name": "节水技术",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 11
+  },
+  {
+   "code": "4.4.1",
+   "name": "农业节水技术",
+   "ipc": "B05B1/02,B05B1/26,B05B1/28,B05B1/30,B05B1/34,B05B3/00,E02B11/00,E02B13/00",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "B05B1/02,B05B1/26,B05B1/28,B05B1/30,B05B1/34,B05B3/00,E02B11/00,E02B13/00"
+    }
+   ],
+   "keywords": "(WATER (1W) SUPPLY) OR (RECYCLE* (1W) WATER) OR (RECLAIMED (1W) WATER) OR (WATER (1W) SAVING) OR 节水 OR (再生 (2W) 水) OR (循环 (2W) 水) OR (节约 (2W) 水) OR (供 (2W) 水)",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(B05B1/02 OR B05B1/26 OR B05B1/28 OR B05B1/30 OR B05B1/34 OR B05B3/00 OR E02B11/00 OR E02B13/00) AND TIABC=((WATER (2N) SUPPLY) OR (RECYCLE* (2N) WATER) OR (RECLAIMED (2N) WATER) OR (WATER (2N) SAVING) OR 节水 OR (再 生 (2N) 水) OR (循环 (2N) 水) OR (节约 (2N) 水) OR (供 (2N) 水)))",
+   "page": 11,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "4.4.2",
+   "name": "生活节水技术",
+   "ipc": "B05B1/02,B05B1/14,B05B1/26,B05B1/28,B05B1/30,B05B1/34,E03D1/12,E03D1/14",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "B05B1/02,B05B1/14,B05B1/26,B05B1/28,B05B1/30,B05B1/34,E03D1/12,E03D1/14"
+    }
+   ],
+   "keywords": "(WATER (1N) SUPPLY) OR (RECYCLE* (1N) WATER) OR (RECLAIMED (1N) WATER) OR (WATER (1N) SAVING) OR 节水 OR (再生 (2N) 水) OR (循环 (2N) 水) OR (节约 (2N) 水) OR (供 (2N) 水)",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(B05B1/02 OR B05B1/14 OR B05B1/26 OR B05B1/28 OR B05B1/30 OR B05B1/34 OR E03D1/12 OR E03D1/14) AND TIABC=((WATER (2N) SUPPLY) OR (RECYCLE* (2N) WATER) OR (RECLAIMED (2N) WATER) OR (WATER (2N) SAVING) OR 节水 OR (再 生 (2N) 水) OR (循环 (2N) 水) OR (节约 (2N) 水) OR (供 (2N) 水)))",
+   "page": 11,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "4.4.3",
+   "name": "阀、水路配件",
+   "ipc": "F16K21/02,F16K21/04,F16K23/00,F16K31/18,F16K37/00",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "F16K21/02,F16K21/04,F16K23/00,F16K31/18,F16K37/00"
+    }
+   ],
+   "keywords": "(WATER (1N) SAV*) OR THROTTLE OR RECYCLE* OR RECLAIM OR REUSE OR (WASTE (1N) WATER) OR (LIQUID (1N) WASTE) OR SEWAGE OR SEWERAGE OR SLOP OR SULLAGE) OR 污水 OR 下水道 OR 废水 OR 淤",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(F16K21/02 OR F16K21/04 OR F16K23/00 OR F16K31/18 OR F16K37/00) AND TIABC=((WATER (2N) SAV*) OR THROTTLE OR RECYCLE* OR RECLAIM OR REUSE OR (WASTE (2N) WATER) OR (LIQUID (2N) WASTE) OR SEWAGE OR SEWERAGE OR SLOP OR SULLAGE OR 污 水 OR 下水道 OR 废水 OR 淤泥 OR 污泥 OR 再生 OR 循环 OR (液体 (2N) 废料) OR 节",
+   "page": 11,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "5",
+   "name": "温室气体捕集利用封存",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 11
+  },
+  {
+   "code": "5.1",
+   "name": "CO的捕集利用2封存",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 11
+  },
+  {
+   "code": "5.1.1",
+   "name": "碳捕集",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 11
+  },
+  {
+   "code": "5.1.1.1",
+   "name": "吸附分离",
+   "ipc": "B01D53/02,B01J20/00",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "B01D53/02,B01J20/00"
+    }
+   ],
+   "keywords": "二氧化碳 OR 一氧化碳 OR \"CO2\" OR (CARBON (1W) MONOXIDE) OR (CARBON (1W) DIOXIDE)",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(B01D53/02 OR B01J20/00) AND TIABC=(二氧化碳 OR 一氧 化碳 OR \"CO2\" OR (CARBON (1W) MONOXIDE) OR (CARBON (1W) DIOXIDE)))",
+   "page": 11,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "5.1.1.2",
+   "name": "吸收分离",
+   "ipc": "B01D53/14",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "B01D53/14"
+    }
+   ],
+   "keywords": "二氧化碳 OR 一氧化碳 OR \"CO2\" OR (CARBON (1W) MONOXIDE) OR (CARBON (1W) DIOXIDE)",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(B01D53/14) AND TIABC=(二氧化碳 OR 一氧化碳 OR \"CO2\" OR (CARBON (1W) MONOXIDE) OR (CARBON (1W) DIOXIDE)))",
+   "page": 11,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "5.1.1.3",
+   "name": "液化/固化分离",
+   "ipc": "F25J3/00",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "F25J3/00"
+    }
+   ],
+   "keywords": "二氧化碳 OR 一氧化碳 OR \"CO2\" OR (CARBON (1W) MONOXIDE) OR (CARBON (1W) DIOXIDE)",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(F25J3/00) AND TIABC=(二氧化碳 OR 一氧化碳 OR \"CO2\" OR (CARBON (1W) MONOXIDE) OR (CARBON (1W) DIOXIDE)))",
+   "page": 11,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "5.1.1.4",
+   "name": "化学净化",
+   "ipc": "B01D53/34(NOT:B01D53/84)",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "B01D53/34(NOT:B01D53/84)"
+    }
+   ],
+   "keywords": "二氧化碳 OR 一氧化碳 OR \"CO2\" OR (CARBON (1W) MONOXIDE) OR (CARBON (1W) DIOXIDE)",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(B01D53/34 NOT B01D53/84) AND TIABC=(二氧化碳 OR 一氧 化碳 OR \"CO2\" OR (CARBON (1W) MONOXIDE) OR (CARBON (1W) DIOXIDE)))",
+   "page": 11,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "5.1.1.5",
+   "name": "生物捕集",
+   "ipc": "B01D53/84",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "B01D53/84"
+    }
+   ],
+   "keywords": "二氧化碳 OR 一氧化碳 OR \"CO2\" OR (CARBON (1W) MONOXIDE) OR (CARBON (1W) DIOXIDE)",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(B01D53/84) AND TIABC=(二氧化碳 OR 一氧化碳 OR \"CO2\" OR (CARBON (1W) MONOXIDE) OR (CARBON (1W) DIOXIDE)))",
+   "page": 12,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "5.1.1.6",
+   "name": "其他碳捕集技术",
+   "ipc": "B01D53/22,B01D53/24,B01D53/26,B01D53/30,B01D53/32,C12M1/00；C01B31/20,C01B31/22,C01B32/50,C01B32/55",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "B01D53/22,B01D53/24,B01D53/26,B01D53/30,B01D53/32,C12M1/00；C01B31/20,C01B31/22,C01B32/50,C01B32/55"
+    }
+   ],
+   "keywords": "",
+   "search_expr": "B01D53/22,B01D53/24, B01D53/26,B01D53/30, B01D53/32,C12M1/00",
+   "page": 12,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "5.1.2",
+   "name": "碳利用",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 12
+  },
+  {
+   "code": "5.1.2.1",
+   "name": "CO化学品2",
+   "ipc": "C01B31/22,C01B32/55,C07C1/12,C07C273/04,C07C51/15,C07C68/04；B29,C01B32/60,C07C263/04,C07C265/00,C07C269/04,C07C271/00,C07C69/96,C07D317/34,C08,C10B53/07,C25B3/04,C25B3/26",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "C01B31/22,C01B32/55,C07C1/12,C07C273/04,C07C51/15,C07C68/04"
+    },
+    {
+     "scope": "部分涉及",
+     "ipc": "B29,C01B32/60,C07C263/04,C07C265/00,C07C269/04,C07C271/00,C07C69/96,C07D317/34,C08,C10B53/07,C25B3/04,C25B3/26"
+    }
+   ],
+   "keywords": "",
+   "search_expr": "B29,C01B32/60,C07C26 3/04,C07C265/00,C07C 269/04,C07C271/00,C0 7C69/96,C07D317/34,C 08,C10B53/07,C25B3/0 4,C25B3/26",
+   "page": 12,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "5.1.2.2",
+   "name": "混凝土建材等",
+   "ipc": "B28B11/24,C04",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "B28B11/24,C04"
+    }
+   ],
+   "keywords": "",
+   "search_expr": "B28B11/24,C04",
+   "page": 12,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "5.1.2.3",
+   "name": "加氢催化",
+   "ipc": "C07C29/151,C07C29/153,C07C29/154",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "C07C29/151,C07C29/153,C07C29/154"
+    }
+   ],
+   "keywords": "",
+   "search_expr": "C07C29/151,C07C29/15 3,C07C29/154",
+   "page": 12,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "5.1.2.4",
+   "name": "食品",
+   "ipc": "A23L,C12C,C12F3/00,C12G3/00",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "A23L,C12C,C12F3/00,C12G3/00"
+    }
+   ],
+   "keywords": "二氧化碳 OR 一氧化碳 OR \"CO2\" OR (CARBON (1W) MONOXIDE) OR (CARBON (1W) DIOXIDE)",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(A23L OR C12C OR C12F3/00 OR C12G3/00) AND TIABC=(二 氧化碳 OR 一氧化碳 OR \"CO2\" OR (CARBON (1W) MONOXIDE) OR (CARBON (1W) DIOXIDE)))",
+   "page": 12,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "5.1.2.5",
+   "name": "消防",
+   "ipc": "A62C13/00,A62D1/00",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "A62C13/00,A62D1/00"
+    }
+   ],
+   "keywords": "二氧化碳 OR 一氧化碳 OR \"CO2\" OR (CARBON (1W) MONOXIDE) OR (CARBON (1W) DIOXIDE)",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(A62C13/00 OR A62D1/00) AND TIABC=(二氧化碳 OR 一氧 化碳 OR \"CO2\" OR (CARBON (1W) MONOXIDE) OR (CARBON (1W) DIOXIDE)))",
+   "page": 12,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "5.1.2.6",
+   "name": "制冷",
+   "ipc": "F25B,F25D3/12,F25J1/00",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "F25B,F25D3/12,F25J1/00"
+    }
+   ],
+   "keywords": "二氧化碳 OR 一氧化碳 OR \"CO2\" OR (CARBON (1W) MONOXIDE) OR (CARBON (1W) DIOXIDE)",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(F25B OR F25D3/12 OR F25J1/00) AND TIABC=(二氧化碳 OR 一氧化碳 OR \"CO2\" OR (CARBON (1W) MONOXIDE) OR (CARBON (1W) DIOXIDE)))",
+   "page": 12,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "5.1.3",
+   "name": "碳封存",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 12
+  },
+  {
+   "code": "5.1.3.1",
+   "name": "地下封存技术",
+   "ipc": "B65G5/00,E21B41/00,E21B43/00,E21F15/08,E21F17/16",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "B65G5/00,E21B41/00,E21B43/00,E21F15/08,E21F17/16"
+    }
+   ],
+   "keywords": "二氧化碳 OR 一氧化碳 OR \"CO2\" OR (CARBON (1W) MONOXIDE) OR (CARBON (1W) DIOXIDE)",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(B65G5/00 OR E21B41/00 OR E21B43/00 OR E21F15/08 OR E21F17/16) AND TIABC=(二氧化碳 OR 一氧化 碳 OR \"CO2\" OR (CARBON (1W) MONOXIDE) OR (CARBON (1W) DIOXIDE)))",
+   "page": 12,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "5.1.3.2",
+   "name": "容器封存技术",
+   "ipc": "F17C1/00,F17C3/00",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "F17C1/00,F17C3/00"
+    }
+   ],
+   "keywords": "二氧化碳 OR 一氧化碳 OR \"CO2\" OR (CARBON (1W) MONOXIDE) OR (CARBON (1W) DIOXIDE)",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(F17C1/00 OR F17C3/00) AND TIABC=(二氧化碳 OR 一氧 化碳 OR \"CO2\" OR (CARBON (1W) MONOXIDE) OR (CARBON (1W) DIOXIDE)))",
+   "page": 12,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "5.1.3.3",
+   "name": "封存监测技术",
+   "ipc": "G01M,G01N",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "G01M,G01N"
+    }
+   ],
+   "keywords": "(二氧化碳 OR 一氧化碳 OR \"CO2\" OR (CARBON (1W) MONOXIDE) OR (CARBON (1W) DIOXIDE) ) AND (封 存 OR 储存 OR 储库 OR SEQUESTRATION OR SEQUESTERING)",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(G01M OR G02N) AND TIABC=( (二氧化碳 OR 一氧化碳 OR \"CO2\" OR (CARBON (1W) MONOXIDE) OR (CARBON (1W) DIOXIDE)) AND (封存 OR 储存 OR 储库 OR SEQUESTRATION OR SEQUESTERING)))",
+   "page": 12,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "5.1.3.4",
+   "name": "其他封存技术",
+   "ipc": "C01B31/20,C01B31/22,C01B32/50,C01B32/55",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "C01B31/20,C01B31/22,C01B32/50,C01B32/55"
+    }
+   ],
+   "keywords": "封存 OR 储存 OR 储库 OR SEQUESTRATION OR SEQUESTERING",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(C01B31/20 OR C01B31/22 OR C01B32/50 OR C01B32/55) AND TIABC=(封存 OR 储存 OR 储库 OR SEQUESTRATION OR SEQUESTERING))",
+   "page": 12,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "5.2",
+   "name": "其它温室气体减排",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 12
+  },
+  {
+   "code": "5.2.1",
+   "name": "甲烷减排技术",
+   "ipc": "B01D15/00,B01D46/00,B01D53/00,B01J20/00,G01N30/00",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "B01D15/00,B01D46/00,B01D53/00,B01J20/00,G01N30/00"
+    }
+   ],
+   "keywords": "甲烷 OR 沼气 OR \"CH4\" OR FIREDAMP OR METHANE",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=( B01D46/00 OR B01D53/00 OR B01J20/00 OR G02N30/00) AND TIABC=(甲烷 OR 沼气 OR \"CH4\" OR FIREDAMP OR METHANE))",
+   "page": 12,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "5.2.2",
+   "name": "氧化亚氮减排技术",
+   "ipc": "B01D15/00,B01D46/00,B01D53/00,B01J20/00,G01",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "B01D15/00,B01D46/00,B01D53/00,B01J20/00,G01N30/00"
+    }
+   ],
+   "keywords": "氧化亚氮 OR 一氧化二氮 OR \"N2O\" OR (NITROUS OXIDE)",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=( B01D46/00 OR B01D53/00 OR B01J20/00 OR G02N30/00) AND TIABC=(氧化亚氮 OR 一氧化二氮 OR \"N2O\" OR (NITROUS OXIDE)))",
+   "page": 12,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "5.2.3",
+   "name": "含氟气体减排技术",
+   "ipc": "B01D15/00,B01D46/00,B01D53/00,B01J20/00,G01N30/00",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "B01D15/00,B01D46/00,B01D53/00,B01J20/00,G01N30/00"
+    }
+   ],
+   "keywords": "氟碳化物 OR 六氟化硫 OR 三氟化氮 OR \"SF6\" OR HYDROFLUOROCARBONS OR PERFLUOROCARBONS OR (SULFUR HEXAFLUORIDE) OR (NITROGEN TRIFLUORIDE) OR \"NF3\"",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=( B01D46/00 OR B01D53/00 OR B01J20/00 OR G02N30/00) AND TIABC=氟碳化物 OR 六氟化硫 OR 三氟化氮 OR \"SF6\" OR HYDROFLUOROCARBONS OR PERFLUOROCARBONS OR (SULFUR HEXAFLUORIDE) OR (NITROGEN TRIFLUORIDE) OR \"NF3\")",
+   "page": 13,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "6",
+   "name": "循环利用",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 13
+  },
+  {
+   "code": "6.1",
+   "name": "气体回收利用",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 13
+  },
+  {
+   "code": "6.1.1",
+   "name": "气体回收利用",
+   "ipc": "F01K5/00,F02B41/10,F02M26/00,F24D1/04",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "F01K5/00,F02B41/10,F02M26/00,F24D1/04"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND IPCM-LOW=(F01K5/00 OR F02B41/10 OR F02M26/00 OR F24D1/04)",
+   "page": 13,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "6.2",
+   "name": "液体回收利用",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 13
+  },
+  {
+   "code": "6.2.1",
+   "name": "液体回收利用",
+   "ipc": "E03B3/02,E03B3/28,E03B3/30,E03C1/12,E03F5/10,F22D11/06,F23G7/04,F23G7/05,F24F13/22,F28B9/04,F28B9/08",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "E03B3/02,E03B3/28,E03B3/30,E03C1/12,E03F5/10,F22D11/06,F23G7/04,F23G7/05,F24F13/22,F28B9/04,F28B9/08"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND IPCM-LOW=(E03B3/02 OR E03B3/28 OR E03B3/30 OR E03C1/12 OR E03F5/10 OR F22D11/06 OR F23G7/04 OR F23G7/05 OR F24F13/22 OR F28B9/04 OR F28B9/08)",
+   "page": 13,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "6.3",
+   "name": "固体废弃物回收利用",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 13
+  },
+  {
+   "code": "6.3.1",
+   "name": "塑料废料回收利用",
+   "ipc": "B29B17/00,C08J11/00,C10G1/10；B29B7/00,B29B9/00,B29B11/00,B29B13/00,B29B15/00,B29C,B29D",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "B29B17/00,C08J11/00,C10G1/10"
+    },
+    {
+     "scope": "部分涉及",
+     "ipc": "B29B7/00,B29B9/00,B29B11/00,B29B13/00,B29B15/00,B29C,B29D"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND IPCM-LOW=(B29B17/00 OR C08J11/00 OR C10G1/10)",
+   "page": 13,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "6.3.2",
+   "name": "金属材料回收利用",
+   "ipc": "C21B3/00,C21B5/00,C21B11/00,C21B13/00,C21B15/00,C21C5/00,C21C7/00,C22B",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "C21B3/00,C21B5/00,C21B11/00,C21B13/00,C21B15/00,C21C5/00,C21C7/00,C22B"
+    }
+   ],
+   "keywords": "RECYCL* OR REUSE OR RESIDUE* OR SCRAP* OR 回 收 OR 再利用 OR 再生 OR 废料 OR 残渣",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(C21B3/00 OR C21B5/00 OR C21B11/00 OR C21B13/00 OR C21B15/00 OR C21C5/00 OR C21C7/00 OR C22B) AND TIABC=(RECYCL* OR REUSE OR RESIDUE* OR SCRAP* OR 回收 OR 再利用 OR 再生 OR 废料 OR 残渣))",
+   "page": 13,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "6.3.3",
+   "name": "其他固体材料回收利用",
+   "ipc": "A23K10/26,A23K10/37,B62D67,C05D3/04,D01C5/00,D01F13/00,D01G15/72,D06B9/06,D06F43/08,D06L1/10,D21B1/08,D21B1/32,D21C5/02,D21C11/00,D21H13/08,D21H17/01,E01C19/10,F23G7/02,F23G7/10,F23G7/12,H01J9/50,H01J9/52,H01M8/008",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "A23K10/26,A23K10/37,B62D67,C05D3/04,D01C5/00,D01F13/00,D01G15/72,D06B9/06,D06F43/08,D06L1/10,D21B1/08,D21B1/32,D21C5/02,D21C11/00,D21H13/08,D21H17/01,E01C19/10,F23G7/02,F23G7/10,F23G7/12,H01J9/50,H01J9/52,H01M8/008"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND IPCM-LOW=(A23K10/26 OR A23K10/37 OR B62D67 OR C05D3/04 OR D01C5/00 OR D01F13/00 OR D01G15/72 OR D06B9/06 OR D06F43/08 OR D06L1/10 OR D21B1/08 OR D21B1/32 OR D21C5/02 OR D21C11/00 OR D21H13/08 OR D21H17/01 OR E01C19/10 OR F23G7/02 OR F23G7/10 OR F23G7/12 OR H01J9/50 OR H01J9/52 OR H01M8/008)",
+   "page": 13,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "6.4",
+   "name": "能量回收利用",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 13
+  },
+  {
+   "code": "6.4.1",
+   "name": "能量回收利用",
+   "ipc": "B60L7/10,B60T1/10,D21F5/20,F01K17/02,F01K17/06,F01K27/02,F02C7/10,F02G5/00,F15B21/14,F16D61/00,F17C9/04,F22B1/16,F22B1/18,F22D1/40,F22G1/02,F22G1/12,F22G5/06,F23G5/46,F24F3/147,F24F12/00,F24H8/00,F27D17/00,F28C1/08",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "B60L7/10,B60T1/10,D21F5/20,F01K17/02,F01K17/06,F01K27/02,F02C7/10,F02G5/00,F15B21/14,F16D61/00,F17C9/04,F22B1/16,F22B1/18,F22D1/40,F22G1/02,F22G1/12,F22G5/06,F23G5/46,F24F3/147,F24F12/00,F24H8/00,F27D17/00,F28C1/08"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND IPCM-LOW=(B60L7/10 OR B60T1/10 OR D21F5/20 OR F01K17/02 OR F01K17/06 OR F01K27/02 OR F02C7/10 OR F02G5/00 OR F15B21/14 OR F16D61/00 OR F17C9/04 OR F22B1/16 OR F22B1/18 OR F22D1/40 OR F22G1/02 OR F22G1/12 OR F22G5/06 OR F23G5/46 OR F24F3/147 OR F24F12/00 OR F24H8/00 OR F27D17/00 OR F28C1/08)",
+   "page": 13,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "7",
+   "name": "环保材料",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 13
+  },
+  {
+   "code": "7.1",
+   "name": "环境工程材料",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 13
+  },
+  {
+   "code": "7.1.1",
+   "name": "环境治理修复材料",
+   "ipc": "A01P1/00,B01D39/00,B01D71/00,(B01F17/00NOTB01F17/50),B01J20/00,B01J21/00,B01J23/00,B0",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "A01P1/00,B01D39/00,B01D71/00,(B01F17/00NOTB01F17/50),B01J20/00,B01J21/00,B01J23/00,B01J25/00,B01J27/00,B01J29/00,B01J31/00,C01B37/00,C01B39/00,C08F4/00,C09C1/00,C09C3/00,C09K3/22,(C09K23/00NOTC09K23/50)"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND IPCM-LOW=(A01P1/00 OR B01D39/00 OR B01D71/00 OR (B01F17/00 NOT B01F17/50) OR B01J20/00 OR B01J21/00 OR B01J23/00 OR B01J25/00 OR B01J27/00 OR B01J29/00 OR B01J31/00 OR C01B37/00 OR C01B39/00 OR C08F4/00 OR C09C1/00 OR C09C3/00 OR C09K3/22 OR (C09K23/00 NOT C09K23/50))",
+   "page": 13,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "7.1.2",
+   "name": "环境替代材料",
+   "ipc": "B23K1/19,B23K5/12,B23K9/23,B23K11/16,B23K20/22,B23K26/32,B23K35/00",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "B23K1/19,B23K5/12,B23K9/23,B23K11/16,B23K20/22,B23K26/32,B23K35/00"
+    }
+   ],
+   "keywords": "(NATURAL OR ENVIRONMENTAL* OR POLLUT* OR EMPOISON OR CONTAMINATED OR SUBSTITUTED OR 污染 OR 自然 OR 环境 OR 毒害 OR 毒药 OR 中毒 OR 替代)",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(B23K1/19 OR B23K5/12 OR B23K9/23 OR B23K11/16 OR B23K20/22 OR B23K26/32 OR B23K35/00) AND TIABC=(NATURAL OR ENVIRONMENTAL* OR POLLUT* OR EMPOISON OR CONTAMINATED OR SUBSTITUTED OR 污染 OR 自然 OR 环境 OR 毒害 OR 毒药 OR 中毒 OR 替代))",
+   "page": 14,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "7.2",
+   "name": "环境友好材料",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 14
+  },
+  {
+   "code": "7.2.1",
+   "name": "天然材料",
+   "ipc": "B01F17/50,B01J39/22,B01J41/16,B27K7/00,B27K9/00,B27L,C08L3/02,C08L3/04,C08L3/12,C08L3/14,C08L5/00,C08L93/00,C08L97/00,C09J103/02,C09J103/04,C09J103/12,C09J103/14,C09J105/00,C09J193/00,C09J197/00,C09K23/50",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "B01F17/50,B01J39/22,B01J41/16,B27K7/00,B27K9/00,B27L,C08L3/02,C08L3/04,C08L3/12,C08L3/14,C08L5/00,C08L93/00,C08L97/00,C09J103/02,C09J103/04,C09J103/12,C09J103/14,C09J105/00,C09J193/00,C09J197/00,C09K23/50"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND IPCM-LOW=(B01F17/50 OR B01J39/22 OR B01J41/16 OR B27K7/00 OR B27K9/00 OR B27L OR C08L3/02 OR C08L3/04 OR C08L3/12 OR C08L3/14 OR C08L5/00 OR C08L93/00 OR C08L97/00 OR C09J103/02 OR C09J103/04 OR C09J103/12 OR C09J103/14 OR C09J105/00 OR C09J193/00 OR C09J197/00 OR C09K23/50)",
+   "page": 14,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "7.2.2",
+   "name": "生物质转化材料",
+   "ipc": "C08B15/00,C08K7/00,C08L1/00,(C08L101/00NOTC08L101/16),D21H；B32B,C08F,C08G,C08H,C08J5/18,C08L,C12P",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "C08B15/00,C08K7/00,C08L1/00,(C08L101/00NOTC08L101/16),D21H；B32B,C08F,C08G,C08H,C08J5/18,C08L,C12P"
+    }
+   ],
+   "keywords": "(NANO* (2N) CELLULOSE) OR CNF OR (纳米 (2N) 纤 维素)",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(C08B15/00 OR C08K7/00 OR C08L1/00 OR (C08L101/00 NOT C08L101/16) OR D21H) AND TIABC=((NANO* (2N) CELLULOSE) OR CNF OR (纳米 (2N) 纤维素)))",
+   "page": 14,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "7.2.3",
+   "name": "绿色包装材料",
+   "ipc": "B65D65/46,B65D81/24",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "B65D65/46,B65D81/24"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND IPCM-LOW=(B65D65/46 OR B65D81/24)",
+   "page": 14,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "7.2.4",
+   "name": "环境降解材料",
+   "ipc": "C08L101/16",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "C08L101/16"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND IPCM-LOW=C08L101/16",
+   "page": 14,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "7.3",
+   "name": "环境功能材料",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 14
+  },
+  {
+   "code": "7.3.1",
+   "name": "自清洁材料",
+   "ipc": "C01G23/047,C04B41/50,C04B41/65,C04B41/87,C08K3/22,C09D5/00,C09D5/16",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "C01G23/047,C04B41/50,C04B41/65,C04B41/87,C08K3/22,C09D5/00,C09D5/16"
+    }
+   ],
+   "keywords": "(HYDROPHOBIC OR OLEOPHOBIC OR WATERPROOF OR (SELF (1N) CLEANING) OR DEGRAD* OR DECOLOR* OR POLLUT* OR 污染 OR 自清 洁 防水 OR 疏水 OR 疏油 OR 降解 OR 褪色)",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(C01G23/047 OR C04B41/50 OR C04B41/65 OR C04B41/87 OR C08K3/22 OR C09D5/00 OR C09D5/16) AND TIABC=(HYDROPHOBIC OR OLEOPHOBIC OR WATERPROOF OR (SELF (2N) CLEANING) OR DEGRAD* OR DECOLOR* OR POLLUT* OR 污染 OR 自 清洁 防水 OR 疏水 OR 疏油 OR 降解 OR 褪 色))",
+   "page": 14,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "7.3.2",
+   "name": "调光、调湿、保温、调温材料",
+   "ipc": "B32B15/00,C09K9/00",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "B32B15/00,C09K9/00"
+    }
+   ],
+   "keywords": "(DIMMER OR DIMMING OR (BRIGHTNESS (1N) ADJUST*) OR (BRILLIANCE (1N) ADJUST*) OR (INTENSITY (1N) ADJUST*) OR (HUMIDITY (1N) CONTROL) OR (HUMIDITY (1N) CONDITION*) OR INSULATION OR THERMOSTAT OR 调光 OR (亮度 (2N) 调节) OR (强度 (2N) 调 节) OR 湿度 OR 调湿 OR 保温 OR 调温 OR 绝缘 OR 恒温)",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(B32B15/00 OR C09K9/00) AND TIABC=((DIMMER OR DIMMING OR (BRIGHTNESS (2N) ADJUST*) OR (BRILLIANCE (2N) ADJUST*) OR (INTENSITY (2N) ADJUST*) OR (HUMIDITY (2N) CONTROL) OR (HUMIDITY (2N) CONDITION*) OR INSULATION OR THERMOSTAT OR 调光 OR (亮度 (2N) 调节) OR (强度 (2N) 调 节) OR 湿度 OR 调湿 OR 保温 OR 调温 OR 绝 缘 OR 恒温)))",
+   "page": 14,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "7.3.3",
+   "name": "环境功能玻璃",
+   "ipc": "C03C4/00,C03C27/12,C09D5/32,C09D5/33,C09D175/00",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "C03C4/00,C03C27/12,C09D5/32,C09D5/33,C09D175/00"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND IPCM-LOW=(C03C4/00 OR C03C27/12 OR C09D5/32 OR C09D5/33 OR C09D175/00)",
+   "page": 14,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "8",
+   "name": "污染控制与治理",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 14
+  },
+  {
+   "code": "8.1",
+   "name": "监测检测技术",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 14
+  },
+  {
+   "code": "8.1.1",
+   "name": "空气污染检测",
+   "ipc": "F01N11/00；G01N33/00",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "F01N11/00"
+    },
+    {
+     "scope": "部分涉及",
+     "ipc": "G01N33/00"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND IPCM-LOW=F01N11/00",
+   "page": 14,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "8.1.2",
+   "name": "水污染检测",
+   "ipc": "G01N1,G01N5,G01N7,G01N9,G01N11,G01N13,G01N15,G01N21,G01N22,G01N23,G01N24,G01N25,G01N27,G01N29,G01N30,G01N31,G01N33,G01N35",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "G01N1,G01N5,G01N7,G01N9,G01N11,G01N13,G01N15,G01N21,G01N22,G01N23,G01N24,G01N25,G01N27,G01N29,G01N30,G01N31,G01N33,G01N35"
+    }
+   ],
+   "keywords": "(水 (5N) 检测) OR (水",
+   "search_expr": "PDY=[2016 TO 2025] AND IPCM-LOW=(G01N1 OR",
+   "page": 14,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "8.2",
+   "name": "环境控制及污染治理",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 15
+  },
+  {
+   "code": "8.2.1",
+   "name": "综合污染治理(包括放射性污染等)",
+   "ipc": "A62D3/00,B08B15/00,B08B17/00,G21F9/00",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "A62D3/00,B08B15/00,B08B17/00,G21F9/00"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND IPCM-LOW=(A62D3/00 OR B08B15/00 OR B08B17/00 OR G21F9/00)",
+   "page": 15,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "8.2.2",
+   "name": "大气控制及污染治理",
+   "ipc": "B01D45/00,B01D46/00,B01D47/00,B01D49/00,B01D50/00,B01D53/00,B03C1/00,B03C3/00,B60W20/16,C01B17/60,C21B5/06,C21B7/22,E21F5/00,F01N3/00,F02B75/10,F23G7/06",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "B01D45/00,B01D46/00,B01D47/00,B01D49/00,B01D50/00,B01D53/00,B03C1/00,B03C3/00,B60W20/16,C01B17/60,C21B5/06,C21B7/22,E21F5/00,F01N3/00,F02B75/10,F23G7/06"
+    }
+   ],
+   "keywords": "NOT:(二氧化碳 OR 一氧化 碳 OR \"CO2\" OR \"CO\" OR (CARBON MONOXIDE) OR (CARBON DIOXIDE) OR 甲烷 OR 沼气 OR \"CH4\" OR FIREDAMP OR METHANE OR 氧化亚氮 OR 一氧化二氮 OR \"N2O\" OR (NITROUS OXIDE) OR 氟碳化物 OR 六氟化硫 OR 三氟化氮 OR \"SF6\" OR HYDROFLUOROCARBONS OR PERFLUOROCARBONS OR (SULFUR HEXAFLUORIDE) OR (NITROGEN TRIFLUORIDE) OR \"NF3\")",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(B01D45/00 OR B01D46/00 OR B01D47/00 OR B01D49/00 OR B01D50/00 OR B01D53/00 OR B03C1/00 OR B03C3/00 OR B60W20/16 OR C01B17/60 OR C21B5/06 OR C21B7/22 OR E21F5/00 OR F01N3/00 OR F02B75/10 OR F23G7/06) NOT TIABC=(二氧 化碳 OR 一氧化碳 OR \"CO2\" OR \"CO\" OR (CARBON MONOXIDE) OR (CARBON DIOXIDE) OR 甲烷 OR 沼 气 OR \"CH4\" OR FIREDAMP OR METHANE OR 氧化 亚氮 OR 一氧化二氮 OR \"N2O\" OR (NITROUS OXIDE) OR 氟碳化物 OR 六氟化硫 OR 三氟化氮 OR \"SF6\" OR HYDROFLUOROCARBONS OR PERFLUOROCARBONS OR (SULFUR HEXAFLUORIDE) OR (NITROGEN TRIFLUORIDE) OR \"NF3\"))",
+   "page": 15,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "8.2.3",
+   "name": "固体废弃物治理(包括医疗废弃物等)",
+   "ipc": "A61L11/00,B09B1/00,B09B3/00,B09B5/00,B65B55/24,C04B7/14,C04B7/24,C04B18/00,C05F1/00,C05F3/00,C05F5/00,C05F7/00,C05F9/00,C05F15/00,C09K11/01,C10G1/10,C10G17/10,C10G19/08,C10G25/12,C11B13/00,C11D19/00,C14C3/32,C22B7/00,C22B19/30,C22B25/06,E01H1/00,H01B15/00",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "A61L11/00,B09B1/00,B09B3/00,B09B5/00,B65B55/24,C04B7/14,C04B7/24,C04B18/00,C05F1/00,C05F3/00,C05F5/00,C05F7/00,C05F9/00,C05F15/00,C09K11/01,C10G1/10,C10G17/10,C10G19/08,C10G25/12,C11B13/00,C11D19/00,C14C3/32,C22B7/00,C22B19/30,C22B25/06,E01H1/00,H01B15/00"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND IPCM-LOW=(A61L11/00 OR B09B1/00 OR B09B3/00 OR B09B5/00 OR B65B55/24 OR C04B7/14 OR C04B7/24 OR C04B18/00 OR C05F1/00 OR C05F3/00 OR C05F5/00 OR C05F7/00 OR C05F9/00 OR C05F15/00 OR C09K11/01 OR C10G1/10 OR C10G17/10 OR C10G19/08 OR C10G25/12 OR C11B13/00 OR C11D19/00 OR C14C3/32 OR C22B7/00 OR C22B19/30 OR C22B25/06 OR E01H1/00 OR H01B15/00)",
+   "page": 15,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "8.2.4",
+   "name": "土壤污染控制与治理",
+   "ipc": "A01G11/00,B09C,E02D3/00,F23G7/14",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "A01G11/00,B09C,E02D3/00,F23G7/14"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND IPCM-LOW=(A01G11/00 OR B09C OR E02D3/00 OR F23G7/14)",
+   "page": 15,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "8.2.5",
+   "name": "水污染控制与治理",
+   "ipc": "C02F",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "C02F"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND IPCM-LOW=C02F",
+   "page": 15,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "9",
+   "name": "绿色交通",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 15
+  },
+  {
+   "code": "9.1",
+   "name": "电动车辆",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 15
+  },
+  {
+   "code": "9.1.1",
+   "name": "电力牵引",
+   "ipc": "B60L8/00,B60L9/00,B60L11/00,B60L15/00,B60L50",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "B60L8/00,B60L9/00,B60L11/00,B60L15/00,B60L50"
+    }
+   ],
+   "keywords": "(ENVIRONMENT OR ENVIRONMENTAL) AND (CONSERVATION OR PROTECT*)) OR SAVE OR ENERGY OR ECONOMIZ* OR RETRENCH* OR RECYCLE OR (节约 OR 节能 OR 能量回 收 OR 能量循环 OR 环保 OR 保护环境 OR 环境友好 OR 绿色)",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(B60L8/00 OR B60L9/00 OR B60L11/00 OR B60L15/00 OR B60L50/00) AND TIABC=(((ENVIRONMENT OR ENVIRONMENTAL) AND (CONSERVATION OR PROTECT*)) OR SAVE OR ENERGY OR ECONOMIZ* OR RETRENCH* OR RECYCLE OR (节约 OR 节能 OR 能 量回收 OR 能量循环 OR 环保 OR 保护环境 OR 环境友好 OR 绿色)))",
+   "page": 15,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "9.1.2",
+   "name": "动力或传动装置的安装或布置",
+   "ipc": "B60K1/00NOTB60K1/04,B60K6/00NOT(B60K6/28ORB60K6/30),B60K11/00,B60K16/00,B60K17/00",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "B60K1/00NOTB60K1/04,B60K6/00NOT(B60K6/28ORB60K6/30),B60K11/00,B60K16/00,B60K17/00"
+    }
+   ],
+   "keywords": "(ENVIRONMENT OR ENVIRONMENTAL) AND (CONSERVATION OR PROTECT*)) OR SAVE OR ENERGY OR ECONOMIZ* OR RETRENCH* OR RECYCLE OR (节约 OR 节能 OR 能量回 收 OR 能量循环 OR 环保 OR 保护环境 OR 环境友好 OR 绿色)",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=((B60K1/00 NOT B60K1/04) OR (B60K6/00 NOT (B60K6/28 OR B60K6/30)) OR B60K11/00 OR B60K16/00 OR B60K17/00) AND TIABC=(((ENVIRONMENT OR ENVIRONMENTAL) AND (CONSERVATION OR PROTECT*)) OR SAVE OR ENERGY OR ECONOMIZ* OR RETRENCH* OR RECYCLE OR (节约 OR 节能 OR 能 量回收 OR 能量循环 OR 环保 OR 保护环境 OR 环境友好 OR 绿色)))",
+   "page": 15,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "9.1.3",
+   "name": "高效电机",
+   "ipc": "H02K1,H02K3,H02K9,H02K16,H02K17,H02K19,H02K21,H02K25,H02K29/06",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "H02K1,H02K3,H02K9,H02K16,H02K17,H02K19,H02K21,H02K25,H02K29/06"
+    }
+   ],
+   "keywords": "EFFICIEN* OR LOSS* OR 高 效 OR 效率 OR 损耗 OR 损失",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(H02K1 OR H02K3 OR H02K9 OR H02K16 OR H02K17 OR H02K19 OR H02K21) AND TIABC=(EFFICIEN* OR LOSS* OR 高效 OR 效率 OR 损耗 OR 损失) OR IPCM-LOW=(H02K25 OR H02K29/06))",
+   "page": 15,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "9.1.4",
+   "name": "联合控制",
+   "ipc": "B60W10/00NOTB60W10/26,B60W20/00NOTB60W20/16",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "B60W10/00NOTB60W10/26,B60W20/00NOTB60W20/16"
+    }
+   ],
+   "keywords": "ELECTRIC OR ELECTROMOTION OR 电动",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=((B60W10/00 NOT B60W10/26) OR (B60W20/00 NOT B60W20/16)) AND TIABC=(ELECTRIC OR ELECTROMOTION OR 电动))",
+   "page": 15,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "9.2",
+   "name": "充电、换电及加氢设施制造",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 15
+  },
+  {
+   "code": "9.2.1",
+   "name": "充电、换电及加氢设施制造",
+   "ipc": "B60L53,B60S5/02,B60S5/06,F17C,H02J7",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "B60L53,B60S5/02,B60S5/06,F17C,H02J7"
+    }
+   ],
+   "keywords": "(CHARG* OR EXCHANG* OR SWAP* OR HYDROGEN* OR H2 OR 充电 OR 换电 OR 氢) (3N) (STATION* OR 站 OR 桩)",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=((B60L53 OR B60S5/02 OR B60S5/06 OR F17C OR H02J7)) AND TIABC=((CHARG* OR EXCHANG* OR SWAP* OR HYDROGEN* OR H2 OR 充电 OR 换电 OR 氢) (3N) (STATION* OR 站 OR 桩)))",
+   "page": 15,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "9.3",
+   "name": "新能源内燃机",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 15
+  },
+  {
+   "code": "9.3.1",
+   "name": "新能源内燃机",
+   "ipc": "部分涉及：F02B,F02D,F02M",
+   "segments": [],
+   "keywords": "((HYDROGEN* OR “H2” OR 氢) (5N) (FUEL OR 燃 料)),((HYDROGEN* OR \"H2\" OR 氢) (5N) (COMBUST* OR ENGINE OR 燃烧 OR 内燃 机 OR 发动机))",
+   "search_expr": "PDY=[2016 TO 2025] AND ((IPCM-LOW=(F02B OR F02D OR F02M) AND TIABC=((HYDROGEN* OR “H2” OR 氢) (5N) (FUEL OR 燃料))) )",
+   "page": 15
+  },
+  {
+   "code": "9.4",
+   "name": "其他",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 16
+  },
+  {
+   "code": "9.4.1",
+   "name": "轨道交通",
+   "ipc": "B61D,B61F3/14,B61H9/06,B61L",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "B61D,B61F3/14,B61H9/06,B61L"
+    }
+   ],
+   "keywords": "((SAV* OR ECONOMIZ* OR RETRENCH* OR RECYCL* OR CLEAN* OR SUBSTITUT* OR ALTERNATIVE) (4N) (RESOURCE OR ENERGY)) OR GREEN OR ((LOW* OR REDUC*) (2N) CARBON) OR 节能 OR 节碳 OR 节约 OR 减排 OR 减碳 OR 绿色 OR 低碳",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(B61D17/02 OR B61F3/14 OR B61H9/06) OR (IPCM-LOW=(B61D OR B61L) AND TIAB=(节能 OR 节碳 OR 节约 OR 减排 OR 减碳 OR 绿色 OR 低碳 OR ((SAV* OR ECONOMIZ* OR RETRENCH* OR RECYCL* OR CLEAN* OR SUBSTITUT* OR ALTERNATIVE) (4N) (RESOURCE OR ENERGY)) OR GREEN OR ((LOW* OR REDUC*) (2N) CARBON))))",
+   "page": 16,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "9.4.2",
+   "name": "船舶",
+   "ipc": "B63B1/16,B63B1/34,B63B1/40,B63B3/24,B63H8/40,B63H9,B63H11/103,B63H13,B63H19/02-04,B63H19/06,B63H21/18",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "B63B1/16,B63B1/34,B63B1/40,B63B3/24,B63H8/40,B63H9,B63H11/103,B63H13,B63H19/02-04,B63H19/06,B63H21/18"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(B63B1/16 OR B63B1/34 OR B63B1/40 OR B63B3/24 OR B63H8/40 OR B63H9 OR B63H11/103 OR B63H13 OR B63H19/02 OR B63H19/06 OR B63H21/18) )",
+   "page": 16,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "9.4.3",
+   "name": "飞行器",
+   "ipc": "B64C27/30,B64D27/22,B64D27/24",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "B64C27/30,B64D27/22,B64D27/24"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(B64C27/30 OR B64D27/22 OR B64D27/24) )",
+   "page": 16,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "10",
+   "name": "绿色农业/林业",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 16
+  },
+  {
+   "code": "10.1",
+   "name": "交替灌溉技术",
+   "ipc": "A01C23/04,A01G25/00,A01G27/00,A01G29/00,E02B13/00",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "A01C23/04,A01G25/00,A01G27/00,A01G29/00,E02B13/00"
+    }
+   ],
+   "keywords": "(WATER AND SAV*) OR",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(A01C23/04",
+   "page": 16,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "10.2",
+   "name": "杀虫剂替代物",
+   "ipc": "A01M1/00,A01M3/00,A01M5/00,A01M7/00,A01M9/00,A01M11/00,A01M13/00,A01M15/00,A01M17/00,A01M19/00,A01N25/32,A01N63/00,A01N65/00",
+   "segments": [
+    {
+     "scope": "全部涉及",
+     "ipc": "A01M1/00,A01M3/00,A01M5/00,A01M7/00,A01M9/00,A01M11/00,A01M13/00,A01M15/00,A01M17/00,A01M19/00,A01N25/32,A01N63/00,A01N65/00"
+    }
+   ],
+   "keywords": "无",
+   "search_expr": "PDY=[2016 TO 2025] AND IPCM-LOW=(A01M1/00 OR A01M3/00 OR A01M5/00 OR A01M7/00 OR A01M9/00 OR A01M11/00 OR A01M13/00 OR A01M15/00 OR A01M17/00 OR A01M19/00 OR A02N25/32 OR A02N63/00 OR A02N65/00)",
+   "page": 16,
+   "scope": "全部涉及"
+  },
+  {
+   "code": "10.3",
+   "name": "土壤改善",
+   "ipc": "(C05G3/00NOTC05G3/02),(C05G3/00NOTC05G3/60),C09K17/00",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "(C05G3/00NOTC05G3/02),(C05G3/00NOTC05G3/60),C09K17/00"
+    }
+   ],
+   "keywords": "((SOIL (1N) IMPROV*) OR (SOIL (1N) CONDITIONER) OR SOILAMENDMENT OR SOILAMELIORATION OR LANDIMPROV* OR (LAND (1N) CONDITIONER) OR LANDAMENDMENT OR (LAND (1N) AMELIORATION) OR (SOIL (5N) IMPROV*) OR (LAND (5N) IMPROV*) OR (LAND (5N) AMEND*) OR (LAND (5N) AMELIORAT*) OR 土壤改善 OR 土壤改良 OR 土地改良 OR 土地改 善)",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=((C05G3/00 NOT (C05G3/02 OR C05G3/60)) OR C09K17/00) AND TIABC=(((SOIL (2N) IMPROV*) OR (SOIL (2N) CONDITIONER) OR SOILAMENDMENT OR SOILAMELIORATION OR LANDIMPROV* OR (LAND (2N) CONDITIONER) OR LANDAMENDMENT OR (LAND (2N) AMELIORATION) OR (SOIL (5N) IMPROV*) OR (LAND (5N) IMPROV*) OR (LAND (5N) AMEND*) OR (LAND (5N) AMELIORAT*) OR 土壤改善 OR 土壤 改良 OR 土地改良 OR 土地改善)))",
+   "page": 16,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "11",
+   "name": "绿色建筑",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 16
+  },
+  {
+   "code": "11.1",
+   "name": "建筑节能",
+   "ipc": "C09D7/00,E04B1/76,E04B1/88,E04D13/16,E04F13/075,E04F15/18,E06B1/00,E06B3/00,E06B5/00,F24F",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "C09D7/00,E04B1/76,E04B1/88,E04D13/16,E04F13/075,E04F15/18,E06B1/00,E06B3/00,E06B5/00,F24F"
+    }
+   ],
+   "keywords": "(SOLAR OR PHOTOVOLTAIC OR (POWER (3N) GENERAT*) OR (CLEAN (3N) ENERGY) OR BIOMASS OR GEOTHERM OR (SUBTERRANEAN (3N) HEAT) OR (SAV* (3N) ENERGY) OR (ZERO (3N) ENERGY (3N) CONSUMPTION) OR (LOW (3N) ENERGY (3N) CONSUMPTION) OR (ENVIRONMENT (3N) FRIENDLY) OR GREEN OR VOLATILE OR HAZARDOUS OR HARMFUL OR (NON (3N) FORMALDEHYDE) OR (FORMALDEHYDE (3N) FREE) OR 光伏 OR 太阳能 OR 发 电 OR 清洁能源 OR 生物 质 OR 地热 OR 节能 OR 零耗能 OR 低能耗 OR 环 境友好 OR 绿色 OR 挥发 OR 危险 OR 有害 OR (无 (2N) 甲醛) OR (不含 (2N) 甲醛) OR 生态) OR 绝热 OR 隔热 OR 保温",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(C09D7/00 OR E04B1/76 OR E04B1/88 OR E04D13/16 OR E04F13/075 OR E04F15/18 OR E06B1/00 OR E06B3/00 OR E06B5/00 OR F24F) AND TIABC=(SOLAR OR PHOTOVOLTAIC OR (POWER (3N) GENERAT*) OR (CLEAN (3N) ENERGY) OR BIOMASS OR GEOTHERM OR (SUBTERRANEAN (3N) HEAT) OR (SAV* (3N) ENERGY) OR (ZERO (3N) ENERGY (3N) CONSUMPTION) OR (LOW (3N) ENERGY (3N) CONSUMPTION) OR (ENVIRONMENT (3N) FRIENDLY) OR GREEN OR VOLATILE OR HAZARDOUS OR HARMFUL OR (NON (3N) FORMALDEHYDE) OR (FORMALDEHYDE (3N) FREE) OR 光伏 OR 太阳能 OR 发电 OR 清 洁能源 OR 生物质 OR 地热 OR 节能 OR 零耗 能 OR 低能耗 OR 环境友好 OR 绿色 OR 挥发 OR 危险 OR 有害 OR (无 (2N) 甲醛) OR (不含 (2N) 甲醛) OR 生态 OR 绝热 OR 隔热 OR 保 温))",
+   "page": 16,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "12",
+   "name": "绿色管理和设计",
+   "ipc": "",
+   "segments": [],
+   "keywords": "",
+   "search_expr": "",
+   "page": 16
+  },
+  {
+   "code": "12.1",
+   "name": "通勤、例如共乘车道（HOV）、远程办公",
+   "ipc": "H04L29/00,H04L67/00,G06Q,G07C1/00,G08G",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "H04L29/00,H04L67/00,G06Q,G07C1/00,G08G"
+    }
+   ],
+   "keywords": "(TELECOMMUTING OR TELEWORK OR TELEWORKING OR TELE-OFFICE OR",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(H04L29/00 OR H04L67/00 OR G06Q OR G07C1/00 OR G08G) AND",
+   "page": 16,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "12.2",
+   "name": "碳排放交易",
+   "ipc": "G06Q30/00,G06Q40/00,G06Q50/00",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "G06Q30/00,G06Q40/00,G06Q50/00"
+    }
+   ],
+   "keywords": "CARBON OR EMISSION* OR 碳 OR 排放",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(G06Q30/00 OR G06Q40/00 OR G06Q50/00) AND TIABC= (CARBON OR EMISSION* OR 碳 OR 排放))",
+   "page": 16,
+   "scope": "部分涉及"
+  },
+  {
+   "code": "12.3",
+   "name": "静态结构设计，例如社区、规划",
+   "ipc": "E04B1/00,E04H1/00,E04H3/00",
+   "segments": [
+    {
+     "scope": "部分涉及",
+     "ipc": "E04B1/00,E04H1/00,E04H3/00"
+    }
+   ],
+   "keywords": "(GREEN OR LOW-CARBON OR (ENVIRONMENTALLY (1N) FRIENDLY) OR ECOLOGICAL OR ENERGY-SAVING OR (ENERGY (1N) SAVING) OR ECO-BUILDING OR (HIGH (1N) ENERGY (1N) EFFICIENCY) OR (WATER (1N) SAVING) OR (ENVIRONMENT (1N) PROTECTION) OR (ECOLOGICAL (1N)",
+   "search_expr": "PDY=[2016 TO 2025] AND (IPCM-LOW=(E04B1/00 OR E04H1/00 OR E04H3/00) AND TIABC=(GREEN OR LOW-CARBON OR (ENVIRONMENTALLY (2N) FRIENDLY) OR ECOLOGICAL OR ENERGY-SAVING OR (ENERGY (2N) SAVING) OR ECO-BUILDING OR (HIGH (2N) ENERGY (2N) EFFICIENCY) OR (WATER (2N) SAVING) OR (ENVIRONMENT (2N) PROTECTION) OR (ECOLOGICAL (2N) PROTECTION) OR (ENVIRONMENT (2N) CONSERVATION) OR",
+   "page": 16,
+   "scope": "部分涉及"
+  }
+ ]
+}
