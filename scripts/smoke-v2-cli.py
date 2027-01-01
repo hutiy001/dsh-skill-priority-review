@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Smoke-test the documented V2 CLI and its JSON/Markdown outputs."""
+"""Smoke-test V2 document ingestion, immutable baseline freeze and evaluation."""
 from pathlib import Path
 import json
 import subprocess
@@ -8,20 +8,33 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 with tempfile.TemporaryDirectory() as temp:
-    json_out = Path(temp) / "result.json"
-    md_out = Path(temp) / "report.md"
+    store = Path(temp) / "secure-case-store"
     source_doc = Path(temp) / "application.txt"
     source_doc.write_text("发明专利技术方案示例。", encoding="utf-8")
-    command = [
-        sys.executable,
-        str(ROOT / "assets/priority-review/tools/v2_cli.py"),
-        "evaluate",
-        "--case", str(ROOT / "assets/priority-review/examples/case.v2.example.json"),
-        "--document", str(source_doc),
-        "--json", str(json_out),
-        "--md", str(md_out),
+    case_out = Path(temp) / "frozen-case.json"
+    json_out = Path(temp) / "result.json"
+    md_out = Path(temp) / "report.md"
+
+    freeze_command = [
+        sys.executable, str(ROOT / "assets/priority-review/tools/v2_cli.py"),
+        "freeze", "--case", str(ROOT / "assets/priority-review/examples/case.v2.example.json"),
+        "--document", str(source_doc), "--store", str(store),
+        "--case-out", str(case_out),
     ]
-    result = subprocess.run(command, cwd=str(ROOT), text=True, capture_output=True)
+    frozen = subprocess.run(freeze_command, cwd=str(ROOT), text=True, capture_output=True)
+    if frozen.returncode != 0:
+        print(frozen.stdout)
+        print(frozen.stderr, file=sys.stderr)
+        raise SystemExit(frozen.returncode)
+    frozen_case = json.loads(case_out.read_text(encoding="utf-8"))
+    assert frozen_case["input_baseline_id"]
+
+    evaluate_command = [
+        sys.executable, str(ROOT / "assets/priority-review/tools/v2_cli.py"),
+        "evaluate", "--case", str(case_out), "--store", str(store),
+        "--json", str(json_out), "--md", str(md_out),
+    ]
+    result = subprocess.run(evaluate_command, cwd=str(ROOT), text=True, capture_output=True)
     if result.returncode != 0:
         print(result.stdout)
         print(result.stderr, file=sys.stderr)
@@ -29,8 +42,9 @@ with tempfile.TemporaryDirectory() as temp:
     snapshot = json.loads(json_out.read_text(encoding="utf-8"))
     report = md_out.read_text(encoding="utf-8")
     assert snapshot["final_legal_conclusion_allowed"] is False
-    assert len(snapshot["classification"]["data_provenance"]["datasets"]) == 3
     assert snapshot["legal"]["status"].startswith("PROVISIONAL_")
-    assert snapshot["quality_gate"]["status"] != "PASS"
+    assert snapshot["baseline_valid"] is True
+    assert snapshot["quality_gate"]["gates"][0]["status"] == "PASS"
+    assert snapshot["quality_gate"]["gates"][1]["status"] == "PASS"
     assert "辅助评估报告" in report
-    print("V2 CLI SMOKE TEST: PASS")
+    print("V2 CLI FREEZE + EVALUATE SMOKE TEST: PASS")
