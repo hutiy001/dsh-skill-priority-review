@@ -1,6 +1,7 @@
 """Case baseline creation using immutable local snapshots."""
 from __future__ import annotations
 
+from datetime import date
 from typing import Any, Dict, List
 
 from core.contracts import canonical_hash, utc_now
@@ -14,9 +15,15 @@ class CaseManager:
         self.versions: Dict[str, VersionManager] = {}
 
     def create_case(self, case_id: str, case_type: str, request_date: str) -> Dict[str, Any]:
+        if case_type not in ("invention", "utility_model", "design", "reexamination", "invalidation"):
+            raise ValueError("unsupported case_type")
+        try:
+            date.fromisoformat(request_date)
+        except (TypeError, ValueError) as exc:
+            raise ValueError("request_date must be a valid ISO date") from exc
         versions = self.versions.setdefault(case_id, VersionManager())
         if versions.case_version:
-            raise ValueError("case already exists; create a new case version instead")
+            raise ValueError("case already exists; use revise_case()")
         version = versions.new_case_version()
         case = {"schema_version": "2.0", "case_id": case_id,
                 "case_version": version, "case_type": case_type,
@@ -25,6 +32,24 @@ class CaseManager:
                 "status": "CREATED", "created_at": utc_now()}
         self.repository.put_immutable("cases", f"{case_id}-v{version}", case)
         return case
+
+    def revise_case(self, case: Dict[str, Any], changes: Dict[str, Any]) -> Dict[str, Any]:
+        """Create a new immutable case version; never mutate the previous snapshot."""
+        case_id = case.get("case_id")
+        if not case_id or case_id not in self.versions:
+            raise ValueError("case must be created by this manager before revision")
+        forbidden = {"case_id", "case_version", "created_at"} & set(changes)
+        if forbidden:
+            raise ValueError("cannot overwrite identity/version fields: " + ", ".join(sorted(forbidden)))
+        versions = self.versions[case_id]
+        next_version = versions.case_version + 1
+        revised = dict(case)
+        revised.update(changes)
+        revised["case_version"] = next_version
+        revised["revised_at"] = utc_now()
+        self.repository.put_immutable("cases", f"{case_id}-v{next_version}", revised)
+        versions.new_case_version()
+        return revised
 
     def freeze_baseline(self, case: Dict[str, Any]) -> Dict[str, Any]:
         if not case.get("case_id") or not isinstance(case.get("case_version"), int):
