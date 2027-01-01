@@ -38,13 +38,13 @@ def evaluate_case(case: Dict[str, Any], registry_path: str, manifest_path: str,
     missing = [key for key in required if not case.get(key)]
     if missing:
         raise ValueError("case missing required fields: " + ", ".join(missing))
-    evidence = list(evidence_items or case.get("evidence", []))
+    evidence = list(case.get("evidence", [])) if evidence_items is None else list(evidence_items)
     baseline_payload = {
         "case_id": case["case_id"], "case_version": case["case_version"],
         "request_date": case.get("request_date"), "case_type": case.get("case_type"),
         "applicants": case.get("applicants", []), "documents": case.get("documents", []),
         "facts": case.get("facts", []), "ipc_codes": case.get("ipc_codes", []),
-        "claimed_grounds": case.get("claimed_grounds", []), "evidence": case.get("evidence", []),
+        "claimed_grounds": case.get("claimed_grounds", []), "evidence": evidence,
         "required_evidence_by_ground": case.get("required_evidence_by_ground", {}),
         "patent_text": case.get("patent_text", ""),
     }
