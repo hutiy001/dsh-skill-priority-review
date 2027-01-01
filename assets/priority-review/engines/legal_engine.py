@@ -31,7 +31,7 @@ def _fact_value(facts: Dict[str, Any], key: str):
     return None, "UNKNOWN"
 
 
-def _condition(condition: Dict[str, Any], facts: Dict[str, Any]) -> Dict[str, Any]:
+def _condition(condition: Dict[str, Any], facts: Dict[str, Any], severity: str = "") -> Dict[str, Any]:
     key = condition.get("fact")
     if not key:
         return {"status": "UNKNOWN", "reason": "condition has no fact key"}
@@ -56,8 +56,10 @@ def _condition(condition: Dict[str, Any], facts: Dict[str, Any]) -> Dict[str, An
             return {"status": "UNKNOWN", "reason": f"unsupported operator: {op}"}
     except (TypeError, ValueError):
         return {"status": "UNKNOWN", "reason": f"invalid operand for {op}"}
-    return {"status": "PASS" if matched else "FAIL",
-            "reason": f"{key} {op} {expected!r}"}
+    status = "PASS" if matched else "FAIL"
+    if not matched and severity == "scope":
+        status = "NOT_APPLICABLE"
+    return {"status": status, "reason": f"{key} {op} {expected!r}"}
 
 
 def _applies(rule: Dict[str, Any], facts: Dict[str, Any]) -> str:
@@ -183,7 +185,7 @@ def _evaluate_rule(rule: Dict[str, Any], facts: Dict[str, Any],
                 "reason": "reference only; check actual notice, service date and case procedural history"}
 
     if kind == "conditional_bar":
-        return _condition(rule.get("condition", {}), facts)
+        return _condition(rule.get("condition", {}), facts, rule.get("severity", ""))
 
     return _condition(rule.get("condition", {}), facts)
 
