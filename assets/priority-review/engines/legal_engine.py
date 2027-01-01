@@ -134,7 +134,7 @@ def _evaluate_rule(rule: Dict[str, Any], facts: Dict[str, Any],
         requester, requester_state = _fact_value(facts, "requester_role")
         if case_type == "invalidation" and requester_state != "KNOWN":
             return {"status": "UNKNOWN", "reason": "invalidation requester role is unconfirmed"}
-        if requester_state == "KNOWN" and requester in ("local_ip_office", "court", "arbitration_institution"):
+        if requester_state == "KNOWN" and requester in ("local_ip_office", "court", "arbitration_institution", "arbitration_mediation_org"):
             return {"status": "NOT_APPLICABLE", "reason": "request is initiated by a public body/authorized institution"}
         count, count_state = _fact_value(facts, rule.get("count_fact"))
         if count_state != "KNOWN" or not isinstance(count, int) or count < 1:
@@ -150,6 +150,9 @@ def _evaluate_rule(rule: Dict[str, Any], facts: Dict[str, Any],
     if kind == "invalidation_consent":
         requester_is_petitioner, petitioner_state = _fact_value(facts, "requester_is_invalidation_petitioner")
         all_patentees, patentees_state = _fact_value(facts, "all_patentees_consented")
+        requester, requester_state = _fact_value(facts, "requester_role")
+        if requester_state == "KNOWN" and requester in ("local_ip_office", "court", "arbitration_institution", "arbitration_mediation_org"):
+            return {"status": "NOT_APPLICABLE", "reason": "authorized institution submits the request under the separate third-party pathway"}
         if petitioner_state == "KNOWN" and requester_is_petitioner is True:
             return {"status": "PASS", "reason": "invalidation requester is the party submitting the request"}
         if patentees_state == "KNOWN" and all_patentees is True:
@@ -176,7 +179,7 @@ def _evaluate_rule(rule: Dict[str, Any], facts: Dict[str, Any],
             requester, requester_state = _fact_value(facts, "requester_role")
             if requester_state != "KNOWN":
                 return {"status": "UNKNOWN", "reason": "invalidation requester role is unconfirmed"}
-            if requester in ("local_ip_office", "court", "arbitration_institution"):
+            if requester in ("local_ip_office", "court", "arbitration_institution", "arbitration_mediation_org"):
                 return {"status": "NOT_APPLICABLE", "reason": "third-party requester follows the separate request-form/reason pathway"}
         grounds = _ground_list(facts)
         if not grounds:
@@ -219,7 +222,7 @@ def _evaluate_rule(rule: Dict[str, Any], facts: Dict[str, Any],
         requester, requester_state = _fact_value(facts, "requester_role")
         if case_type == "invalidation" and requester_state != "KNOWN":
             return {"status": "UNKNOWN", "reason": "invalidation requester role is unconfirmed"}
-        if case_type == "invalidation" and requester_state == "KNOWN" and requester in ("local_ip_office", "court", "arbitration_institution"):
+        if case_type == "invalidation" and requester_state == "KNOWN" and requester in ("local_ip_office", "court", "arbitration_institution", "arbitration_mediation_org"):
             return {"status": "NOT_APPLICABLE", "reason": "third-party requester pathway uses Article 11(3), not party recommendation"}
         if rule.get("exempt_if_fact_true"):
             exempt, exempt_state = _fact_value(facts, rule["exempt_if_fact_true"])
@@ -239,10 +242,15 @@ def _evaluate_rule(rule: Dict[str, Any], facts: Dict[str, Any],
                 "reason": "recommendation confirmed" if recommended is True else "required recommendation is absent"}
 
     if kind == "third_party_request":
+        case_type, case_state = _fact_value(facts, "case_type")
+        if case_state != "KNOWN":
+            return {"status": "UNKNOWN", "reason": "case type is unconfirmed"}
+        if case_type != "invalidation":
+            return {"status": "NOT_APPLICABLE", "reason": "third-party request rule applies only to invalidation cases"}
         requester, state = _fact_value(facts, "requester_role")
         if state != "KNOWN":
             return {"status": "UNKNOWN", "reason": "requester role is unconfirmed"}
-        if requester not in ("local_ip_office", "court", "arbitration_institution"):
+        if requester not in ("local_ip_office", "court", "arbitration_institution", "arbitration_mediation_org"):
             return {"status": "NOT_APPLICABLE", "reason": "third-party requester pathway not selected"}
         explanation, exp_state = _fact_value(facts, "request_reason_provided")
         return {"status": "PASS" if exp_state == "KNOWN" and explanation is True else "UNKNOWN",
