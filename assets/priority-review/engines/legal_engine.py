@@ -132,6 +132,8 @@ def _evaluate_rule(rule: Dict[str, Any], facts: Dict[str, Any],
         if rule.get("required_for_grounds") and (grounds is None or not set(grounds).intersection(rule["required_for_grounds"])):
             return {"status": "NOT_APPLICABLE", "reason": "consent rule does not apply to the selected statutory ground"}
         requester, requester_state = _fact_value(facts, "requester_role")
+        if case_type == "invalidation" and requester_state != "KNOWN":
+            return {"status": "UNKNOWN", "reason": "invalidation requester role is unconfirmed"}
         if requester_state == "KNOWN" and requester in ("local_ip_office", "court", "arbitration_institution"):
             return {"status": "NOT_APPLICABLE", "reason": "request is initiated by a public body/authorized institution"}
         count, count_state = _fact_value(facts, rule.get("count_fact"))
@@ -170,6 +172,12 @@ def _evaluate_rule(rule: Dict[str, Any], facts: Dict[str, Any],
             return {"status": "UNKNOWN", "reason": "case type is unconfirmed"}
         if case_type not in rule.get("allowed_case_types", []):
             return {"status": "NOT_APPLICABLE", "reason": "evidence clause does not apply to this case pathway"}
+        if case_type == "invalidation":
+            requester, requester_state = _fact_value(facts, "requester_role")
+            if requester_state != "KNOWN":
+                return {"status": "UNKNOWN", "reason": "invalidation requester role is unconfirmed"}
+            if requester in ("local_ip_office", "court", "arbitration_institution"):
+                return {"status": "NOT_APPLICABLE", "reason": "third-party requester follows the separate request-form/reason pathway"}
         grounds = _ground_list(facts)
         if not grounds:
             return {"status": "UNKNOWN", "reason": "claimed grounds are missing"}
@@ -209,11 +217,15 @@ def _evaluate_rule(rule: Dict[str, Any], facts: Dict[str, Any],
         if case_type not in rule.get("allowed_case_types", []):
             return {"status": "NOT_APPLICABLE", "reason": "recommendation clause does not apply to this case pathway"}
         requester, requester_state = _fact_value(facts, "requester_role")
+        if case_type == "invalidation" and requester_state != "KNOWN":
+            return {"status": "UNKNOWN", "reason": "invalidation requester role is unconfirmed"}
         if case_type == "invalidation" and requester_state == "KNOWN" and requester in ("local_ip_office", "court", "arbitration_institution"):
             return {"status": "NOT_APPLICABLE", "reason": "third-party requester pathway uses Article 11(3), not party recommendation"}
         if rule.get("exempt_if_fact_true"):
             exempt, exempt_state = _fact_value(facts, rule["exempt_if_fact_true"])
-            if exempt_state == "KNOWN" and exempt is True:
+            allowed_exempt_types = rule.get("exempt_if_fact_true_for_case_types")
+            if (exempt_state == "KNOWN" and exempt is True and
+                    (not allowed_exempt_types or case_type in allowed_exempt_types)):
                 return {"status": "NOT_APPLICABLE", "reason": "statutory exception applies"}
         grounds = _ground_list(facts)
         if grounds is None:
