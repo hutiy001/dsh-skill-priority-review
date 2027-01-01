@@ -83,7 +83,7 @@ class V2CoreTests(unittest.TestCase):
         registry = ROOT / "assets/priority-review/data/legal/registry.json"
         facts = {"case_type": {"value": "invalidation", "verification_status": "user_confirmed"},
                  "claimed_grounds": {"value": ["A6_3"], "verification_status": "user_confirmed"},
-                 "right_holder_count": {"value": 3, "verification_status": "user_confirmed"}}
+                 "relevant_party_count": {"value": 3, "verification_status": "user_confirmed"}}
         result = evaluate_legal("2026-10-01", "invalidation", facts, str(registry))
         finding = next(x for x in result["findings"] if x["rule_id"] == "2026-A9-CONSENT")
         self.assertEqual(finding["status"], "NOT_APPLICABLE")
