@@ -4,10 +4,17 @@
   "dataset_reconciliation": "pending",
   "policy": "Official CNIPA publications were located and matched to the named classification systems. This verifies source provenance only; it does not certify that every local extracted row, exclusion expression, page locator or keyword exactly matches the official attachment. Dataset reconciliation must be completed before a dataset is marked reviewed.",
   "ipc_currency": {
-    "current_cnipa_ipc": "IPC 2026.01",
-    "effective_from": "2026-01-01",
-    "source_url": "https://www.cnipa.gov.cn/art/2025/12/31/art_75_203420.html",
-    "warning": "Bundled tables intentionally retain their original IPC baselines (2023/2022/2020.01). Do not silently relabel them as IPC 2026.01; perform official IPC concordance and preserve historical mapping versions."
+    "current_cnipa_ipc": "IPC 2027.01",
+    "effective_from": "2027-01-01",
+    "source_url": "https://www.cnipa.gov.cn/art/2026/12/30/art_75_209918.html",
+    "publication_url": "https://www.cnipa.gov.cn/art/2026/12/29/art_3161_209924.html",
+    "revision_summary": {
+      "revised_codes": 713,
+      "new_codes": 541,
+      "deleted_codes": 109,
+      "relocated_codes": 63
+    },
+    "warning": "Bundled mapping tables retain their original IPC baselines (green 2023, digital 2022, strategic mapping file records 2020.01). No IPC 2027.01 concordance has been applied. Matching current 2027 IPC codes against these historical tables must be marked provisional and reviewed using the official old/new concordance."
   },
   "datasets": [
     {
@@ -58,5 +65,11 @@
       "review_status": "pending_row_reconciliation",
       "reconciliation_note": "Official source counts 585 total technology branches; local JSON contains 584 rows. Identify the missing or intentionally omitted row before marking reviewed."
     }
-  ]
+  ],
+  "design_classification": {
+    "current_locarno_edition": "16th edition",
+    "effective_from": "2027-01-01",
+    "source_url": "https://www.cnipa.gov.cn/art/2026/12/29/art_75_209915.html",
+    "warning": "No Locarno 16th edition mapping or design-specific classification validation has been implemented."
+  }
 }
