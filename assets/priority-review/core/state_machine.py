@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import datetime, timezone
-from typing import Dict, List
+from typing import Dict, List, Optional, Any
 
 
 TRANSITIONS = {
@@ -33,6 +33,7 @@ class InvalidTransition(ValueError):
 class CaseWorkflow:
     case_id: str
     state: str = "CREATED"
+    repository: Optional[Any] = None
 
     def __post_init__(self):
         if self.state not in TRANSITIONS:
@@ -45,6 +46,9 @@ class CaseWorkflow:
         event = {"case_id": self.case_id, "from_state": self.state,
                  "to_state": target, "actor": actor, "reason": reason,
                  "timestamp": datetime.now(timezone.utc).isoformat()}
+        if self.repository is not None:
+            event_id = f"{self.case_id}-{len(self.events) + 1:06d}"
+            self.repository.put_immutable("workflow-events", event_id, event)
         self.events.append(event)
         self.state = target
         return event
