@@ -9,6 +9,7 @@ from engines.classification_engine import evaluate as evaluate_classification
 from engines.evidence_engine import assess_ground
 from engines.arbitration_engine import arbitrate
 from quality.quality_gate import evaluate_gates
+from storage.json_repository import JsonRepository
 
 
 def _facts_map(case: Dict[str, Any]) -> Dict[str, Any]:
@@ -29,7 +30,8 @@ def _facts_map(case: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def evaluate_case(case: Dict[str, Any], registry_path: str, manifest_path: str,
-                  evidence_items: Optional[Iterable[Dict[str, Any]]] = None) -> Dict[str, Any]:
+                  evidence_items: Optional[Iterable[Dict[str, Any]]] = None,
+                  repository: Optional[JsonRepository] = None) -> Dict[str, Any]:
     required = ("case_id", "case_version", "case_type", "request_date")
     missing = [key for key in required if not case.get(key)]
     if missing:
@@ -109,4 +111,6 @@ def evaluate_case(case: Dict[str, Any], registry_path: str, manifest_path: str,
             "Human review is required for technical merits, innovation value, transfer prospects and evidence sufficiency.",
         ],
     }
+    if repository is not None:
+        repository.put_immutable("evaluations", snapshot["evaluation_id"], snapshot)
     return snapshot
