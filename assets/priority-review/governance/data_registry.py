@@ -39,5 +39,14 @@ class DataRegistry:
                 raise DataRegistryError(f"entry count mismatch: {rel}: {count}")
             checked.append({"dataset_id": item["dataset_id"], "path": str(rel),
                             "sha256": digest, "entry_count": count,
-                            "review_status": item.get("review_status", "unverified")})
-        return {"datasets": checked, "source_verification": self.manifest.get("source_verification", "unverified")}
+                            "official_statistics": item.get("official_statistics", {}),
+                            "source_url": item.get("source_url"),
+                            "ipc_base": item.get("ipc_base"),
+                            "review_status": item.get("review_status", "unverified"),
+                            "reconciliation_note": item.get("reconciliation_note")})
+        reconciliation_complete = all(x["review_status"] == "reviewed" for x in checked)
+        return {"datasets": checked,
+                "source_verification": self.manifest.get("source_verification", "unverified"),
+                "dataset_reconciliation": self.manifest.get("dataset_reconciliation", "pending"),
+                "reconciliation_complete": reconciliation_complete,
+                "ipc_currency": self.manifest.get("ipc_currency", {})}
