@@ -18,3 +18,7 @@ The local data preserve original IPC baselines: Green IPC 2023; Digital IPC 2022
 
 ## Change impact
 Any legal rule or classification-data change must update provenance, source date, effective date, manifest/hash, run validation and regression tests, and document affected rules/entries. Historical evaluations retain their original rule-set and data identifiers.
+
+
+## Classification interpretation
+CNIPA's 2026-06-24 patent-documentation response explicitly states that the same IPC code may relate to multiple industry categories; IPC alone is not a sufficient basis for deciding whether a patent belongs to a strategic emerging industry. Use the table's keyword qualifiers and substantive technical review. The Key Digital Technologies 2023 source likewise says IPC-to-branch mappings are statistical relationships and keyword summaries further limit the mapping.
