@@ -152,7 +152,7 @@ class V2CoreTests(unittest.TestCase):
 
     def test_ipc_crosswalk_fails_closed_until_reviewed(self):
         crosswalk = ROOT / "assets/priority-review/data/ipc/crosswalk-2027.01.json"
-        result = map_ipc_codes(["H04L9/40"], "IPC 2006.01", "IPC 2027.01", str(crosswalk))
+        result = map_ipc_codes(["H04L9/40"], "IPC 2020.01", "IPC 2027.01", str(crosswalk))
         self.assertEqual(result["status"], "UNAVAILABLE")
         self.assertEqual(result["unmapped_codes"], ["H04L9/40"])
 
@@ -273,7 +273,7 @@ class V2CoreTests(unittest.TestCase):
         self.assertNotIn("green", green["version_mismatches"])
         self.assertIn("strategic", green["version_mismatches"])
         self.assertIn("digital", green["version_mismatches"])
-        strategic = evaluate_classification(["H04L9/40"], "", str(manifest), "IPC 2006.01")
+        strategic = evaluate_classification(["H04L9/40"], "", str(manifest), "IPC 2020.01")
         self.assertNotIn("strategic", strategic["version_mismatches"])
 
     def test_dataset_manifest_matches_bundled_counts(self):
@@ -283,7 +283,7 @@ class V2CoreTests(unittest.TestCase):
         self.assertEqual(result["source_verification"], "verified")
         self.assertFalse(result["reconciliation_complete"])
         strategic = next(x for x in result["datasets"] if x["dataset_id"] == "CN-STRATEGIC-EMERGING-2021")
-        self.assertEqual(strategic["ipc_base"], "IPC 2006.01")
+        self.assertEqual(strategic["ipc_base"], "IPC 2020.01")
         self.assertEqual(result["datasets"][2]["official_statistics"]["technology_branches"], 585)
 
     def test_arbitration_surfaces_conflict(self):
