@@ -43,10 +43,7 @@ $tool = "assets\priority-review\adapters\strict_legacy_cli.py"
 & $py $tool tables
 & $py $tool lookup --table digital --code 4.1.2
 & $py $tool match --case 申请文件.docx --ipc "H04L9/40,G06F9/455"
-& $py $tool judge --case 申请文件.txt --ipc "H04L9/40" --type 发明 `
-  --first-action no --pre-review no --bilateral no --divisional no --same-day-utility no `
-  --already-accelerated no --applicants-count 1 --electronic yes --recommended yes `
-  --grounds 1 --request-date 2026-12-01 --json out.json --md 报告.md
+& $py $tool judge --case 申请文件.txt --ipc "H04L9/40" --type 发明 --first-action no --substantive-exam yes --pre-review no --bilateral no --divisional no --same-day-utility no --already-accelerated no --applicants-count 1 --electronic yes --recommended yes --grounds 1 --request-date 2026-12-01 --json out.json --md 报告.md
 ```
 
 兼容入口会对旧评判逻辑施加保守保护。注意：旧 CLI 的 `--policy`、`--evidence`、`--public-interest` 仍然是文本输入，不能证明实际材料已上传、可定位或经核验；不得将其视为完整证据对象。
