@@ -1,0 +1,20 @@
+# Data and Rule Governance
+
+## Legal rule registry
+`assets/priority-review/data/legal/registry.json` is the only selector for versioned legal rules. The CNIPA 2017 No.76 and 2026 No.85 official source texts and the 2026-08-26 transition notice are verified and linked. Request submission date selects the correct historical regime.
+
+Each rule set remains `status=draft` and `rule_authoring_status=draft_legal_review_required`. Preview selection is allowed only for source-verified rule sets and always returns `PROVISIONAL_*`; final selection requires `status=active` and `rule_authoring_status=reviewed`. Only qualified legal review may authorize that state transition.
+
+## Classification datasets
+`source-manifest.json` distinguishes source provenance from row reconciliation. The three CNIPA official source publications are verified, but local data reconciliation is pending:
+- Green: 201 local JSON rows; official source reports 202 IPC subclasses.
+- Strategic emerging industries: 388 local aggregated rows; official publication describes 1,872 mapping relations.
+- Key digital technologies: 584 local rows; official statistics report 585 technology branches.
+
+These are not equivalent counting units; row-level comparison is required before any dataset is marked reviewed.
+
+## Classification versioning
+The local data preserve original IPC baselines: Green IPC 2023; Digital IPC 2022; Strategic file metadata IPC 2020.01. CNIPA uses IPC 2027.01 from 2027-01-01. Do not silently relabel historical tables or directly match new codes without the official revision concordance. Locarno 16th edition is also effective from 2027-01-01 and is not yet integrated.
+
+## Change impact
+Any legal rule or classification-data change must update provenance, source date, effective date, manifest/hash, run validation and regression tests, and document affected rules/entries. Historical evaluations retain their original rule-set and data identifiers.
