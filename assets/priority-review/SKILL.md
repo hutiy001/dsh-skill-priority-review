@@ -18,12 +18,12 @@ description: 专利优先审查符合性评判。依据《专利优先审查管�
 - 技术方案文本（申请文件正文，.docx/.pdf/.txt/.md 均可）与**著录的 IPC 分类号**（申请人自填或尚未分类要注明"待分类号确认"）。分类号宁少勿乱：不要把说明书里举例提到的分类号当作本案分类号。
 - 哪个理由就备哪份材料：第（二）项要政策文件/目录；第（三）项要实施或他人实施证据；第（四）项要向外提实审的证据；第（五）项要重大意义说明；通通另需第（一）项的三表对应。
 
-**第二步：跑工具。** 优先使用 `adapters/strict_legacy_cli.py` 兼容入口（它调用旧匹配与报告引擎，并对已知不安全结论作保守修正）；`tools/priority_review.py` 是迁移期旧入口，不应绕过适配器直接用于完整 judge。Python 3.8+。子命令：
+**第二步：跑工具。** 优先使用 `adapters/adapters/strict_legacy_cli.py` 兼容入口（它调用旧匹配与报告引擎，并对已知不安全结论作保守修正）；`tools/priority_review.py` 是迁移期旧入口，不应绕过适配器直接用于完整 judge。Python 3.8+。子命令：
 ```
-strict_legacy_cli.py tables
-strict_legacy_cli.py lookup --table green|strategic|digital --code 1.1.1.2
-strict_legacy_cli.py match --case 申请文件.docx --ipc "H04L9/40,G06F9/455"
-strict_legacy_cli.py judge --case 申请文件.txt --ipc "H04L9/40" --type 发明 \
+adapters/strict_legacy_cli.py tables
+adapters/strict_legacy_cli.py lookup --table green|strategic|digital --code 1.1.1.2
+adapters/strict_legacy_cli.py match --case 申请文件.docx --ipc "H04L9/40,G06F9/455"
+adapters/strict_legacy_cli.py judge --case 申请文件.txt --ipc "H04L9/40" --type 发明 \
   --first-action no --pre-review no --bilateral no --divisional no --same-day-utility no \
   --already-accelerated no --applicants-count 1 --electronic yes --recommended yes \
   --grounds 1 --request-date 2026-12-01 --json out.json --md 报告.md
@@ -51,7 +51,7 @@ strict_legacy_cli.py judge --case 申请文件.txt --ipc "H04L9/40" --type 发�
 - `references/priority-measures-2026.md`：办法全文 24 条（按条号整理，仅去 PDF 换行与页码）。
 - `references/tables-notes.md`：三表"有关说明"原文与适用边界。
 - `data/green.json`（201 条）、`data/strategic.json`（388 条）、`data/digital.json`（584 条）：条目含原编号、名称、国际专利分类、关键词概述、PDF 页码。
-- `adapters/strict_legacy_cli.py`：迁移期保守兼容入口。`core/`、`governance/`、`engines/`、`quality/`、`storage/` 已建立 V2 基础模块；旧 `tools/priority_review.py` 暂时保留分类匹配与报告渲染，尚未完成全部领域引擎迁移。
+- `adapters/adapters/strict_legacy_cli.py`：迁移期保守兼容入口。`core/`、`governance/`、`engines/`、`quality/`、`storage/` 已建立 V2 基础模块；旧 `tools/priority_review.py` 暂时保留分类匹配与报告渲染，尚未完成全部领域引擎迁移。
 
 
 ## 五、V2 安全与治理要求
