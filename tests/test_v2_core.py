@@ -6,13 +6,13 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 import sys
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "assets/priority-review"))
 
-from assets.priority_review.core.contracts import canonical_hash
-from assets.priority_review.engines.arbitration_engine import arbitrate
-from assets.priority_review.governance.rule_registry import RuleRegistry, RuleRegistryError
-from assets.priority_review.quality.quality_gate import evaluate_gates
-from assets.priority_review.storage.json_repository import JsonRepository, RepositoryError
+from core.contracts import canonical_hash
+from engines.arbitration_engine import arbitrate
+from governance.rule_registry import RuleRegistry, RuleRegistryError
+from quality.quality_gate import evaluate_gates
+from storage.json_repository import JsonRepository, RepositoryError
 
 
 class V2CoreTests(unittest.TestCase):
