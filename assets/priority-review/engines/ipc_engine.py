@@ -45,3 +45,49 @@ def match_classification(ipc_codes: Iterable[str], patent_text: str = "") -> Lis
             normalized.append(value)
     entries = _LEGACY.build_entries()
     return _LEGACY.run_match(entries, normalized, patent_text)
+
+
+
+def map_ipc_codes(codes: Iterable[str], source_version: str, target_version: str,
+                  crosswalk_path: str) -> Dict[str, Any]:
+    """Map codes only through an imported, reviewed, source-located concordance."""
+    import json
+    from pathlib import Path
+
+    crosswalk = json.loads(Path(crosswalk_path).read_text(encoding="utf-8"))
+    if crosswalk.get("status") != "reviewed":
+        return {"status": "UNAVAILABLE", "mapped_codes": [],
+                "unmapped_codes": list(codes),
+                "reason": "IPC crosswalk has not completed import and independent review"}
+    if crosswalk.get("target_version") != target_version:
+        return {"status": "VERSION_MISMATCH", "mapped_codes": [],
+                "unmapped_codes": list(codes), "reason": "crosswalk target edition mismatch"}
+    index = {}
+    for row in crosswalk.get("mappings", []):
+        if row.get("review_status") != "reviewed" or not row.get("source_locator"):
+            continue
+        if row.get("source_version") != source_version:
+            continue
+        key = normalize_ipc(row.get("source_code", ""))
+        if key in index:
+            raise ValueError(f"duplicate reviewed crosswalk source code: {key}")
+        targets = [normalize_ipc(x) for x in row.get("target_codes", [])]
+        if any(not validate_ipc(x) for x in targets):
+            raise ValueError(f"invalid target IPC code in crosswalk: {key}")
+        index[key] = targets
+
+    mapped, unmapped = [], []
+    for raw in codes:
+        code = normalize_ipc(raw)
+        if not validate_ipc(code):
+            unmapped.append(raw)
+        elif source_version == target_version:
+            mapped.append(code)
+        elif code not in index:
+            unmapped.append(code)
+        else:
+            mapped.extend(index[code])
+    mapped = list(dict.fromkeys(mapped))
+    return {"status": "MAPPED" if not unmapped else "PARTIAL",
+            "mapped_codes": mapped, "unmapped_codes": unmapped,
+            "source_version": source_version, "target_version": target_version}
