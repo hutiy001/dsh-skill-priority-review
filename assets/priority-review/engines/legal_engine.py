@@ -20,6 +20,7 @@ FACT_KEYS = {
     "all_right_holders_consented", "electronic_filing_compliant",
     "recommended", "recommendation_reason_provided", "request_submission_date",
     "relevant_party_count", "requester_role", "request_reason_provided",
+    "all_invalidation_requesters_consented", "all_patentees_consented",
     "false_material_submitted", "integrity_violation_recognized_within_one_year",
 }
 
@@ -172,7 +173,7 @@ def _evaluate_rule(rule: Dict[str, Any], facts: Dict[str, Any],
                 "reason": "all right holders consented" if consent is True else "not all right holders consented"}
 
     if kind == "invalidation_consent":
-        requester_is_petitioner, petitioner_state = _fact_value(facts, "requester_is_invalidation_petitioner")
+        all_requesters, requesters_state = _fact_value(facts, "all_invalidation_requesters_consented")
         all_patentees, patentees_state = _fact_value(facts, "all_patentees_consented")
         third_party = _third_party_path(facts)
         if third_party is True:
@@ -180,13 +181,13 @@ def _evaluate_rule(rule: Dict[str, Any], facts: Dict[str, Any],
         requester, requester_state = _fact_value(facts, "requester_role")
         if requester_state == "KNOWN" and requester in ("local_ip_office", "court", "arbitration_institution", "arbitration_mediation_org"):
             return {"status": "FAIL", "reason": "this institution is not authorized to request the selected statutory ground"}
-        if petitioner_state == "KNOWN" and requester_is_petitioner is True:
-            return {"status": "PASS", "reason": "invalidation requester is the party submitting the request"}
+        if requesters_state == "KNOWN" and all_requesters is True:
+            return {"status": "PASS", "reason": "all invalidation requesters consented"}
         if patentees_state == "KNOWN" and all_patentees is True:
             return {"status": "PASS", "reason": "all patent holders consented"}
-        if petitioner_state == "KNOWN" and patentees_state == "KNOWN":
-            return {"status": "FAIL", "reason": "neither the invalidation requester nor all patent holders have consented"}
-        return {"status": "UNKNOWN", "reason": "invalidation requester consent / all patent-holder consent is unconfirmed"}
+        if requesters_state == "KNOWN" and patentees_state == "KNOWN":
+            return {"status": "FAIL", "reason": "neither all invalidation requesters nor all patent holders consented"}
+        return {"status": "UNKNOWN", "reason": "all invalidation requester consent / all patent-holder consent is unconfirmed"}
 
     if kind == "conditional_electronic":
         case_type, case_state = _fact_value(facts, "case_type")
