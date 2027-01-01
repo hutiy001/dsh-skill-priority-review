@@ -92,6 +92,9 @@
           }
         }
       }
+    },
+    "description": {
+      "type": "string"
     }
   },
   "additionalProperties": false
