@@ -39,6 +39,9 @@ try:
         raise ValueError(f"bundled dataset counts changed: {actual}")
     if result.get("ipc_currency", {}).get("current_cnipa_ipc") != "IPC 2027.01":
         raise ValueError("current IPC edition metadata is stale")
+    strategic = next(item for item in result["datasets"] if item["dataset_id"] == "CN-STRATEGIC-EMERGING-2021")
+    if strategic.get("ipc_base") != "IPC 2006.01":
+        raise ValueError("strategic emerging industries table must retain official IPC 2006.01 baseline")
     print("DATA VALIDATION: PASS")
     print("LEGAL SOURCE GOVERNANCE: PASS (official sources verified; rule sets remain inactive pending legal sign-off)")
     print("DATASET RECONCILIATION: PENDING (provisional matching only)")
