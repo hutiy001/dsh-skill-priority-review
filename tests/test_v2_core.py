@@ -14,7 +14,7 @@ from core.version_manager import VersionManager
 from core.case_manager import CaseManager
 from engines.evidence_engine import assess_ground
 from engines.legal_engine import evaluate as evaluate_legal
-from engines.ipc_engine import validate_ipc, match_code
+from engines.ipc_engine import validate_ipc, match_code, map_ipc_codes
 from engines.document_engine import parse_document
 from engines.arbitration_engine import arbitrate
 from governance.rule_registry import RuleRegistry, RuleRegistryError
@@ -149,6 +149,12 @@ class V2CoreTests(unittest.TestCase):
         result = evaluate_legal("2026-10-01", "utility_model", facts, str(registry))
         finding = next(x for x in result["findings"] if x["rule_id"] == "2026-A8-1")
         self.assertEqual(finding["status"], "RISK")
+
+    def test_ipc_crosswalk_fails_closed_until_reviewed(self):
+        crosswalk = ROOT / "assets/priority-review/data/ipc/crosswalk-2027.01.json"
+        result = map_ipc_codes(["H04L9/40"], "IPC 2006.01", "IPC 2027.01", str(crosswalk))
+        self.assertEqual(result["status"], "UNAVAILABLE")
+        self.assertEqual(result["unmapped_codes"], ["H04L9/40"])
 
     def test_ipc_engine_validates_and_matches_hierarchy(self):
         self.assertTrue(validate_ipc("H04L9/40"))
