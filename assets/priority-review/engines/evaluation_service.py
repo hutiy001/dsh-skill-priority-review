@@ -75,8 +75,16 @@ def evaluate_case(case: Dict[str, Any], registry_path: str, manifest_path: str,
                                             "detail": x["reason"]} for x in evidence_results]}
     arbitration = arbitrate([legal_result, classification_result, evidence_engine_result])
 
-    document_checks = [{"status": "PASS" if case.get("documents") else "UNKNOWN",
-                        "detail": "document records linked" if case.get("documents") else "no document records linked"}]
+    documents = case.get("documents", [])
+    documents_valid = bool(documents) and all(
+        bool(item.get("document_id")) and
+        str(item.get("source_hash", "")).startswith("sha256:") and
+        item.get("extraction_status") == "extracted"
+        for item in documents
+    )
+    document_checks = [{"status": "PASS" if documents_valid else "UNKNOWN",
+                        "detail": "all linked documents have IDs, SHA-256 hashes and extraction status" if documents_valid
+                                  else "documents are absent or lack verified source identity/extraction metadata"}]
     fact_checks = [{"status": "PASS" if case.get("input_baseline_id") else "UNKNOWN",
                     "detail": "input baseline ID supplied" if case.get("input_baseline_id") else "input baseline is not frozen"}]
     legal_checks = [{"status": "PASS" if legal.get("source_verification") == "verified" else "UNKNOWN",
