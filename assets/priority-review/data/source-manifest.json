@@ -50,8 +50,8 @@
         "industry_categories": 40
       },
       "review_status": "pending_row_reconciliation",
-      "reconciliation_note": "Local source metadata and a secondary text transcription of the 2021 table indicate IPC 2020.01. A CNIPA 2026-04-29 consultation inquiry mentions IPC 2006.01 in the question, but the official reply does not confirm that premise and instead directs the user to the CNIPA customer service center. The official DOCX attachment must be independently parsed and checked before changing this baseline. No cross-version mapping is permitted while the conflict remains.",
-      "ipc_base_verification": "conflicted_pending_primary_source_review"
+      "reconciliation_note": "CNIPA's official 2026-07-08 reply explicitly cites IPC 2020.01 as the version used by the 2021 Strategic Emerging Industries table and clarifies that the table keywords further narrow the IPC scope. A 2026-04-29 consultation question mentioned 2006.01, but the response did not confirm that premise; the later 2026-07-08 reply resolves the baseline as IPC 2020.01. Local row aggregation (388 vs 1,872 official mapping relations) still requires reconciliation.",
+      "ipc_base_verification": "verified"
     },
     {
       "dataset_id": "CN-KEY-DIGITAL-2023",
