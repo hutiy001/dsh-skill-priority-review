@@ -88,6 +88,20 @@ class V2CoreTests(unittest.TestCase):
         finding = next(x for x in result["findings"] if x["rule_id"] == "2026-A9-CONSENT")
         self.assertEqual(finding["status"], "NOT_APPLICABLE")
 
+    def test_third_party_invalidation_requester_must_match_article_six_ground(self):
+        registry = ROOT / "assets/priority-review/data/legal/registry.json"
+        base = {"case_type": {"value": "invalidation", "verification_status": "user_confirmed"},
+                "claimed_grounds": {"value": ["A6_2"], "verification_status": "user_confirmed"},
+                "requester_role": {"value": "local_ip_office", "verification_status": "user_confirmed"},
+                "request_reason_provided": {"value": True, "verification_status": "user_confirmed"}}
+        result = evaluate_legal("2026-10-01", "invalidation", base, str(registry))
+        third_party = next(x for x in result["findings"] if x["rule_id"] == "2026-A11-THIRD-PARTY-REQUEST")
+        self.assertEqual(third_party["status"], "FAIL")
+        base["claimed_grounds"] = {"value": ["A6_1"], "verification_status": "user_confirmed"}
+        result = evaluate_legal("2026-10-01", "invalidation", base, str(registry))
+        third_party = next(x for x in result["findings"] if x["rule_id"] == "2026-A11-THIRD-PARTY-REQUEST")
+        self.assertEqual(third_party["status"], "PASS")
+
     def test_article_eight_is_a_risk_not_an_absolute_fail(self):
         registry = ROOT / "assets/priority-review/data/legal/registry.json"
         facts = {"case_type": {"value": "utility_model", "verification_status": "user_confirmed"},
