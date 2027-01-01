@@ -197,9 +197,13 @@ class V2CoreTests(unittest.TestCase):
             case = manager.create_case("CASE-MGR", "invention", "2026-10-01")
             case["facts"] = [{"fact_id": "F1", "fact_key": "substantive_exam",
                               "value": True, "verification_status": "user_confirmed"}]
+            case["claimed_grounds"] = ["A5_1"]
+            case["evidence"] = [{"evidence_id": "EV1"}]
             baseline = manager.freeze_baseline(case)
             self.assertEqual(baseline["case_version"], 1)
             self.assertTrue(baseline["snapshot_hash"].startswith("sha256:"))
+            self.assertEqual(baseline["snapshot"]["claimed_grounds"], ["A5_1"])
+            self.assertEqual(len(baseline["snapshot"]["evidence"]), 1)
             revised = manager.revise_case(case, {"ipc_codes": ["H04L9/40"]})
             self.assertEqual(revised["case_version"], 2)
             stored = manager.repository.get("cases", "CASE-MGR-v1")
