@@ -36,7 +36,8 @@
     "assets",
     "docs",
     "scripts",
-    "README.md"
+    "README.md",
+    "requirements-documents.txt"
   ],
   "scripts": {
     "verify": "node scripts/verify-bundle.mjs .",
