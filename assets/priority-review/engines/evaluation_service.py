@@ -1,6 +1,8 @@
 """End-to-end V2 case evaluation orchestration."""
 from __future__ import annotations
 
+import json
+from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional
 
 from core.contracts import canonical_hash, utc_now
@@ -46,10 +48,16 @@ def evaluate_case(case: Dict[str, Any], registry_path: str, manifest_path: str,
     classification = evaluate_classification(case.get("ipc_codes", []),
                                                case.get("patent_text", ""), manifest_path)
     grounds = case.get("claimed_grounds", [])
+    guides_path = Path(manifest_path).parent / "legal" / "evidence-guides.json"
+    evidence_guides = json.loads(guides_path.read_text(encoding="utf-8")) if guides_path.is_file() else {"grounds": {}}
     evidence_results = []
     for ground in grounds:
-        required_types = case.get("required_evidence_by_ground", {}).get(ground, [])
-        evidence_results.append(assess_ground(ground, required_types, evidence))
+        explicit = case.get("required_evidence_by_ground", {}).get(ground)
+        suggested = evidence_guides.get("grounds", {}).get(ground, {}).get("suggested_types", [])
+        required_types = explicit if explicit is not None else suggested
+        evidence_result = assess_ground(ground, required_types, evidence)
+        evidence_result["requirement_basis"] = "case_explicit" if explicit is not None else "non_binding_evidence_guide"
+        evidence_results.append(evidence_result)
 
     legal_result = {"engine": "legal", "status": legal.get("preliminary_status", legal["status"]),
                     "findings": legal.get("findings", []),
