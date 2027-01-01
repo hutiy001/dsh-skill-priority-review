@@ -54,7 +54,7 @@ def evaluate(ipc_codes: Iterable[str], patent_text: str, manifest_path: str,
         "CNIPA clarifies that the same IPC code may map to multiple industry categories; IPC alone cannot determine industry or legal eligibility. Apply table keywords and substantive technical review.",
         "Official source provenance is verified, but local extracted rows have not completed full row-by-row reconciliation.",
         "Bundled classification systems retain historical IPC baselines; current IPC 2027.01 concordance has not been completed.",
-        "The Strategic Emerging Industries table's IPC edition metadata is conflicted (local 2020.01 vs a 2026 consultation question mentioning 2006.01); that table is excluded from compatible hits until the official DOCX is independently verified.",
+        "The Strategic Emerging Industries table uses IPC 2020.01, explicitly confirmed by CNIPA's 2026-07-08 official reply. Its local rows remain provisional until the 388 aggregated rows are reconciled against the 1,872 official mapping relations.",
         "Hits from a table with a different IPC edition are shown only as unmapped candidates and are excluded from compatible_hits.",
     ]
     if fully_reviewed:
