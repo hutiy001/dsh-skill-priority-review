@@ -17,6 +17,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Install optional document parsers
+        run: python -m pip install -r requirements-documents.txt
       - name: Verify DSH bundle
         run: node scripts/verify-bundle.mjs .
       - name: Verify dataset manifest
