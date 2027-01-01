@@ -490,6 +490,62 @@
             "value": false
           },
           "source_id": "CNIPA-85-ART-22"
+        },
+        {
+          "rule_id": "2026-A12-FEES",
+          "article": "12",
+          "title": "不额外收取优先审查费用",
+          "kind": "deadline_reference",
+          "source_id": "CNIPA-85-ART-12"
+        },
+        {
+          "rule_id": "2026-A13-RECOMMENDATION-INTEGRITY",
+          "article": "13",
+          "title": "省级知识产权局推荐及虚假材料/诚信要求",
+          "kind": "human_review",
+          "source_id": "CNIPA-85-ART-13"
+        },
+        {
+          "rule_id": "2026-A14-CNIPA-REVIEW",
+          "article": "14",
+          "title": "国家知识产权局审核请求书、推荐理由和材料，可允许形式缺陷修改",
+          "kind": "deadline_reference",
+          "source_id": "CNIPA-85-ART-14"
+        },
+        {
+          "rule_id": "2026-A19-QUOTA",
+          "article": "19",
+          "title": "优先审查数量统筹管理",
+          "kind": "deadline_reference",
+          "source_id": "CNIPA-85-ART-19"
+        },
+        {
+          "rule_id": "2026-A20-LOCAL-RECOMMENDATION",
+          "article": "20",
+          "title": "省级知识产权局制定推荐规则",
+          "kind": "deadline_reference",
+          "source_id": "CNIPA-85-ART-20"
+        },
+        {
+          "rule_id": "2026-A21-SUPERVISION",
+          "article": "21",
+          "title": "工作人员依法履职和监督要求",
+          "kind": "deadline_reference",
+          "source_id": "CNIPA-85-ART-21"
+        },
+        {
+          "rule_id": "2026-A23-INTERPRETATION",
+          "article": "23",
+          "title": "国家知识产权局负责解释",
+          "kind": "deadline_reference",
+          "source_id": "CNIPA-85-ART-23"
+        },
+        {
+          "rule_id": "2026-A24-EFFECTIVE",
+          "article": "24",
+          "title": "2026-09-01施行并废止第76号令",
+          "kind": "deadline_reference",
+          "source_id": "CNIPA-85-ART-24"
         }
       ]
     },
@@ -770,7 +826,10 @@
             "invalidation"
           ],
           "source_id": "CNIPA-76-ART-8",
-          "exempt_if_fact_true": "prior_priority_at_examination"
+          "exempt_if_fact_true": "prior_priority_at_examination",
+          "exempt_if_fact_true_for_case_types": [
+            "reexamination"
+          ]
         },
         {
           "rule_id": "2017-A12-TERMINATION",
@@ -785,6 +844,48 @@
           "title": "复审/无效程序终止优先审查情形",
           "kind": "termination_reference",
           "source_id": "CNIPA-76-ART-13"
+        },
+        {
+          "rule_id": "2017-A6-QUOTA",
+          "article": "6",
+          "title": "优先审查数量由国家知识产权局统筹确定",
+          "kind": "deadline_reference",
+          "source_id": "CNIPA-76-ART-6"
+        },
+        {
+          "rule_id": "2017-A9-REVIEW",
+          "article": "9",
+          "title": "国家知识产权局受理审核后及时通知审核意见",
+          "kind": "deadline_reference",
+          "source_id": "CNIPA-76-ART-9"
+        },
+        {
+          "rule_id": "2017-A10-DEADLINES",
+          "article": "10",
+          "title": "同意优先审查后的案件处理期限",
+          "kind": "deadline_reference",
+          "source_id": "CNIPA-76-ART-10"
+        },
+        {
+          "rule_id": "2017-A11-RESPONSE",
+          "article": "11",
+          "title": "发明答复期限2个月；实用新型/外观设计15日",
+          "kind": "deadline_reference",
+          "source_id": "CNIPA-76-ART-11"
+        },
+        {
+          "rule_id": "2017-A14-INTERPRETATION",
+          "article": "14",
+          "title": "国家知识产权局负责解释",
+          "kind": "deadline_reference",
+          "source_id": "CNIPA-76-ART-14"
+        },
+        {
+          "rule_id": "2017-A15-EFFECTIVE",
+          "article": "15",
+          "title": "2017-08-01施行",
+          "kind": "deadline_reference",
+          "source_id": "CNIPA-76-ART-15"
         }
       ]
     }
