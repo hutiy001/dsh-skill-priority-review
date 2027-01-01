@@ -33,7 +33,7 @@
 - 外观设计第16版洛迦诺分类表自2027-01-01实施：https://www.cnipa.gov.cn/art/2026/12/31/art_75_209915.html
 - 洛迦诺产品项转移表：https://www.cnipa.gov.cn/art/2026/12/29/art_3163_209928.html
 
-现有三个分类数据集的基准版本分别登记为绿色技术IPC 2023、关键数字技术IPC 2022、战略性新兴产业本地元数据IPC 2020.01。但战略性新兴产业表存在**版本来源冲突**：本地元数据/二次文本转录显示IPC 2020.01；国家知识产权局2026-04-29咨询问题中提及IPC 2006.01，但答复仅建议联系客户服务中心，并未实质确认该前提。官方DOCX附件已定位，但本轮未能对其正文完成可靠解析。因此登记为 `conflicted_pending_primary_source_review`，分类引擎即使输入IPC 2020.01也排除该表的兼容命中。须先人工核对官方DOCX原文并取得国知局明确答复，再解除冲突。
+现有三个分类数据集的基准版本分别为绿色技术IPC 2023、关键数字技术IPC 2022、战略性新兴产业IPC 2020.01。战略性新兴产业表的版本争议已由后续官方答复解决：2026-04-29咨询问题中提到2006.01，但该次答复并未确认；国家知识产权局2026-07-08针对同一2021参照表的官方答复明确引用《国际专利分类表（IPC 2020.01）》，并说明表内关键词用于进一步限定IPC范围。因此战略性新兴产业表的IPC基准标记为 `verified: IPC 2020.01`。但本地388条聚合行与官方1,872条参照关系的逐行对照仍未完成，不能据此宣称数据表完全核验。
 
 ## 发布门禁
 
@@ -50,5 +50,5 @@
 关键数字技术分类体系官方说明同样要求结合关键词概述开展统计分析；一个IPC分类可对应多个技术分支，统计时应按规则去重。来源：https://www.cnipa.gov.cn/attach/0/d32119ae1faa4fbf9e308824862f87dd.pdf
 
 
-### Strategic emerging industries IPC baseline conflict
-The local `strategic.json` metadata records IPC 2020.01. A 2026-04-29 CNIPA consultation question mentions IPC 2006.01, but the official reply does not confirm that premise and instead directs the user to CNIPA customer service. The official DOCX attachment is linked above but its binary contents were not reliably extracted in this review. The registry therefore marks the baseline `conflicted_pending_primary_source_review`; the classification engine excludes this table from compatible hits until the primary-source conflict is resolved.
+### Strategic emerging industries IPC baseline
+The 2026-07-08 CNIPA official reply explicitly cites IPC 2020.01 as the version used by the 2021 Strategic Emerging Industries table and explains that keywords further narrow the IPC scope: https://www.cnipa.gov.cn/jact/front/mailpubdetail.do?sysid=12&transactId=538675. The earlier 2026-04-29 inquiry mentioned IPC 2006.01 in the question, but its reply did not confirm that premise. The later 2026-07-08 reply resolves the baseline as IPC 2020.01. Local row reconciliation remains pending.
