@@ -257,6 +257,17 @@ class V2CoreTests(unittest.TestCase):
         second = evaluate_case(case, str(registry), str(manifest), [])
         self.assertEqual(first["evaluation_id"], second["evaluation_id"])
 
+    def test_classification_does_not_cross_match_historical_ipc_editions(self):
+        from engines.classification_engine import evaluate as evaluate_classification
+        manifest = ROOT / "assets/priority-review/data/source-manifest.json"
+        current = evaluate_classification(["H04L9/40"], "", str(manifest), "IPC 2027.01")
+        self.assertEqual(current["status"], "PROVISIONAL_MATCHES")
+        self.assertEqual(set(current["version_mismatches"]), {"green", "strategic", "digital"})
+        historical = evaluate_classification(["H04L9/40"], "", str(manifest), "IPC 2023")
+        self.assertNotIn("green", historical["version_mismatches"])
+        self.assertIn("strategic", historical["version_mismatches"])
+        self.assertIn("digital", historical["version_mismatches"])
+
     def test_dataset_manifest_matches_bundled_counts(self):
         manifest = ROOT / "assets/priority-review/data/source-manifest.json"
         result = DataRegistry(str(manifest)).validate()
