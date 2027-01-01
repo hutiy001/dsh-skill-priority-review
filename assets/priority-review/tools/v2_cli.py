@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from engines.evaluation_service import evaluate_case
 from engines.report_engine import render_json, render_markdown
+from storage.json_repository import JsonRepository
 
 
 def main(argv=None):
@@ -21,13 +22,15 @@ def main(argv=None):
     evaluate.add_argument("--evidence", help="evidence JSON array")
     evaluate.add_argument("--json", dest="json_out", required=True)
     evaluate.add_argument("--md", dest="md_out", required=True)
+    evaluate.add_argument("--store", help="optional local directory for immutable evaluation snapshots; choose a secure location")
     args = parser.parse_args(argv)
     if args.command == "evaluate":
         case = json.loads(Path(args.case).read_text(encoding="utf-8"))
         evidence = json.loads(Path(args.evidence).read_text(encoding="utf-8")) if args.evidence else None
         registry = ROOT / "data/legal/registry.json"
         manifest = ROOT / "data/source-manifest.json"
-        snapshot = evaluate_case(case, str(registry), str(manifest), evidence)
+        repository = JsonRepository(args.store) if args.store else None
+        snapshot = evaluate_case(case, str(registry), str(manifest), evidence, repository)
         Path(args.json_out).write_text(render_json(snapshot), encoding="utf-8")
         Path(args.md_out).write_text(render_markdown(snapshot), encoding="utf-8")
         print(json.dumps({"evaluation_id": snapshot["evaluation_id"],
