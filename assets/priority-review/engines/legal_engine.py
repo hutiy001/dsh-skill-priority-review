@@ -173,12 +173,34 @@ def _evaluate_rule(rule: Dict[str, Any], facts: Dict[str, Any],
         grounds = _ground_list(facts)
         if not grounds:
             return {"status": "UNKNOWN", "reason": "claimed grounds are missing"}
-        supplied = {item.get("evidence_type") for item in evidence_items
-                    if item.get("review_status") != "rejected"}
-        missing = [item for item in rule.get("required_evidence", []) if item not in supplied]
-        return {"status": "INSUFFICIENT" if missing else "HUMAN_REVIEW",
-                "reason": "missing evidence types: " + ", ".join(missing) if missing else
-                          "required evidence types are linked; authenticity, relevance and legal sufficiency still need review"}
+        missing = []
+        pending = []
+        for required_type in rule.get("required_evidence", []):
+            candidates = [item for item in evidence_items
+                          if item.get("evidence_type") == required_type]
+            if not candidates:
+                missing.append(required_type)
+                continue
+            verified = []
+            for item in candidates:
+                source_ok = bool(item.get("source_document_id")) and str(item.get("source_hash", "")).startswith("sha256:")
+                location = item.get("source_location") or {}
+                located = bool(location.get("page") or location.get("locator"))
+                accepted = (item.get("extraction_status") == "extracted"
+                            and item.get("authenticity_status") == "verified"
+                            and item.get("relevance_status") == "relevant"
+                            and item.get("review_status") == "accepted"
+                            and source_ok and located)
+                if accepted:
+                    verified.append(item)
+            if not verified:
+                pending.append(required_type)
+        if missing:
+            return {"status": "INSUFFICIENT", "reason": "missing evidence types: " + ", ".join(missing)}
+        if pending:
+            return {"status": "UNKNOWN", "reason": "evidence exists but is not fully verified/accepted: " + ", ".join(pending)}
+        return {"status": "HUMAN_REVIEW",
+                "reason": "required evidence objects passed technical provenance checks; legal relevance and sufficiency still require human review"}
 
     if kind == "recommendation":
         case_type, case_state = _fact_value(facts, "case_type")
@@ -244,7 +266,13 @@ def evaluate(request_date: str, case_type: str, facts: Dict[str, Any],
                          **finding, "source_id": rule.get("source_id")})
 
     statuses = {item["status"] for item in findings}
-    if "FAIL" in statuses:
+    scope_exclusion = any(
+        rule.get("severity") == "scope" and finding.get("status") == "NOT_APPLICABLE"
+        for rule, finding in zip(selected.get("rules", []), findings)
+    )
+    if scope_exclusion:
+        preliminary = "NOT_APPLICABLE"
+    elif "FAIL" in statuses:
         preliminary = "FAIL"
     elif "INSUFFICIENT" in statuses:
         preliminary = "INSUFFICIENT"
