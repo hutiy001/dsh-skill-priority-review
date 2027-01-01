@@ -1,6 +1,6 @@
 {
   "name": "dsh-skill-priority-review",
-  "version": "2.0.0-alpha.1",
+  "version": "2.0.0-alpha.2",
   "type": "module",
   "description": "专利优先审查辅助评判技能：版本化法律规则、IPC/分类表匹配、证据缺口识别、保守结论和可追溯报告。",
   "keywords": [
@@ -42,7 +42,8 @@
     "verify": "node scripts/verify-bundle.mjs .",
     "test:python": "python scripts/run-tests.py",
     "verify:data": "python scripts/verify-data.py",
-    "verify:all": "node scripts/verify-bundle.mjs . && python scripts/verify-data.py && python scripts/run-tests.py"
+    "verify:all": "node scripts/verify-bundle.mjs . && python scripts/verify-data.py && python scripts/run-tests.py",
+    "priority-review-v2": "python assets/priority-review/tools/v2_cli.py"
   },
   "dsh": {
     "displayName": "优先审查评判技能",
