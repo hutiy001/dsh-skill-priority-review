@@ -15,7 +15,7 @@ A modular monolith designed for local/offline execution and staged migration. DS
 - The 2017/2026 CNIPA legal source texts and transition notice have been verified against official CNIPA pages.
 - Rule sets remain `draft_legal_review_required` and inactive until qualified legal review approves their structured clause mappings.
 - Source verification is distinct from rule approval.
-- Classification source provenance is verified; local row reconciliation remains pending.
+- Classification source provenance is verified; local row reconciliation remains pending. The Strategic Emerging Industries IPC baseline is conflicted (local metadata 2020.01 vs 2006.01 mentioned in an inquiry question but not confirmed by the answer) and is fail-closed in matching.
 - Bundled classification systems retain historical IPC baselines. IPC 2027.01 concordance and Locarno 16th edition integration remain outstanding.
 
 ## Non-negotiable boundaries
