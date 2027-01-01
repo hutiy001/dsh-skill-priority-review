@@ -93,6 +93,11 @@
     },
     "status": {
       "type": "string"
+    },
+    "ipc_version": {
+      "type": "string",
+      "default": "IPC 2027.01",
+      "description": "Edition of the IPC codes supplied in ipc_codes; never infer from request date."
     }
   }
 }
