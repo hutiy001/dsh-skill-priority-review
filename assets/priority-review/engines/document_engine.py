@@ -57,7 +57,19 @@ def parse_document(file_path: str) -> Dict[str, Any]:
         for ti, table in enumerate(document.tables, 1):
             for ri, row in enumerate(table.rows, 1):
                 tables.append({"table": ti, "row": ri, "cells": [cell.text for cell in row.cells]})
-        text = "\n".join(item["text"] for item in paragraphs)
+        # Tables often contain claim charts, parameter lists and applicant
+        # metadata. Keep them in extracted text as well as structured locators;
+        # omitting them would silently discard material relevant to review.
+        table_text = [
+            "\\t".join(cell for cell in row["cells"] if cell)
+            for row in tables
+        ]
+        text = "\\n".join(
+            part for part in
+            ["\\n".join(item["text"] for item in paragraphs),
+             "\\n".join(table_text)]
+            if part
+        )
         pages = [{"page": None, "paragraphs": paragraphs, "tables": tables}]
     else:
         try:
