@@ -1,8 +1,8 @@
 {
   "name": "dsh-skill-priority-review",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
-  "description": "专利技术方案是否符合优先审查的评判技能：依据《专利优先审查管理办法》（2026年9月1日施行）与绿色技术、战略性新兴产业、关键数字技术三张专利分类表，逐条核对形式要件与请求理由，给出证据分级结论与命中条目。任何智能体可加载。",
+  "description": "专利优先审查辅助评判技能：版本化法律规则、IPC/分类表匹配、证据缺口识别、保守结论和可追溯报告。",
   "keywords": [
     "dsh",
     "dsh-plugin",
@@ -39,7 +39,10 @@
     "README.md"
   ],
   "scripts": {
-    "verify": "node scripts/verify-bundle.mjs ."
+    "verify": "node scripts/verify-bundle.mjs .",
+    "test:python": "python scripts/run-tests.py",
+    "verify:data": "python scripts/verify-data.py",
+    "verify:all": "node scripts/verify-bundle.mjs . && python scripts/verify-data.py && python scripts/run-tests.py"
   },
   "dsh": {
     "displayName": "优先审查评判技能",
