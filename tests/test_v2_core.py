@@ -263,10 +263,12 @@ class V2CoreTests(unittest.TestCase):
         current = evaluate_classification(["H04L9/40"], "", str(manifest), "IPC 2027.01")
         self.assertEqual(current["status"], "PROVISIONAL_MATCHES")
         self.assertEqual(set(current["version_mismatches"]), {"green", "strategic", "digital"})
-        historical = evaluate_classification(["H04L9/40"], "", str(manifest), "IPC 2023")
-        self.assertNotIn("green", historical["version_mismatches"])
-        self.assertIn("strategic", historical["version_mismatches"])
-        self.assertIn("digital", historical["version_mismatches"])
+        green = evaluate_classification(["H04L9/40"], "", str(manifest), "IPC 2023")
+        self.assertNotIn("green", green["version_mismatches"])
+        self.assertIn("strategic", green["version_mismatches"])
+        self.assertIn("digital", green["version_mismatches"])
+        strategic = evaluate_classification(["H04L9/40"], "", str(manifest), "IPC 2006.01")
+        self.assertNotIn("strategic", strategic["version_mismatches"])
 
     def test_dataset_manifest_matches_bundled_counts(self):
         manifest = ROOT / "assets/priority-review/data/source-manifest.json"
@@ -274,6 +276,8 @@ class V2CoreTests(unittest.TestCase):
         self.assertEqual([x["entry_count"] for x in result["datasets"]], [201, 388, 584])
         self.assertEqual(result["source_verification"], "verified")
         self.assertFalse(result["reconciliation_complete"])
+        strategic = next(x for x in result["datasets"] if x["dataset_id"] == "CN-STRATEGIC-EMERGING-2021")
+        self.assertEqual(strategic["ipc_base"], "IPC 2006.01")
         self.assertEqual(result["datasets"][2]["official_statistics"]["technology_branches"], 585)
 
     def test_arbitration_surfaces_conflict(self):
