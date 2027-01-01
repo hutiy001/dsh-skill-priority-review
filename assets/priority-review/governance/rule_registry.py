@@ -16,7 +16,7 @@ class RuleRegistry:
         self.path = Path(path)
         with self.path.open("r", encoding="utf-8") as stream:
             self.data = json.load(stream)
-        if self.data.get("schema_version") != "1.0":
+        if self.data.get("schema_version") not in ("1.0", "1.1"):
             raise RuleRegistryError("Unsupported rule registry schema_version")
         self.rule_sets = self.data.get("rule_sets", [])
         if not isinstance(self.rule_sets, list):
