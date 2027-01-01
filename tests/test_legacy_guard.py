@@ -42,6 +42,14 @@ class LegacyGuardTests(unittest.TestCase):
         self.assertEqual(result["grounds"][3][0], "needs_material")
         self.assertEqual(result["level"], "MAYBE")
 
+    def test_invalid_date_is_unknown_not_old_law(self):
+        result = module._strict_judge({"grounds": [1], "request_date": "2026-02-31",
+                                       "type": "实用新型", "applicants_count": 1,
+                                       "pre_review": "no", "bilateral": "no"}, [], [], "")
+        self.assertEqual(result["level"], "MAYBE")
+        date_row = next(x for x in result["formal"] if x.get("item") == "施行日期")
+        self.assertEqual(date_row["status"], "unknown")
+
     def test_old_law_does_not_fall_through_to_new_law(self):
         result = module._strict_judge({"grounds": [1], "request_date": "2026-08-01",
                                        "type": "实用新型"}, [], [], "")
