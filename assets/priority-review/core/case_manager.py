@@ -42,6 +42,8 @@ class CaseManager:
         if forbidden:
             raise ValueError("cannot overwrite identity/version fields: " + ", ".join(sorted(forbidden)))
         versions = self.versions[case_id]
+        if case.get("case_version") != versions.case_version:
+            raise ValueError("stale case version; reload the latest version before revising")
         next_version = versions.case_version + 1
         revised = dict(case)
         revised.update(changes)
@@ -54,6 +56,10 @@ class CaseManager:
     def freeze_baseline(self, case: Dict[str, Any]) -> Dict[str, Any]:
         if not case.get("case_id") or not isinstance(case.get("case_version"), int):
             raise ValueError("case identity/version is required")
+        if case.get("case_id") not in self.versions:
+            raise ValueError("case must be created by this manager before baseline freeze")
+        if case.get("case_version") != self.versions[case["case_id"]].case_version:
+            raise ValueError("cannot freeze a stale case version")
         snapshot = {"case_id": case["case_id"], "case_version": case["case_version"],
                     "request_date": case.get("request_date"), "case_type": case.get("case_type"),
                     "applicants": case.get("applicants", []), "documents": case.get("documents", []),
