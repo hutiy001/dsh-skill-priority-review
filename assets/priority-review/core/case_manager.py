@@ -29,6 +29,8 @@ class CaseManager:
                 "case_version": version, "case_type": case_type,
                 "request_date": request_date, "applicants": [],
                 "documents": [], "facts": [], "ipc_codes": [],
+                "claimed_grounds": [], "evidence": [],
+                "required_evidence_by_ground": {}, "patent_text": "",
                 "status": "CREATED", "created_at": utc_now()}
         self.repository.put_immutable("cases", f"{case_id}-v{version}", case)
         return case
@@ -63,7 +65,11 @@ class CaseManager:
         snapshot = {"case_id": case["case_id"], "case_version": case["case_version"],
                     "request_date": case.get("request_date"), "case_type": case.get("case_type"),
                     "applicants": case.get("applicants", []), "documents": case.get("documents", []),
-                    "facts": case.get("facts", []), "ipc_codes": case.get("ipc_codes", [])}
+                    "facts": case.get("facts", []), "ipc_codes": case.get("ipc_codes", []),
+                    "claimed_grounds": case.get("claimed_grounds", []),
+                    "evidence": case.get("evidence", []),
+                    "required_evidence_by_ground": case.get("required_evidence_by_ground", {}),
+                    "patent_text": case.get("patent_text", "")}
         baseline_id = canonical_hash(snapshot).split(":", 1)[1]
         baseline = {"baseline_id": baseline_id, "case_id": case["case_id"],
                     "case_version": case["case_version"], "snapshot": snapshot,
