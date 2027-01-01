@@ -79,6 +79,25 @@ def _ground_list(facts: Dict[str, Any]) -> Optional[List[str]]:
     return list(value) if state == "KNOWN" and isinstance(value, list) else None
 
 
+def _third_party_path(facts: Dict[str, Any]) -> Optional[bool]:
+    """Return True only for the requester/ground combinations expressly authorized."""
+    requester, requester_state = _fact_value(facts, "requester_role")
+    if requester_state != "KNOWN":
+        return None
+    grounds = _ground_list(facts)
+    if grounds is None:
+        return None
+    allowed = {
+        "local_ip_office": {"A6_1", "A4_1"},
+        "court": {"A6_1", "A4_1"},
+        "arbitration_institution": {"A6_3"},
+        "arbitration_mediation_org": {"A4_1"},
+    }
+    if requester not in allowed:
+        return False
+    return bool(set(grounds).intersection(allowed[requester]))
+
+
 def _evaluate_rule(rule: Dict[str, Any], facts: Dict[str, Any],
                    evidence_items: Iterable[Dict[str, Any]]) -> Dict[str, Any]:
     applies = _applies(rule, facts)
@@ -131,11 +150,14 @@ def _evaluate_rule(rule: Dict[str, Any], facts: Dict[str, Any],
         grounds = _ground_list(facts)
         if rule.get("required_for_grounds") and (grounds is None or not set(grounds).intersection(rule["required_for_grounds"])):
             return {"status": "NOT_APPLICABLE", "reason": "consent rule does not apply to the selected statutory ground"}
+        third_party = _third_party_path(facts) if case_type == "invalidation" else False
+        if third_party is None and case_type == "invalidation":
+            return {"status": "UNKNOWN", "reason": "requester role or claimed ground is unconfirmed"}
         requester, requester_state = _fact_value(facts, "requester_role")
-        if case_type == "invalidation" and requester_state != "KNOWN":
-            return {"status": "UNKNOWN", "reason": "invalidation requester role is unconfirmed"}
+        if third_party is True:
+            return {"status": "NOT_APPLICABLE", "reason": "authorized third-party requester is exempt from party consent"}
         if requester_state == "KNOWN" and requester in ("local_ip_office", "court", "arbitration_institution", "arbitration_mediation_org"):
-            return {"status": "NOT_APPLICABLE", "reason": "request is initiated by a public body/authorized institution"}
+            return {"status": "FAIL", "reason": "this institution cannot request the selected statutory ground"}
         count, count_state = _fact_value(facts, rule.get("count_fact"))
         if count_state != "KNOWN" or not isinstance(count, int) or count < 1:
             return {"status": "UNKNOWN", "reason": "right-holder count is missing or invalid"}
@@ -150,9 +172,12 @@ def _evaluate_rule(rule: Dict[str, Any], facts: Dict[str, Any],
     if kind == "invalidation_consent":
         requester_is_petitioner, petitioner_state = _fact_value(facts, "requester_is_invalidation_petitioner")
         all_patentees, patentees_state = _fact_value(facts, "all_patentees_consented")
+        third_party = _third_party_path(facts)
+        if third_party is True:
+            return {"status": "NOT_APPLICABLE", "reason": "authorized institution submits the request under the separate third-party pathway"}
         requester, requester_state = _fact_value(facts, "requester_role")
         if requester_state == "KNOWN" and requester in ("local_ip_office", "court", "arbitration_institution", "arbitration_mediation_org"):
-            return {"status": "NOT_APPLICABLE", "reason": "authorized institution submits the request under the separate third-party pathway"}
+            return {"status": "FAIL", "reason": "this institution is not authorized to request the selected statutory ground"}
         if petitioner_state == "KNOWN" and requester_is_petitioner is True:
             return {"status": "PASS", "reason": "invalidation requester is the party submitting the request"}
         if patentees_state == "KNOWN" and all_patentees is True:
@@ -176,11 +201,14 @@ def _evaluate_rule(rule: Dict[str, Any], facts: Dict[str, Any],
         if case_type not in rule.get("allowed_case_types", []):
             return {"status": "NOT_APPLICABLE", "reason": "evidence clause does not apply to this case pathway"}
         if case_type == "invalidation":
-            requester, requester_state = _fact_value(facts, "requester_role")
-            if requester_state != "KNOWN":
-                return {"status": "UNKNOWN", "reason": "invalidation requester role is unconfirmed"}
-            if requester in ("local_ip_office", "court", "arbitration_institution", "arbitration_mediation_org"):
+            third_party = _third_party_path(facts)
+            if third_party is None:
+                return {"status": "UNKNOWN", "reason": "invalidation requester role or ground is unconfirmed"}
+            if third_party is True:
                 return {"status": "NOT_APPLICABLE", "reason": "third-party requester follows the separate request-form/reason pathway"}
+            requester, requester_state = _fact_value(facts, "requester_role")
+            if requester_state == "KNOWN" and requester in ("local_ip_office", "court", "arbitration_institution", "arbitration_mediation_org"):
+                return {"status": "FAIL", "reason": "this institution is not authorized to request the selected statutory ground"}
         grounds = _ground_list(facts)
         if not grounds:
             return {"status": "UNKNOWN", "reason": "claimed grounds are missing"}
@@ -247,14 +275,17 @@ def _evaluate_rule(rule: Dict[str, Any], facts: Dict[str, Any],
             return {"status": "UNKNOWN", "reason": "case type is unconfirmed"}
         if case_type != "invalidation":
             return {"status": "NOT_APPLICABLE", "reason": "third-party request rule applies only to invalidation cases"}
-        requester, state = _fact_value(facts, "requester_role")
-        if state != "KNOWN":
-            return {"status": "UNKNOWN", "reason": "requester role is unconfirmed"}
-        if requester not in ("local_ip_office", "court", "arbitration_institution", "arbitration_mediation_org"):
-            return {"status": "NOT_APPLICABLE", "reason": "third-party requester pathway not selected"}
+        third_party = _third_party_path(facts)
+        if third_party is None:
+            return {"status": "UNKNOWN", "reason": "requester role or statutory ground is unconfirmed"}
+        if third_party is False:
+            requester, state = _fact_value(facts, "requester_role")
+            if requester in ("local_ip_office", "court", "arbitration_institution", "arbitration_mediation_org"):
+                return {"status": "FAIL", "reason": "institution is not authorized to request the selected invalidation ground"}
+            return {"status": "NOT_APPLICABLE", "reason": "party-initiated request pathway selected"}
         explanation, exp_state = _fact_value(facts, "request_reason_provided")
         return {"status": "PASS" if exp_state == "KNOWN" and explanation is True else "UNKNOWN",
-                "reason": "reason statement must be confirmed"}
+                "reason": "third-party request must include a statement of reasons"}
 
     if kind in ("deadline_reference", "termination_reference"):
         return {"status": "INFORMATIONAL",
