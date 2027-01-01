@@ -42,7 +42,8 @@ def evaluate_case(case: Dict[str, Any], registry_path: str, manifest_path: str,
     evidence = list(case.get("evidence", [])) if evidence_items is None else list(evidence_items)
     baseline_case = dict(case)
     baseline_case["evidence"] = evidence
-    expected_baseline_id = build_baseline(baseline_case)["baseline_id"]
+    expected_baseline = build_baseline(baseline_case)
+    expected_baseline_id = expected_baseline["baseline_id"]
     supplied_baseline_id = case.get("input_baseline_id")
     baseline_hash_matches = bool(supplied_baseline_id) and supplied_baseline_id == expected_baseline_id
     if supplied_baseline_id and not baseline_hash_matches:
@@ -51,7 +52,7 @@ def evaluate_case(case: Dict[str, Any], registry_path: str, manifest_path: str,
     if baseline_hash_matches and repository is not None:
         try:
             stored_baseline = repository.get("baselines", supplied_baseline_id)
-            baseline_persisted = (stored_baseline.get("snapshot_hash") == canonical_hash(baseline_case_snapshot := build_baseline(baseline_case)["snapshot"]))
+            baseline_persisted = (stored_baseline.get("snapshot_hash") == expected_baseline["snapshot_hash"])
         except FileNotFoundError:
             baseline_persisted = False
     baseline_valid = baseline_hash_matches and baseline_persisted
