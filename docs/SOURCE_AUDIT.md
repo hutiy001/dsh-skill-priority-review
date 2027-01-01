@@ -18,7 +18,7 @@
 | 数据集 | 官方来源 | 本地抽取现状 | 尚未完成 |
 |---|---|---|---|
 | 绿色技术专利分类体系 | https://www.cnipa.gov.cn/art/2023/8/30/art_75_187105.html；附件 https://www.cnipa.gov.cn/module/download/downfile.jsp?classid=0&filename=623a4a47623d4823b07d5991b6e8fbae.pdf | 201条JSON行；IPC 2023 | 与官方表逐行核对，确认202行IPC小类统计与201行JSON之间的统计口径差异 |
-| 战略性新兴产业分类与IPC参照表（2021）（试行） | https://www.cnipa.gov.cn/art/2021/2/10/art_75_156716.html；附件 https://www.cnipa.gov.cn/module/download/downfile.jsp?classid=0&filename=70cd2e1a726d481f92b80ed5f515e356.docx | 388条聚合JSON行 | 官方通知说明1,872条参照关系；需对照附件DOCX确认聚合与排除表达式完整性 |
+| 战略性新兴产业分类与IPC参照表（2021）（试行） | https://www.cnipa.gov.cn/art/2021/2/10/art_75_156716.html；附件 https://www.cnipa.gov.cn/module/download/downfile.jsp?classid=0&filename=df0927f185934197b3cc222a84413c98.docx | 388条聚合JSON行 | 官方通知说明1,872条参照关系；需对照附件DOCX确认聚合与排除表达式完整性 |
 | 关键数字技术专利分类体系（2023） | https://www.cnipa.gov.cn/art/2023/9/25/art_75_187769.html；附件 https://www.cnipa.gov.cn/attach/0/d32119ae1faa4fbf9e308824862f87dd.pdf | 584条JSON行 | 官方统计表记载585个技术分支；定位缺失/合并的一行并逐条核对 |
 
 因此当前状态区分为：官方来源 `verified`，数据逐行复核 `pending_row_reconciliation`。匹配结果只能标记为 provisional。
@@ -52,3 +52,6 @@
 
 ### Strategic emerging industries IPC baseline
 The 2026-07-08 CNIPA official reply explicitly cites IPC 2020.01 as the version used by the 2021 Strategic Emerging Industries table and explains that keywords further narrow the IPC scope: https://www.cnipa.gov.cn/jact/front/mailpubdetail.do?sysid=12&transactId=538675. The earlier 2026-04-29 inquiry mentioned IPC 2006.01 in the question, but its reply did not confirm that premise. The later 2026-07-08 reply resolves the baseline as IPC 2020.01. Local row reconciliation remains pending.
+
+### Strategic table attachment link correction
+On 2027-01-01 the attachment link was opened directly from the official CNIPA notice page (2021-02-10). The canonical attachment filename is `df0927f185934197b3cc222a84413c98.docx`; the previous `70cd2e1a...` filename was not the attachment URL exposed by the current official notice page and has been replaced in the source manifest. The official DOCX itself is served as a binary Office archive and could not be reliably parsed in this runtime, so the 388-row local extract and IPC edition conflict remain unresolved. Source notice: https://www.cnipa.gov.cn/art/2021/2/10/art_75_156716.html
