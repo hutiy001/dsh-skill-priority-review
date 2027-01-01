@@ -44,9 +44,17 @@ def evaluate_case(case: Dict[str, Any], registry_path: str, manifest_path: str,
     baseline_case["evidence"] = evidence
     expected_baseline_id = build_baseline(baseline_case)["baseline_id"]
     supplied_baseline_id = case.get("input_baseline_id")
-    baseline_valid = bool(supplied_baseline_id) and supplied_baseline_id == expected_baseline_id
-    if supplied_baseline_id and not baseline_valid:
+    baseline_hash_matches = bool(supplied_baseline_id) and supplied_baseline_id == expected_baseline_id
+    if supplied_baseline_id and not baseline_hash_matches:
         raise ValueError("input_baseline_id does not match the current case inputs; create a new immutable baseline")
+    baseline_persisted = False
+    if baseline_hash_matches and repository is not None:
+        try:
+            stored_baseline = repository.get("baselines", supplied_baseline_id)
+            baseline_persisted = (stored_baseline.get("snapshot_hash") == canonical_hash(baseline_case_snapshot := build_baseline(baseline_case)["snapshot"]))
+        except FileNotFoundError:
+            baseline_persisted = False
+    baseline_valid = baseline_hash_matches and baseline_persisted
     facts = _facts_map(case)
     facts.setdefault("case_type", {"value": case["case_type"], "verification_status": "user_confirmed"})
     facts.setdefault("claimed_grounds", {"value": case.get("claimed_grounds", []),
