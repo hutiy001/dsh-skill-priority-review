@@ -37,7 +37,9 @@ def render_markdown(snapshot: Dict[str, Any]) -> str:
         lines.append(f"| {item.get('article','')} | {item.get('title','')} | {item.get('status','')} | {item.get('reason','')} |")
     lines += ["", "## 二、分类表匹配", "",
               f"- 状态：{snapshot.get('classification', {}).get('status')}",
-              f"- 命中条目：{len(snapshot.get('classification', {}).get('hits', []))}",
+              f"- 输入IPC版本：{snapshot.get('classification', {}).get('input_ipc_version')}",
+              f"- 版本兼容命中：{len(snapshot.get('classification', {}).get('compatible_hits', []))}",
+              f"- 跨版本候选（未映射，不作结论）：{len(snapshot.get('classification', {}).get('unmapped_candidate_hits', []))}",
               f"- 分类数据核验：{snapshot.get('classification', {}).get('data_provenance', {}).get('source_verification')}",
               f"- 分类行复核：{snapshot.get('classification', {}).get('data_provenance', {}).get('dataset_reconciliation')}",
               f"- 当前IPC版本：{snapshot.get('classification', {}).get('data_provenance', {}).get('ipc_currency', {}).get('current_cnipa_ipc')}",
