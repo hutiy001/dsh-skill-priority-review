@@ -68,7 +68,7 @@ def main(argv=None):
         "review_status": "pending_independent_human_review",
         "warning": "A clean exact comparison is not a reviewer sign-off. Confirm extraction fidelity, hierarchy headings, IPC expressions, exclusions, keyword semantics and source locators against the original attachment."
     }
-    Path(args.out).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    Path(args.out).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({k: report[k] for k in ("table", "local_row_count", "official_row_count", "matched_exact_rows", "exact_row_reconciliation", "review_status")}, ensure_ascii=False, indent=2))
     return 0
 
