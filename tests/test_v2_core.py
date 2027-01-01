@@ -118,6 +118,19 @@ class V2CoreTests(unittest.TestCase):
         third_party = next(x for x in result["findings"] if x["rule_id"] == "2026-A11-THIRD-PARTY-REQUEST")
         self.assertEqual(third_party["status"], "PASS")
 
+    def test_false_materials_are_a_hard_block_and_recommendation_reason_is_checked(self):
+        registry = ROOT / "assets/priority-review/data/legal/registry.json"
+        facts = {"case_type": {"value": "utility_model", "verification_status": "user_confirmed"},
+                 "claimed_grounds": {"value": ["A5_2"], "verification_status": "user_confirmed"},
+                 "false_material_submitted": {"value": True, "verification_status": "reviewer_verified"},
+                 "recommended": {"value": True, "verification_status": "user_confirmed"},
+                 "recommendation_reason_provided": {"value": False, "verification_status": "user_confirmed"}}
+        result = evaluate_legal("2026-10-01", "utility_model", facts, str(registry))
+        false_material = next(x for x in result["findings"] if x["rule_id"] == "2026-A13-FALSE-MATERIAL")
+        reason = next(x for x in result["findings"] if x["rule_id"] == "2026-A13-RECOMMENDATION-REASON")
+        self.assertEqual(false_material["status"], "FAIL")
+        self.assertEqual(reason["status"], "FAIL")
+
     def test_article_eight_is_a_risk_not_an_absolute_fail(self):
         registry = ROOT / "assets/priority-review/data/legal/registry.json"
         facts = {"case_type": {"value": "utility_model", "verification_status": "user_confirmed"},
