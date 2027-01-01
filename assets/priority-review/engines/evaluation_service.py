@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional
 
 from core.contracts import canonical_hash, utc_now
+from core.case_manager import build_baseline
 from engines.legal_engine import evaluate as evaluate_legal
 from engines.classification_engine import evaluate as evaluate_classification
 from engines.evidence_engine import assess_ground
@@ -39,16 +40,9 @@ def evaluate_case(case: Dict[str, Any], registry_path: str, manifest_path: str,
     if missing:
         raise ValueError("case missing required fields: " + ", ".join(missing))
     evidence = list(case.get("evidence", [])) if evidence_items is None else list(evidence_items)
-    baseline_payload = {
-        "case_id": case["case_id"], "case_version": case["case_version"],
-        "request_date": case.get("request_date"), "case_type": case.get("case_type"),
-        "applicants": case.get("applicants", []), "documents": case.get("documents", []),
-        "facts": case.get("facts", []), "ipc_codes": case.get("ipc_codes", []),
-        "claimed_grounds": case.get("claimed_grounds", []), "evidence": evidence,
-        "required_evidence_by_ground": case.get("required_evidence_by_ground", {}),
-        "patent_text": case.get("patent_text", ""),
-    }
-    expected_baseline_id = canonical_hash(baseline_payload).split(":", 1)[1]
+    baseline_case = dict(case)
+    baseline_case["evidence"] = evidence
+    expected_baseline_id = build_baseline(baseline_case)["baseline_id"]
     supplied_baseline_id = case.get("input_baseline_id")
     baseline_valid = bool(supplied_baseline_id) and supplied_baseline_id == expected_baseline_id
     if supplied_baseline_id and not baseline_valid:
