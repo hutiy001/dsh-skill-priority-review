@@ -24,6 +24,18 @@ class LegacyGuardTests(unittest.TestCase):
         item = next(x for x in rows if x["item"].startswith("第八条第（一）项"))
         self.assertEqual(item["status"], "unknown")
 
+    def test_invention_stage_must_be_independently_confirmed(self):
+        unknown_rows = module._strict_check_case({"type": "发明", "first_action": "no",
+                                                   "pre_review": "no", "bilateral": "no",
+                                                   "request_date": "2026-10-01"})
+        stage = next(x for x in unknown_rows if x["item"].startswith("第四条第（一）项：实质审查阶段"))
+        self.assertEqual(stage["status"], "unknown")
+        fail_rows = module._strict_check_case({"type": "发明", "first_action": "no",
+                                                "substantive_exam": False, "pre_review": "no",
+                                                "bilateral": "no", "request_date": "2026-10-01"})
+        stage_fail = next(x for x in fail_rows if x["item"].startswith("第四条第（一）项：实质审查阶段"))
+        self.assertEqual(stage_fail["status"], "fail")
+
     def test_narrative_is_not_evidence(self):
         result = module._strict_judge({"grounds": [3], "request_date": "2026-10-01",
                                        "evidence": "已产业化实施"}, [], [], "技术方案")
