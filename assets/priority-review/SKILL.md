@@ -23,12 +23,16 @@ description: 专利优先审查辅助评估。按请求提交日期选择2017年
 
 ### V2 CLI
 
-从仓库根目录执行：
+先冻结输入基线，再运行评估；两步使用同一个安全本地存储目录：
 
 ```powershell
+python assets/priority-review/tools/v2_cli.py freeze `
+  --case case.json --document 申请文件.docx --document 证明材料.pdf `
+  --evidence evidence.json --store .\\priority-review-private `
+  --case-out case.frozen.json
+
 python assets/priority-review/tools/v2_cli.py evaluate `
-  --case assets/priority-review/examples/case.v2.example.json `
-  --document 申请文件.docx --document 证明材料.pdf `
+  --case case.frozen.json --store .\\priority-review-private `
   --json out.json --md report.md
 ```
 
