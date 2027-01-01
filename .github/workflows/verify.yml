@@ -23,3 +23,5 @@ jobs:
         run: python scripts/verify-data.py
       - name: Run Python unit and regression tests
         run: python scripts/run-tests.py
+      - name: Smoke-test V2 CLI
+        run: python scripts/smoke-v2-cli.py
