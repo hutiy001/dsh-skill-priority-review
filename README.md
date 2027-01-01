@@ -32,7 +32,17 @@ plugin_manager install_bundle <克隆目录>
 
 DSH 技能注册入口和资源定位保持兼容。
 
-## 本地使用
+## V2 统一评估
+
+从仓库根目录执行：
+
+```powershell
+python assets/priority-review/tools/v2_cli.py evaluate --case assets/priority-review/examples/case.v2.example.json --json out.json --md report.md
+```
+
+结构化案件事实必须带 `verification_status`，证据对象必须带文件哈希、位置和审核状态。样例见 `assets/priority-review/examples/`。结果目前为预分析，不能作为最终法律结论。
+
+## 旧版兼容 CLI
 
 从仓库根目录执行：
 
