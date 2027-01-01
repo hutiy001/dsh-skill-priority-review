@@ -169,7 +169,11 @@ class V2CoreTests(unittest.TestCase):
                 "ipc_codes": ["H04L9/40"], "documents": [], "facts": {}}
         registry = ROOT / "assets/priority-review/data/legal/registry.json"
         manifest = ROOT / "assets/priority-review/data/source-manifest.json"
-        result = evaluate_case(case, str(registry), str(manifest), [])
+        with tempfile.TemporaryDirectory() as temp:
+            repository = JsonRepository(temp)
+            result = evaluate_case(case, str(registry), str(manifest), [], repository)
+            stored = repository.get("evaluations", result["evaluation_id"])
+            self.assertEqual(stored["evaluation_id"], result["evaluation_id"])
         self.assertFalse(result["final_legal_conclusion_allowed"])
         self.assertNotEqual(result["quality_gate"]["status"], "PASS")
         self.assertTrue(result["evaluation_id"])
@@ -216,6 +220,14 @@ class V2CoreTests(unittest.TestCase):
             workflow.transition("EVALUATION_FROZEN", "test", "skip gates")
         workflow.transition("DOCUMENT_INGESTION", "test", "start")
         self.assertEqual(workflow.state, "DOCUMENT_INGESTION")
+
+    def test_state_machine_persists_append_only_events(self):
+        with tempfile.TemporaryDirectory() as temp:
+            repository = JsonRepository(temp)
+            workflow = CaseWorkflow("CASE-EVENT", repository=repository)
+            workflow.transition("DOCUMENT_INGESTION", "test", "ingest")
+            stored = repository.get("workflow-events", "CASE-EVENT-000001")
+            self.assertEqual(stored["to_state"], "DOCUMENT_INGESTION")
 
     def test_versions_are_independent_and_ordered(self):
         versions = VersionManager()
