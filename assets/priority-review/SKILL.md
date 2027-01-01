@@ -28,8 +28,11 @@ description: 专利优先审查辅助评估。按请求提交日期选择2017年
 ```powershell
 python assets/priority-review/tools/v2_cli.py evaluate `
   --case assets/priority-review/examples/case.v2.example.json `
+  --document 申请文件.docx --document 证明材料.pdf `
   --json out.json --md report.md
 ```
+
+`.txt/.md` 使用标准库解析；`.docx/.pdf` 需先安装可选依赖：`pip install -r requirements-documents.txt`。文件在本地解析，生成SHA-256与来源ID；扫描版PDF当前不执行OCR，需先人工OCR并复核。
 
 若有独立证据清单：
 
