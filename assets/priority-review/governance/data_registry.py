@@ -42,6 +42,7 @@ class DataRegistry:
                             "official_statistics": item.get("official_statistics", {}),
                             "source_url": item.get("source_url"),
                             "ipc_base": item.get("ipc_base"),
+                            "ipc_base_verification": item.get("ipc_base_verification", "unverified"),
                             "review_status": item.get("review_status", "unverified"),
                             "reconciliation_note": item.get("reconciliation_note")})
         reconciliation_complete = all(x["review_status"] == "reviewed" for x in checked)
