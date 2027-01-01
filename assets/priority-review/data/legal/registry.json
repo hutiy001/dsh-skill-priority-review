@@ -506,6 +506,25 @@
           "source_id": "CNIPA-85-ART-13"
         },
         {
+          "rule_id": "2026-A13-FALSE-MATERIAL",
+          "article": "13",
+          "title": "不得提交虚假材料",
+          "condition": {
+            "fact": "false_material_submitted",
+            "operator": "equals",
+            "value": false
+          },
+          "severity": "hard",
+          "source_id": "CNIPA-85-ART-13"
+        },
+        {
+          "rule_id": "2026-A13-RECOMMENDATION-REASON",
+          "article": "13",
+          "title": "省级知识产权局推荐时应说明推荐理由",
+          "kind": "recommendation_reason",
+          "source_id": "CNIPA-85-ART-13"
+        },
+        {
           "rule_id": "2026-A14-CNIPA-REVIEW",
           "article": "14",
           "title": "国家知识产权局审核请求书、推荐理由和材料，可允许形式缺陷修改",
