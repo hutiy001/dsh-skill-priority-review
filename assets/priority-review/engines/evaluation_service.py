@@ -84,10 +84,15 @@ def evaluate_case(case: Dict[str, Any], registry_path: str, manifest_path: str,
         "G3_LEGAL_SOURCE": legal_checks, "G4_CLASSIFICATION": classification_checks,
         "G5_EVIDENCE": evidence_checks, "G6_CONSISTENCY": consistency_checks,
     })
+    evaluation_payload = {
+        "case_id": case["case_id"], "case_version": case["case_version"],
+        "input_baseline_id": case.get("input_baseline_id"),
+        "legal": legal, "classification": classification,
+        "evidence": evidence_results, "arbitration": arbitration,
+        "quality_gate": quality,
+    }
     snapshot = {
-        "evaluation_id": canonical_hash({"case_id": case["case_id"], "case_version": case["case_version"],
-                                          "legal": legal, "classification": classification,
-                                          "evidence": evidence_results, "created_at": utc_now()}).split(":", 1)[1][:24],
+        "evaluation_id": canonical_hash(evaluation_payload).split(":", 1)[1][:24],
         "created_at": utc_now(),
         "case_id": case["case_id"], "case_version": case["case_version"],
         "request_date": case["request_date"], "case_type": case["case_type"],
