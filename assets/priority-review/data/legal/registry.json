@@ -261,7 +261,20 @@
             "value": false
           },
           "risk_fact": "divisional_parent_accelerated",
-          "source_id": "CNIPA-85-ART-8"
+          "source_id": "CNIPA-85-ART-8",
+          "applies_when": {
+            "all": [
+              {
+                "fact": "case_type",
+                "operator": "in",
+                "value": [
+                  "invention",
+                  "utility_model",
+                  "design"
+                ]
+              }
+            ]
+          }
         },
         {
           "rule_id": "2026-A8-2",
@@ -274,7 +287,16 @@
             "value": false
           },
           "risk_fact": "same_day_utility_same_invention",
-          "source_id": "CNIPA-85-ART-8"
+          "source_id": "CNIPA-85-ART-8",
+          "applies_when": {
+            "all": [
+              {
+                "fact": "case_type",
+                "operator": "equals",
+                "value": "invention"
+              }
+            ]
+          }
         },
         {
           "rule_id": "2026-A8-3",
@@ -747,7 +769,8 @@
             "reexamination",
             "invalidation"
           ],
-          "source_id": "CNIPA-76-ART-8"
+          "source_id": "CNIPA-76-ART-8",
+          "exempt_if_fact_true": "prior_priority_at_examination"
         },
         {
           "rule_id": "2017-A12-TERMINATION",
