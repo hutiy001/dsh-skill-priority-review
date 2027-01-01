@@ -1,0 +1,29 @@
+{
+  "template_version": "1.0",
+  "rule_set_id": "CN-PRIORITY-2026-85",
+  "rule_set_sha256": "",
+  "reviewer": {
+    "name": "",
+    "qualification": "",
+    "organization": "",
+    "professional_registration_or_reference": ""
+  },
+  "review_date": "",
+  "official_sources_reviewed": [],
+  "reviewed_rule_ids": [],
+  "rule_coverage_complete": false,
+  "findings": [],
+  "golden_case_run": {
+    "case_count": 0,
+    "case_ids": [],
+    "all_expected_results_approved": false
+  },
+  "unresolved_issues": [],
+  "approval": {
+    "decision": "PENDING",
+    "authorize_activation": false,
+    "signed_artifact_reference": "",
+    "signature_or_verification_reference": ""
+  },
+  "notes": "Copy one file per rule set. Do not fill or sign this template using AI-generated legal analysis; qualified human reviewer must complete it."
+}
