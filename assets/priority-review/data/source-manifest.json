@@ -1,31 +1,62 @@
 {
-  "schema_version": "1.0",
-  "source_verification": "unverified",
-  "policy": "All bundled source PDFs were user-supplied in the original project notes. Verify against official issuing-agency publications before marking a dataset verified or relying on it for a definitive legal conclusion.",
+  "schema_version": "1.1",
+  "source_verification": "verified",
+  "dataset_reconciliation": "pending",
+  "policy": "Official CNIPA publications were located and matched to the named classification systems. This verifies source provenance only; it does not certify that every local extracted row, exclusion expression, page locator or keyword exactly matches the official attachment. Dataset reconciliation must be completed before a dataset is marked reviewed.",
+  "ipc_currency": {
+    "current_cnipa_ipc": "IPC 2026.01",
+    "effective_from": "2026-01-01",
+    "source_url": "https://www.cnipa.gov.cn/art/2025/12/31/art_75_203420.html",
+    "warning": "Bundled tables intentionally retain their original IPC baselines (2023/2022/2020.01). Do not silently relabel them as IPC 2026.01; perform official IPC concordance and preserve historical mapping versions."
+  },
   "datasets": [
     {
-      "dataset_id": "CN-GREEN-TECH",
+      "dataset_id": "CN-GREEN-TECH-2023",
       "path": "green.json",
       "entry_count": 201,
       "ipc_base": "IPC 2023",
-      "review_status": "unverified",
-      "source_description": "User-supplied source PDF; official provenance pending."
+      "source_title": "绿色技术专利分类体系",
+      "source_url": "https://www.cnipa.gov.cn/art/2023/8/30/art_75_187105.html",
+      "attachment_url": "https://www.cnipa.gov.cn/module/download/downfile.jsp?classid=0&filename=623a4a47623d4823b07d5991b6e8fbae.pdf",
+      "official_statistics": {
+        "ipc_sections": 8,
+        "ipc_classes": 72,
+        "ipc_subclasses": 202
+      },
+      "review_status": "pending_row_reconciliation",
+      "reconciliation_note": "Local JSON has 201 rows including hierarchy headings; official publication reports 202 IPC subclasses. These are different counting units and the 201 local rows must be reconciled against all table rows."
     },
     {
       "dataset_id": "CN-STRATEGIC-EMERGING-2021",
       "path": "strategic.json",
       "entry_count": 388,
       "ipc_base": "IPC 2020.01",
-      "review_status": "unverified",
-      "source_description": "User-supplied source PDF; official provenance pending."
+      "source_title": "战略性新兴产业分类与国际专利分类参照关系表（2021）（试行）",
+      "source_url": "https://www.cnipa.gov.cn/art/2021/2/10/art_75_156716.html",
+      "attachment_url": "https://www.cnipa.gov.cn/art/2021/2/10/art_75_156716.html",
+      "official_statistics": {
+        "mapping_relations": 1872,
+        "industry_categories": 40
+      },
+      "review_status": "pending_row_reconciliation",
+      "reconciliation_note": "Local JSON stores 388 aggregated rows while official notice describes 1,872 mapping relations. Verify the extraction and aggregation against the official DOCX attachment; 388 must not be described as the official mapping relation count."
     },
     {
       "dataset_id": "CN-KEY-DIGITAL-2023",
       "path": "digital.json",
       "entry_count": 584,
       "ipc_base": "IPC 2022",
-      "review_status": "unverified",
-      "source_description": "User-supplied source PDF; official provenance pending."
+      "source_title": "关键数字技术专利分类体系（2023）",
+      "source_url": "https://www.cnipa.gov.cn/art/2023/9/25/art_75_187769.html",
+      "attachment_url": "https://www.cnipa.gov.cn/attach/0/d32119ae1faa4fbf9e308824862f87dd.pdf",
+      "official_statistics": {
+        "technology_branches": 585,
+        "ipc_sections": 8,
+        "ipc_classes": 41,
+        "ipc_subclasses": 117
+      },
+      "review_status": "pending_row_reconciliation",
+      "reconciliation_note": "Official source counts 585 total technology branches; local JSON contains 584 rows. Identify the missing or intentionally omitted row before marking reviewed."
     }
   ]
 }
