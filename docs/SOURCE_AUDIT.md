@@ -18,7 +18,7 @@
 | 数据集 | 官方来源 | 本地抽取现状 | 尚未完成 |
 |---|---|---|---|
 | 绿色技术专利分类体系 | https://www.cnipa.gov.cn/art/2023/8/30/art_75_187105.html；附件 https://www.cnipa.gov.cn/module/download/downfile.jsp?classid=0&filename=623a4a47623d4823b07d5991b6e8fbae.pdf | 201条JSON行；IPC 2023 | 与官方表逐行核对，确认202行IPC小类统计与201行JSON之间的统计口径差异 |
-| 战略性新兴产业分类与IPC参照表（2021）（试行） | https://www.cnipa.gov.cn/art/2021/2/10/art_75_156716.html | 388条聚合JSON行 | 官方通知说明1,872条参照关系；需对照附件DOCX确认聚合与排除表达式完整性 |
+| 战略性新兴产业分类与IPC参照表（2021）（试行） | https://www.cnipa.gov.cn/art/2021/2/10/art_75_156716.html；附件 https://www.cnipa.gov.cn/module/download/downfile.jsp?classid=0&filename=df0927f185934197b3cc222a84413c98.docx | 388条聚合JSON行 | 官方通知说明1,872条参照关系；需对照附件DOCX确认聚合与排除表达式完整性 |
 | 关键数字技术专利分类体系（2023） | https://www.cnipa.gov.cn/art/2023/9/25/art_75_187769.html；附件 https://www.cnipa.gov.cn/attach/0/d32119ae1faa4fbf9e308824862f87dd.pdf | 584条JSON行 | 官方统计表记载585个技术分支；定位缺失/合并的一行并逐条核对 |
 
 因此当前状态区分为：官方来源 `verified`，数据逐行复核 `pending_row_reconciliation`。匹配结果只能标记为 provisional。
