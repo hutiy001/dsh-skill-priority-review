@@ -39,6 +39,20 @@ def evaluate_case(case: Dict[str, Any], registry_path: str, manifest_path: str,
     if missing:
         raise ValueError("case missing required fields: " + ", ".join(missing))
     evidence = list(evidence_items or case.get("evidence", []))
+    baseline_payload = {
+        "case_id": case["case_id"], "case_version": case["case_version"],
+        "request_date": case.get("request_date"), "case_type": case.get("case_type"),
+        "applicants": case.get("applicants", []), "documents": case.get("documents", []),
+        "facts": case.get("facts", []), "ipc_codes": case.get("ipc_codes", []),
+        "claimed_grounds": case.get("claimed_grounds", []), "evidence": case.get("evidence", []),
+        "required_evidence_by_ground": case.get("required_evidence_by_ground", {}),
+        "patent_text": case.get("patent_text", ""),
+    }
+    expected_baseline_id = canonical_hash(baseline_payload).split(":", 1)[1]
+    supplied_baseline_id = case.get("input_baseline_id")
+    baseline_valid = bool(supplied_baseline_id) and supplied_baseline_id == expected_baseline_id
+    if supplied_baseline_id and not baseline_valid:
+        raise ValueError("input_baseline_id does not match the current case inputs; create a new immutable baseline")
     facts = _facts_map(case)
     facts.setdefault("case_type", {"value": case["case_type"], "verification_status": "user_confirmed"})
     facts.setdefault("claimed_grounds", {"value": case.get("claimed_grounds", []),
@@ -85,8 +99,8 @@ def evaluate_case(case: Dict[str, Any], registry_path: str, manifest_path: str,
     document_checks = [{"status": "PASS" if documents_valid else "UNKNOWN",
                         "detail": "all linked documents have IDs, SHA-256 hashes and extraction status" if documents_valid
                                   else "documents are absent or lack verified source identity/extraction metadata"}]
-    fact_checks = [{"status": "PASS" if case.get("input_baseline_id") else "UNKNOWN",
-                    "detail": "input baseline ID supplied" if case.get("input_baseline_id") else "input baseline is not frozen"}]
+    fact_checks = [{"status": "PASS" if baseline_valid else "UNKNOWN",
+                    "detail": "input baseline hash matches the current case inputs" if baseline_valid else "input baseline is not frozen"}]
     legal_checks = [{"status": "PASS" if legal.get("source_verification") == "verified" else "UNKNOWN",
                      "detail": "official rule source verified" if legal.get("source_verification") == "verified" else "official source not verified"}]
     if not legal.get("final_legal_conclusion_allowed"):
@@ -105,6 +119,7 @@ def evaluate_case(case: Dict[str, Any], registry_path: str, manifest_path: str,
     evaluation_payload = {
         "case_id": case["case_id"], "case_version": case["case_version"],
         "input_baseline_id": case.get("input_baseline_id"),
+        "baseline_valid": baseline_valid,
         "legal": legal, "classification": classification,
         "evidence": evidence_results, "arbitration": arbitration,
         "quality_gate": quality,
@@ -115,6 +130,7 @@ def evaluate_case(case: Dict[str, Any], registry_path: str, manifest_path: str,
         "case_id": case["case_id"], "case_version": case["case_version"],
         "request_date": case["request_date"], "case_type": case["case_type"],
         "input_baseline_id": case.get("input_baseline_id"),
+        "baseline_valid": baseline_valid,
         "legal": legal, "classification": classification,
         "evidence": evidence_results, "arbitration": arbitration,
         "quality_gate": quality,
