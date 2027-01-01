@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Priority Review Verdict Snapshot",
+  "type": "object",
+  "required": [
+    "evaluation_id",
+    "context",
+    "legal_applicability",
+    "evidence_sufficiency",
+    "conflicts",
+    "quality_gate"
+  ],
+  "properties": {
+    "evaluation_id": {
+      "type": "string"
+    },
+    "context": {
+      "type": "object",
+      "required": [
+        "case_id",
+        "case_version",
+        "input_baseline_id",
+        "request_date",
+        "case_type",
+        "rule_set_id",
+        "data_snapshot_id",
+        "engine_version"
+      ]
+    },
+    "legal_applicability": {
+      "type": "object",
+      "required": [
+        "status"
+      ]
+    },
+    "evidence_sufficiency": {
+      "type": "object",
+      "required": [
+        "status"
+      ]
+    },
+    "conflicts": {
+      "type": "array"
+    },
+    "quality_gate": {
+      "type": "object",
+      "required": [
+        "status"
+      ]
+    },
+    "recommendations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
