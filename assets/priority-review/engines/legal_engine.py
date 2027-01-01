@@ -221,7 +221,7 @@ def _evaluate_rule(rule: Dict[str, Any], facts: Dict[str, Any],
     if kind == "conditional_bar":
         return _condition(rule.get("condition", {}), facts, rule.get("severity", ""))
 
-    return _condition(rule.get("condition", {}), facts)
+    return _condition(rule.get("condition", {}), facts, rule.get("severity", ""))
 
 
 def evaluate(request_date: str, case_type: str, facts: Dict[str, Any],
