@@ -1,0 +1,25 @@
+name: Verify bundle and V2 core
+
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify DSH bundle
+        run: node scripts/verify-bundle.mjs .
+      - name: Verify dataset manifest
+        run: python scripts/verify-data.py
+      - name: Run Python unit and regression tests
+        run: python scripts/run-tests.py
