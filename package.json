@@ -1,6 +1,6 @@
 {
   "name": "dsh-skill-priority-review",
-  "version": "2.0.0",
+  "version": "2.0.0-alpha.1",
   "type": "module",
   "description": "专利优先审查辅助评判技能：版本化法律规则、IPC/分类表匹配、证据缺口识别、保守结论和可追溯报告。",
   "keywords": [
