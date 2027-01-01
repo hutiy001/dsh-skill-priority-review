@@ -57,8 +57,8 @@ def main(argv=None):
 
     evaluate = sub.add_parser("evaluate", help="evaluate a normalized case JSON")
     evaluate.add_argument("--case", required=True, help="normalized case JSON")
-    evaluate.add_argument("--evidence", help="evidence JSON array")
-    evaluate.add_argument("--document", action="append", default=[], help="local source document; repeat as needed")
+    # Evaluation must consume the exact frozen baseline. New evidence/documents
+    # belong in a new freeze/version, not as ad-hoc overrides at evaluation time.
     evaluate.add_argument("--json", dest="json_out", required=True)
     evaluate.add_argument("--md", dest="md_out", required=True)
     evaluate.add_argument("--store", help="same local store used by freeze; verifies baseline and saves immutable evaluation")
@@ -79,7 +79,7 @@ def main(argv=None):
         return 0
 
     if args.command == "evaluate":
-        case = _prepare_case(args.case, args.evidence, args.document)
+        case = _prepare_case(args.case)
         registry = ROOT / "data/legal/registry.json"
         manifest = ROOT / "data/source-manifest.json"
         repository = JsonRepository(args.store) if args.store else None
