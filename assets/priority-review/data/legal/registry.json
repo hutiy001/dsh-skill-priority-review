@@ -1,7 +1,13 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "jurisdiction": "CN",
-  "description": "规则注册表。只有完成官方来源核验并经审核发布的规则集才能标记 active。",
+  "description": "基于国家知识产权局官网发布的官方规章及实施通知建立。来源已核验；规则结构化内容仍须专利法律专业人员审核后才可激活。",
+  "transition_rule": {
+    "rule_id": "CN-TRANSITION-2026-09-01",
+    "source_url": "https://www.cnipa.gov.cn/art/2026/8/26/art_75_207731.html",
+    "rule": "2026-09-01及以后提交的请求适用第85号令；此前已提交的请求仍适用第76号令。",
+    "date_field": "request_submission_date"
+  },
   "rule_sets": [
     {
       "rule_set_id": "CN-PRIORITY-2026-85",
@@ -16,9 +22,446 @@
         "invalidation"
       ],
       "status": "draft",
-      "source_verification": "unverified",
-      "source_note": "仓库现有文本注明来源为用户提供PDF提取；官方原文及生效信息须独立核验后才能发布。",
-      "rules": []
+      "source_verification": "verified",
+      "rule_authoring_status": "draft_legal_review_required",
+      "source_url": "https://www.cnipa.gov.cn/art/2026/7/30/art_74_207457.html",
+      "source_date": "2026-07-28",
+      "source_published": "2026-07-30",
+      "source_id": "CNIPA-85",
+      "source_note": "官方原文逐条核对第1-24条；规则条目由工程侧结构化，待专利法律专业人员审核后激活。",
+      "rules": [
+        {
+          "rule_id": "2026-A4-SCOPE",
+          "article": "4",
+          "title": "案件适用范围",
+          "kind": "case_type",
+          "severity": "hard",
+          "allowed": [
+            "invention",
+            "utility_model",
+            "design",
+            "reexamination",
+            "invalidation"
+          ],
+          "source_id": "CNIPA-85-ART-4"
+        },
+        {
+          "rule_id": "2026-A4-INV-STAGE",
+          "article": "4(1)",
+          "title": "发明申请须处于实审阶段",
+          "applies_when": {
+            "all": [
+              {
+                "fact": "case_type",
+                "operator": "equals",
+                "value": "invention"
+              }
+            ]
+          },
+          "condition": {
+            "fact": "substantive_exam",
+            "operator": "equals",
+            "value": true
+          },
+          "severity": "hard",
+          "source_id": "CNIPA-85-ART-4"
+        },
+        {
+          "rule_id": "2026-A4-INV-FIRST",
+          "article": "4(1)",
+          "title": "发明申请尚未作出首次处理",
+          "applies_when": {
+            "all": [
+              {
+                "fact": "case_type",
+                "operator": "equals",
+                "value": "invention"
+              }
+            ]
+          },
+          "condition": {
+            "fact": "first_action_issued",
+            "operator": "equals",
+            "value": false
+          },
+          "severity": "hard",
+          "source_id": "CNIPA-85-ART-4"
+        },
+        {
+          "rule_id": "2026-A4-EXCLUSION-PRE",
+          "article": "4(2)",
+          "title": "保护中心/快速维权中心预审合格后快速审查不适用本办法",
+          "condition": {
+            "fact": "pre_review_fast_track",
+            "operator": "equals",
+            "value": false
+          },
+          "severity": "scope",
+          "source_id": "CNIPA-85-ART-4"
+        },
+        {
+          "rule_id": "2026-A4-EXCLUSION-BILATERAL",
+          "article": "4(2)",
+          "title": "双边或多边协议优先审查不适用本办法",
+          "condition": {
+            "fact": "bilateral_multilateral_track",
+            "operator": "equals",
+            "value": false
+          },
+          "severity": "scope",
+          "source_id": "CNIPA-85-ART-4"
+        },
+        {
+          "rule_id": "2026-A5-PREMISE-INNOVATION",
+          "article": "5",
+          "title": "具有重要创新价值",
+          "kind": "human_review",
+          "severity": "human",
+          "source_id": "CNIPA-85-ART-5"
+        },
+        {
+          "rule_id": "2026-A5-PREMISE-TRANSFER",
+          "article": "5",
+          "title": "具有转化运用前景",
+          "kind": "human_review",
+          "severity": "human",
+          "source_id": "CNIPA-85-ART-5"
+        },
+        {
+          "rule_id": "2026-A5-1",
+          "article": "5(1)",
+          "title": "新兴产业/未来产业或关键核心技术攻关",
+          "kind": "ground",
+          "ground_id": "A5_1",
+          "allowed_case_types": [
+            "invention",
+            "utility_model",
+            "design",
+            "reexamination"
+          ],
+          "severity": "human",
+          "source_id": "CNIPA-85-ART-5"
+        },
+        {
+          "rule_id": "2026-A5-2",
+          "article": "5(2)",
+          "title": "省级或设区市政府重点鼓励产业",
+          "kind": "ground",
+          "ground_id": "A5_2",
+          "allowed_case_types": [
+            "invention",
+            "utility_model",
+            "design",
+            "reexamination"
+          ],
+          "severity": "human",
+          "source_id": "CNIPA-85-ART-5"
+        },
+        {
+          "rule_id": "2026-A5-3",
+          "article": "5(3)",
+          "title": "产业化实施/准备或他人实施",
+          "kind": "ground",
+          "ground_id": "A5_3",
+          "allowed_case_types": [
+            "invention",
+            "utility_model",
+            "design",
+            "reexamination"
+          ],
+          "severity": "human",
+          "source_id": "CNIPA-85-ART-5"
+        },
+        {
+          "rule_id": "2026-A5-4",
+          "article": "5(4)",
+          "title": "相同主题中国首次申请后向境外提出实审请求",
+          "kind": "ground",
+          "ground_id": "A5_4",
+          "allowed_case_types": [
+            "invention",
+            "utility_model",
+            "design",
+            "reexamination"
+          ],
+          "severity": "human",
+          "source_id": "CNIPA-85-ART-5"
+        },
+        {
+          "rule_id": "2026-A5-5",
+          "article": "5(5)",
+          "title": "国家利益或公共利益重大意义",
+          "kind": "ground",
+          "ground_id": "A5_5",
+          "allowed_case_types": [
+            "invention",
+            "utility_model",
+            "design",
+            "reexamination"
+          ],
+          "severity": "human",
+          "source_id": "CNIPA-85-ART-5"
+        },
+        {
+          "rule_id": "2026-A6-1",
+          "article": "6(1)",
+          "title": "侵权纠纷已请求地方知识产权局处理或向法院起诉",
+          "kind": "ground",
+          "ground_id": "A6_1",
+          "allowed_case_types": [
+            "invalidation"
+          ],
+          "severity": "human",
+          "source_id": "CNIPA-85-ART-6"
+        },
+        {
+          "rule_id": "2026-A6-2",
+          "article": "6(2)",
+          "title": "请求国家知识产权局开展法定行政裁决或调解",
+          "kind": "ground",
+          "ground_id": "A6_2",
+          "allowed_case_types": [
+            "invalidation"
+          ],
+          "severity": "human",
+          "source_id": "CNIPA-85-ART-6"
+        },
+        {
+          "rule_id": "2026-A6-3",
+          "article": "6(3)",
+          "title": "实施许可合同纠纷已请求仲裁",
+          "kind": "ground",
+          "ground_id": "A6_3",
+          "allowed_case_types": [
+            "invalidation"
+          ],
+          "severity": "human",
+          "source_id": "CNIPA-85-ART-6"
+        },
+        {
+          "rule_id": "2026-A6-4",
+          "article": "6(4)",
+          "title": "对国家利益或公共利益具有重大意义",
+          "kind": "ground",
+          "ground_id": "A6_4",
+          "allowed_case_types": [
+            "invalidation"
+          ],
+          "severity": "human",
+          "source_id": "CNIPA-85-ART-6"
+        },
+        {
+          "rule_id": "2026-A8-1",
+          "article": "8(1)",
+          "title": "分案申请且原申请已准予加快审查（一般不予）",
+          "kind": "presumptive_exclusion",
+          "condition": {
+            "fact": "divisional_parent_accelerated",
+            "operator": "equals",
+            "value": false
+          },
+          "risk_fact": "divisional_parent_accelerated",
+          "source_id": "CNIPA-85-ART-8"
+        },
+        {
+          "rule_id": "2026-A8-2",
+          "article": "8(2)",
+          "title": "发明同日对同样发明创造又申请实用新型（一般不予）",
+          "kind": "presumptive_exclusion",
+          "condition": {
+            "fact": "same_day_utility_same_invention",
+            "operator": "equals",
+            "value": false
+          },
+          "risk_fact": "same_day_utility_same_invention",
+          "source_id": "CNIPA-85-ART-8"
+        },
+        {
+          "rule_id": "2026-A8-3",
+          "article": "8(3)",
+          "title": "本程序内已被优先审查或其他加快审查（一般不予）",
+          "kind": "presumptive_exclusion",
+          "condition": {
+            "fact": "already_accelerated_same_procedure",
+            "operator": "equals",
+            "value": false
+          },
+          "risk_fact": "already_accelerated_same_procedure",
+          "source_id": "CNIPA-85-ART-8"
+        },
+        {
+          "rule_id": "2026-A8-4",
+          "article": "8(4)",
+          "title": "第五条第（四）项且有证据表明明显不具授权前景（一般不予）",
+          "kind": "presumptive_exclusion",
+          "applies_when": {
+            "all": [
+              {
+                "fact": "claimed_grounds",
+                "operator": "contains",
+                "value": "A5_4"
+              }
+            ]
+          },
+          "condition": {
+            "fact": "clearly_no_grant_prospect",
+            "operator": "equals",
+            "value": false
+          },
+          "risk_fact": "clearly_no_grant_prospect",
+          "source_id": "CNIPA-85-ART-8"
+        },
+        {
+          "rule_id": "2026-A9-CONSENT",
+          "article": "9",
+          "title": "两个以上申请人/复审请求人/专利权人须全体同意",
+          "kind": "conditional_consent",
+          "count_fact": "right_holder_count",
+          "consent_fact": "all_right_holders_consented",
+          "source_id": "CNIPA-85-ART-9"
+        },
+        {
+          "rule_id": "2026-A10-ELECTRONIC",
+          "article": "10",
+          "title": "符合要求的电子申请方式",
+          "condition": {
+            "fact": "electronic_filing_compliant",
+            "operator": "equals",
+            "value": true
+          },
+          "severity": "hard",
+          "source_id": "CNIPA-85-ART-10"
+        },
+        {
+          "rule_id": "2026-A11-APPLICATION-DOCS",
+          "article": "11(1)",
+          "title": "申请优先审查请求书及与第五条情形相关材料",
+          "kind": "evidence_required",
+          "required_evidence": [
+            "priority_request_form",
+            "ground_supporting_material"
+          ],
+          "allowed_case_types": [
+            "invention",
+            "utility_model",
+            "design"
+          ],
+          "source_id": "CNIPA-85-ART-11"
+        },
+        {
+          "rule_id": "2026-A11-APP-RECOMMENDATION",
+          "article": "11(1)",
+          "title": "申请请求书推荐意见（第五条第（四）项除外）",
+          "kind": "recommendation",
+          "exempt_if_grounds_exact": [
+            "A5_4"
+          ],
+          "allowed_case_types": [
+            "invention",
+            "utility_model",
+            "design"
+          ],
+          "source_id": "CNIPA-85-ART-11"
+        },
+        {
+          "rule_id": "2026-A11-REEXAM-DOCS",
+          "article": "11(2)",
+          "title": "复审案件请求书及第五条情形材料",
+          "kind": "evidence_required",
+          "required_evidence": [
+            "priority_request_form",
+            "ground_supporting_material"
+          ],
+          "allowed_case_types": [
+            "reexamination"
+          ],
+          "source_id": "CNIPA-85-ART-11"
+        },
+        {
+          "rule_id": "2026-A11-REEXAM-REC",
+          "article": "11(2)",
+          "title": "复审案件推荐意见",
+          "kind": "recommendation",
+          "allowed_case_types": [
+            "reexamination"
+          ],
+          "source_id": "CNIPA-85-ART-11"
+        },
+        {
+          "rule_id": "2026-A11-INVALID-DOCS",
+          "article": "11(2)",
+          "title": "无效案件请求书及第五条/第六条情形材料",
+          "kind": "evidence_required",
+          "required_evidence": [
+            "priority_request_form",
+            "ground_supporting_material"
+          ],
+          "allowed_case_types": [
+            "invalidation"
+          ],
+          "source_id": "CNIPA-85-ART-11"
+        },
+        {
+          "rule_id": "2026-A11-INVALID-REC",
+          "article": "11(2)",
+          "title": "无效案件推荐意见",
+          "kind": "recommendation",
+          "allowed_case_types": [
+            "invalidation"
+          ],
+          "source_id": "CNIPA-85-ART-11"
+        },
+        {
+          "rule_id": "2026-A11-THIRD-PARTY-REQUEST",
+          "article": "11(3)",
+          "title": "地方知识产权局/法院/仲裁机构提出无效优先审查请求须提交请求书并说明理由",
+          "kind": "third_party_request",
+          "allowed_case_types": [
+            "invalidation"
+          ],
+          "source_id": "CNIPA-85-ART-11"
+        },
+        {
+          "rule_id": "2026-A15-DEADLINES",
+          "article": "15",
+          "title": "同意优先审查后的法定处理期限",
+          "kind": "deadline_reference",
+          "source_id": "CNIPA-85-ART-15"
+        },
+        {
+          "rule_id": "2026-A16-RESPONSE",
+          "article": "16",
+          "title": "申请人答复期限：发明1个月；实用新型/外观设计15日",
+          "kind": "deadline_reference",
+          "source_id": "CNIPA-85-ART-16"
+        },
+        {
+          "rule_id": "2026-A17-TERMINATION",
+          "article": "17",
+          "title": "申请程序可能终止优先审查的情形",
+          "kind": "termination_reference",
+          "source_id": "CNIPA-85-ART-17"
+        },
+        {
+          "rule_id": "2026-A18-TERMINATION",
+          "article": "18",
+          "title": "复审/无效程序可能终止优先审查的情形",
+          "kind": "termination_reference",
+          "source_id": "CNIPA-85-ART-18"
+        },
+        {
+          "rule_id": "2026-A22-ONE-YEAR-BAR",
+          "article": "22",
+          "title": "违反诚信行为被认定后一年内不予受理",
+          "kind": "conditional_bar",
+          "condition": {
+            "fact": "integrity_violation_recognized_within_one_year",
+            "operator": "equals",
+            "value": false
+          },
+          "source_id": "CNIPA-85-ART-22"
+        }
+      ]
     },
     {
       "rule_set_id": "CN-PRIORITY-2017-76",
@@ -33,9 +476,270 @@
         "invalidation"
       ],
       "status": "draft",
-      "source_verification": "unverified",
-      "source_note": "旧办法规则内容尚未建立并核验；不得用2026年规则代替。",
-      "rules": []
+      "source_verification": "verified",
+      "rule_authoring_status": "draft_legal_review_required",
+      "source_url": "https://www.cnipa.gov.cn/art/2017/7/11/art_99_28206.html",
+      "source_date": "2017-06-27",
+      "source_published": "2017-07-11",
+      "source_id": "CNIPA-76",
+      "source_note": "官方原文逐条核对第1-15条；旧办法案件适用期由2026-08-26官方过渡通知确认。规则条目由工程侧结构化，待专利法律专业人员审核后激活。",
+      "rules": [
+        {
+          "rule_id": "2017-A2-SCOPE",
+          "article": "2",
+          "title": "案件适用范围",
+          "kind": "case_type",
+          "allowed": [
+            "invention",
+            "utility_model",
+            "design",
+            "reexamination",
+            "invalidation"
+          ],
+          "source_id": "CNIPA-76-ART-2"
+        },
+        {
+          "rule_id": "2017-A2-BILATERAL",
+          "article": "2",
+          "title": "双边/多边协议优先审查不适用本办法",
+          "condition": {
+            "fact": "bilateral_multilateral_track",
+            "operator": "equals",
+            "value": false
+          },
+          "severity": "scope",
+          "source_id": "CNIPA-76-ART-2"
+        },
+        {
+          "rule_id": "2017-A2-INV-STAGE",
+          "article": "2(1)",
+          "title": "发明申请处于实质审查阶段",
+          "applies_when": {
+            "all": [
+              {
+                "fact": "case_type",
+                "operator": "equals",
+                "value": "invention"
+              }
+            ]
+          },
+          "condition": {
+            "fact": "substantive_exam",
+            "operator": "equals",
+            "value": true
+          },
+          "severity": "hard",
+          "source_id": "CNIPA-76-ART-2"
+        },
+        {
+          "rule_id": "2017-A3-1",
+          "article": "3(1)",
+          "title": "国家重点发展产业",
+          "kind": "ground",
+          "ground_id": "A3_1",
+          "allowed_case_types": [
+            "invention",
+            "utility_model",
+            "design",
+            "reexamination"
+          ],
+          "severity": "human",
+          "source_id": "CNIPA-76-ART-3"
+        },
+        {
+          "rule_id": "2017-A3-2",
+          "article": "3(2)",
+          "title": "省级/设区市重点鼓励产业",
+          "kind": "ground",
+          "ground_id": "A3_2",
+          "allowed_case_types": [
+            "invention",
+            "utility_model",
+            "design",
+            "reexamination"
+          ],
+          "severity": "human",
+          "source_id": "CNIPA-76-ART-3"
+        },
+        {
+          "rule_id": "2017-A3-3",
+          "article": "3(3)",
+          "title": "互联网/大数据/云计算且技术或产品更新快",
+          "kind": "ground",
+          "ground_id": "A3_3",
+          "allowed_case_types": [
+            "invention",
+            "utility_model",
+            "design",
+            "reexamination"
+          ],
+          "severity": "human",
+          "source_id": "CNIPA-76-ART-3"
+        },
+        {
+          "rule_id": "2017-A3-4",
+          "article": "3(4)",
+          "title": "已做好实施准备/已实施/有证据证明他人实施",
+          "kind": "ground",
+          "ground_id": "A3_4",
+          "allowed_case_types": [
+            "invention",
+            "utility_model",
+            "design",
+            "reexamination"
+          ],
+          "severity": "human",
+          "source_id": "CNIPA-76-ART-3"
+        },
+        {
+          "rule_id": "2017-A3-5",
+          "article": "3(5)",
+          "title": "相同主题中国首次申请后又向境外提出申请",
+          "kind": "ground",
+          "ground_id": "A3_5",
+          "allowed_case_types": [
+            "invention",
+            "utility_model",
+            "design",
+            "reexamination"
+          ],
+          "severity": "human",
+          "source_id": "CNIPA-76-ART-3"
+        },
+        {
+          "rule_id": "2017-A3-6",
+          "article": "3(6)",
+          "title": "国家利益或公共利益重大意义",
+          "kind": "ground",
+          "ground_id": "A3_6",
+          "allowed_case_types": [
+            "invention",
+            "utility_model",
+            "design",
+            "reexamination"
+          ],
+          "severity": "human",
+          "source_id": "CNIPA-76-ART-3"
+        },
+        {
+          "rule_id": "2017-A4-1",
+          "article": "4(1)",
+          "title": "无效案件涉及侵权纠纷且已请求处理/起诉/仲裁调解",
+          "kind": "ground",
+          "ground_id": "A4_1",
+          "allowed_case_types": [
+            "invalidation"
+          ],
+          "severity": "human",
+          "source_id": "CNIPA-76-ART-4"
+        },
+        {
+          "rule_id": "2017-A4-2",
+          "article": "4(2)",
+          "title": "无效案件对国家利益或公共利益具有重大意义",
+          "kind": "ground",
+          "ground_id": "A4_2",
+          "allowed_case_types": [
+            "invalidation"
+          ],
+          "severity": "human",
+          "source_id": "CNIPA-76-ART-4"
+        },
+        {
+          "rule_id": "2017-A5-CONSENT",
+          "article": "5",
+          "title": "申请/复审全体同意；无效请求人或全体专利权人同意",
+          "kind": "conditional_consent",
+          "count_fact": "right_holder_count",
+          "consent_fact": "all_right_holders_consented",
+          "source_id": "CNIPA-76-ART-5"
+        },
+        {
+          "rule_id": "2017-A7-ELECTRONIC",
+          "article": "7",
+          "title": "专利申请或复审请求采用电子申请方式",
+          "kind": "conditional_electronic",
+          "allowed_case_types": [
+            "invention",
+            "utility_model",
+            "design",
+            "reexamination"
+          ],
+          "source_id": "CNIPA-76-ART-7"
+        },
+        {
+          "rule_id": "2017-A8-APPLICATION-DOCS",
+          "article": "8(1)",
+          "title": "申请请求书、现有技术/设计信息材料和相关证明文件",
+          "kind": "evidence_required",
+          "required_evidence": [
+            "priority_request_form",
+            "prior_art_or_design_information",
+            "ground_supporting_material"
+          ],
+          "allowed_case_types": [
+            "invention",
+            "utility_model",
+            "design"
+          ],
+          "source_id": "CNIPA-76-ART-8"
+        },
+        {
+          "rule_id": "2017-A8-APP-RECOMMENDATION",
+          "article": "8(1)",
+          "title": "申请推荐意见（第三条第（五）项除外）",
+          "kind": "recommendation",
+          "exempt_if_grounds_exact": [
+            "A3_5"
+          ],
+          "allowed_case_types": [
+            "invention",
+            "utility_model",
+            "design"
+          ],
+          "source_id": "CNIPA-76-ART-8"
+        },
+        {
+          "rule_id": "2017-A8-REEXAM-DOCS",
+          "article": "8(2)",
+          "title": "复审/无效案件请求书及相关证明文件",
+          "kind": "evidence_required",
+          "required_evidence": [
+            "priority_request_form",
+            "ground_supporting_material"
+          ],
+          "allowed_case_types": [
+            "reexamination",
+            "invalidation"
+          ],
+          "source_id": "CNIPA-76-ART-8"
+        },
+        {
+          "rule_id": "2017-A8-REEXAM-INVALID-REC",
+          "article": "8(2)",
+          "title": "复审/无效案件推荐意见；复审在实审或初审阶段已优先的除外",
+          "kind": "recommendation",
+          "allowed_case_types": [
+            "reexamination",
+            "invalidation"
+          ],
+          "source_id": "CNIPA-76-ART-8"
+        },
+        {
+          "rule_id": "2017-A12-TERMINATION",
+          "article": "12",
+          "title": "申请程序终止优先审查情形",
+          "kind": "termination_reference",
+          "source_id": "CNIPA-76-ART-12"
+        },
+        {
+          "rule_id": "2017-A13-TERMINATION",
+          "article": "13",
+          "title": "复审/无效程序终止优先审查情形",
+          "kind": "termination_reference",
+          "source_id": "CNIPA-76-ART-13"
+        }
+      ]
     }
   ]
 }
