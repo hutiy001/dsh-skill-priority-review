@@ -59,6 +59,8 @@ def _strict_check_case(facts):
 
 
 def _strict_judge(facts, hits, ipc_list, text):
+    # Ensure the legacy judge sees corrected fact semantics as well.
+    legacy.check_case = _strict_check_case
     result = _original_judge(facts, hits, ipc_list, text)
     grounds = facts.get("grounds") or []
     revised = {}
