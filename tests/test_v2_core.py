@@ -53,6 +53,22 @@ class V2CoreTests(unittest.TestCase):
         self.assertTrue(result["status"].startswith("PROVISIONAL_"))
         self.assertFalse(result["final_legal_conclusion_allowed"])
 
+    def test_100_synthetic_variants_never_claim_final_legal_conclusion(self):
+        registry = ROOT / "assets/priority-review/data/legal/registry.json"
+        case_types = ["invention", "utility_model", "design", "reexamination", "invalidation"]
+        dates = ["2026-08-31", "2026-09-01"]
+        for index in range(100):
+            case_type = case_types[index % len(case_types)]
+            request_date = dates[(index // len(case_types)) % len(dates)]
+            grounds = (["A6_1"] if case_type == "invalidation" and request_date == "2026-09-01"
+                       else (["A4_1"] if case_type == "invalidation" else
+                             (["A3_1"] if request_date == "2026-08-31" else ["A5_1"])))
+            facts = {"case_type": {"value": case_type, "verification_status": "user_confirmed"},
+                     "claimed_grounds": {"value": grounds, "verification_status": "user_confirmed"}}
+            result = evaluate_legal(request_date, case_type, facts, str(registry))
+            self.assertFalse(result["final_legal_conclusion_allowed"], msg=f"variant {index}")
+            self.assertTrue(result["status"].startswith("PROVISIONAL_"), msg=f"variant {index}")
+
     def test_transition_selects_2017_for_pre_cutover_requests(self):
         registry = ROOT / "assets/priority-review/data/legal/registry.json"
         facts = {"case_type": {"value": "utility_model", "verification_status": "user_confirmed"},
