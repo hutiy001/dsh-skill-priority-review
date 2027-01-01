@@ -30,6 +30,8 @@ def main(argv=None):
     if args.command == "evaluate":
         case = json.loads(Path(args.case).read_text(encoding="utf-8"))
         evidence = json.loads(Path(args.evidence).read_text(encoding="utf-8")) if args.evidence else None
+        if evidence is not None:
+            case["evidence"] = evidence
         extracted_text = []
         case.setdefault("documents", [])
         for document_path in args.document:
