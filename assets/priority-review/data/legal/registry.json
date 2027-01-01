@@ -338,7 +338,7 @@
           "article": "9",
           "title": "两个以上申请人/复审请求人/专利权人须全体同意",
           "kind": "conditional_consent",
-          "count_fact": "right_holder_count",
+          "count_fact": "relevant_party_count",
           "consent_fact": "all_right_holders_consented",
           "source_id": "CNIPA-85-ART-9",
           "required_for_grounds": [
@@ -736,7 +736,7 @@
           "article": "5",
           "title": "申请/复审请求人全体同意",
           "kind": "conditional_consent",
-          "count_fact": "right_holder_count",
+          "count_fact": "relevant_party_count",
           "consent_fact": "all_right_holders_consented",
           "allowed_case_types": [
             "invention",
