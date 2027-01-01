@@ -1,30 +1,44 @@
 # V2.0 Architecture
 
-## Status
-Architecture baseline implemented incrementally on `feat/priority-review-v2-architecture`. This document describes the target and the code currently present; it does not claim all legacy behavior has been migrated.
+## Architecture style
+A modular monolith designed for local/offline execution and staged migration. DSH registration remains in `index.js`; no microservice runtime is required.
 
-## Architecture
-- **L1 DSH adapter**: keeps `index.js`, package metadata and Cordis registration stable.
-- **L2 case/workflow**: owns case state, case versions and immutable input baselines.
-- **L3 engines**: legal rules, IPC/classification, grounds, evidence and advisory AI analysis. Each returns an independent result.
-- **L4 governance/data**: shared rule registry, source manifest, classification datasets and IPC reference versions.
-- **L5 arbitration/quality**: detects conflicting claims and blocks incomplete evaluations.
-- **L6 reporting/audit**: renders only frozen verdict snapshots.
+## Layers
+- **L1 DSH adapter**: Cordis plugin registration and dynamic SKILL.md loading.
+- **L2 workflow/case**: state machine, case versions, fact confirmation and immutable input baselines.
+- **L3 engines**: legal rule interpreter, IPC/classification facade, evidence assessment, document ingestion, evaluation orchestration and report renderer.
+- **L4 governance/data**: date-aware legal Rule Registry, source manifest, data hashes and IPC edition metadata.
+- **L5 arbitration/quality**: conflict detection, AI advisory boundary and six release gates.
+- **L6 storage/audit**: immutable JSON snapshots and deterministic evaluation IDs.
 
-Security and test/version governance are cross-cutting. The implementation is a modular monolith, not microservices.
+## Legal and data semantics
+- The 2017/2026 CNIPA legal source texts and transition notice have been verified against official CNIPA pages.
+- Rule sets remain `draft_legal_review_required` and inactive until qualified legal review approves their structured clause mappings.
+- Source verification is distinct from rule approval.
+- Classification source provenance is verified; local row reconciliation remains pending.
+- Bundled classification systems retain historical IPC baselines. IPC 2027.01 concordance and Locarno 16th edition integration remain outstanding.
 
 ## Non-negotiable boundaries
-1. AI output is advisory and cannot mutate deterministic rule results.
-2. A narrative assertion is not a submitted or verified evidence object.
-3. Missing facts are UNKNOWN, not PASS or NOT_APPLICABLE.
-4. Article 8 wording “一般不予” is surfaced as a presumptive adverse condition requiring review, not silently upgraded to an absolute prohibition.
-5. Rule selection requires exactly one verified active rule set for request date and case type.
-6. Reports must bind to a frozen evaluation ID and immutable input/rule/data versions.
+1. AI output is advisory and cannot mutate deterministic legal results.
+2. User narrative is not an evidence object.
+3. Unverified facts are UNKNOWN, never PASS.
+4. Article 8 “一般不予” is a presumptive risk, not automatically an absolute prohibition.
+5. Scope exclusions are distinct from substantive eligibility failures.
+6. Only legally reviewed active rule sets can produce final legal determinations; draft rule sets produce provisional analysis only.
+7. Reports bind to evaluation ID, case version, rule-set ID, source URL, data hashes and input baseline.
 
-## Current implementation status
-- Added domain contracts, canonical hashing, case workflow/version management, conservative rule registry, data manifest validation, immutable local JSON repository, arbitration and six-gate quality control.
-- Added legal-rule evaluator, Article 5/6 ground catalogues, evidence-object assessment, document ingestion, IPC facade and classification facade.
-- Added strict compatibility CLI adapter to guard known unsafe shortcuts while retaining the existing legacy matching/report engine. The adapter now collects invention substantive-examination stage separately and keeps unverified legal sources provisional.
-- Existing `priority_review.py` remains the legacy implementation behind the new IPC facade during staged migration. The new legal evaluator is data-driven but cannot make determinations until verified rules are authored and published. Full replacement of the legacy CLI/report path remains outstanding.
-- The 2017 and 2026 legal rule sets and all three classification datasets remain unverified in the registry until official-source review is completed.
-- Expert-reviewed golden dataset is not yet present; the directory contains its acceptance specification only.
+## Implemented
+- Contracts, schemas, state machine, independent version manager and immutable case revisions/baselines.
+- Official-source-aware Rule Registry with separate preview and final selection.
+- 2017 and 2026 structured article catalogues and conservative legal-rule interpreter.
+- Evidence provenance checks, local document parser, IPC and classification facades.
+- End-to-end evaluation service, arbitration, six quality gates and JSON/Markdown report renderer.
+- V2 JSON CLI and strict legacy compatibility adapter.
+- CI for bundle validation, source/data governance and Python regression tests.
+
+## Outstanding release gates
+- Qualified legal review and approval of structured rules.
+- Row-by-row classification reconciliation, including known 201/202, 388/1,872 and 584/585 count differences.
+- IPC 2027.01 and Locarno 16th edition concordance.
+- 100+ expert-reviewed golden cases.
+- DSH real-runtime installation and end-to-end acceptance.
