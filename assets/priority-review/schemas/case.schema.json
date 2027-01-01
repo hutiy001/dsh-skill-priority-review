@@ -33,7 +33,8 @@
     },
     "request_date": {
       "type": "string",
-      "format": "date"
+      "format": "date",
+      "description": "Priority-review request submission date; controls transitional rule selection."
     },
     "applicants": {
       "type": "array",
@@ -48,16 +49,41 @@
       }
     },
     "facts": {
-      "type": "array",
-      "items": {
-        "type": "object"
-      }
+      "oneOf": [
+        {
+          "type": "array",
+          "items": {
+            "$ref": "facts.schema.json"
+          }
+        },
+        {
+          "type": "object"
+        }
+      ]
     },
     "ipc_codes": {
       "type": "array",
       "items": {
         "type": "string"
       }
+    },
+    "claimed_grounds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "evidence.schema.json"
+      }
+    },
+    "required_evidence_by_ground": {
+      "type": "object"
+    },
+    "patent_text": {
+      "type": "string"
     },
     "input_baseline_id": {
       "type": [
