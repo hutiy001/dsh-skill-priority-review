@@ -274,7 +274,8 @@ class V2CoreTests(unittest.TestCase):
         self.assertIn("strategic", green["version_mismatches"])
         self.assertIn("digital", green["version_mismatches"])
         strategic = evaluate_classification(["H04L9/40"], "", str(manifest), "IPC 2020.01")
-        self.assertNotIn("strategic", strategic["version_mismatches"])
+        self.assertIn("strategic", strategic["version_mismatches"])
+        self.assertIn("strategic", strategic["baseline_conflicts"])
 
     def test_dataset_manifest_matches_bundled_counts(self):
         manifest = ROOT / "assets/priority-review/data/source-manifest.json"
@@ -284,6 +285,7 @@ class V2CoreTests(unittest.TestCase):
         self.assertFalse(result["reconciliation_complete"])
         strategic = next(x for x in result["datasets"] if x["dataset_id"] == "CN-STRATEGIC-EMERGING-2021")
         self.assertEqual(strategic["ipc_base"], "IPC 2020.01")
+        self.assertEqual(strategic["ipc_base_verification"], "conflicted_pending_primary_source_review")
         self.assertEqual(result["datasets"][2]["official_statistics"]["technology_branches"], 585)
 
     def test_arbitration_surfaces_conflict(self):
