@@ -11,6 +11,11 @@ sys.path.insert(0, str(ROOT / "assets/priority-review"))
 from core.contracts import canonical_hash
 from core.state_machine import CaseWorkflow, InvalidTransition
 from core.version_manager import VersionManager
+from core.case_manager import CaseManager
+from engines.evidence_engine import assess_ground
+from engines.legal_engine import evaluate as evaluate_legal
+from engines.ipc_engine import validate_ipc, match_code
+from engines.document_engine import parse_document
 from engines.arbitration_engine import arbitrate
 from governance.rule_registry import RuleRegistry, RuleRegistryError
 from governance.data_registry import DataRegistry
@@ -32,6 +37,43 @@ class V2CoreTests(unittest.TestCase):
         registry = RuleRegistry(str(ROOT / "assets/priority-review/data/legal/registry.json"))
         with self.assertRaises(RuleRegistryError):
             registry.select("2026-02-31", "invention")
+
+    def test_legal_engine_refuses_unverified_rule_set(self):
+        registry = ROOT / "assets/priority-review/data/legal/registry.json"
+        result = evaluate_legal("2026-10-01", "invention", {}, str(registry))
+        self.assertEqual(result["status"], "UNKNOWN")
+        self.assertIsNone(result["rule_set_id"])
+
+    def test_ipc_engine_validates_and_matches_hierarchy(self):
+        self.assertTrue(validate_ipc("H04L9/40"))
+        self.assertFalse(validate_ipc("Z99Z99/99"))
+        self.assertTrue(match_code("H04L9*", "H04L9/40"))
+
+    def test_evidence_requires_real_verified_source(self):
+        pending = {"evidence_id": "E1", "evidence_type": "implementation",
+                   "source_document_id": "DOC1", "source_hash": "sha256:" + "a" * 64,
+                   "source_location": {"page": 2}, "extraction_status": "extracted",
+                   "authenticity_status": "unknown", "relevance_status": "relevant",
+                   "review_status": "pending", "supports_ground_ids": ["A5_3"]}
+        result = assess_ground("A5_3", ["implementation"], [pending])
+        self.assertEqual(result["status"], "UNKNOWN")
+
+    def test_case_manager_freezes_immutable_baseline(self):
+        with tempfile.TemporaryDirectory() as temp:
+            manager = CaseManager(JsonRepository(temp))
+            case = manager.create_case("CASE-MGR", "invention", "2026-10-01")
+            case["facts"] = [{"fact_id": "F1", "verification_status": "user_confirmed"}]
+            baseline = manager.freeze_baseline(case)
+            self.assertEqual(baseline["case_version"], 1)
+            self.assertTrue(baseline["snapshot_hash"].startswith("sha256:"))
+
+    def test_document_engine_hashes_local_text(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "application.txt"
+            path.write_text("IPC: H04L9/40", encoding="utf-8")
+            result = parse_document(str(path))
+            self.assertEqual(result["media_type"], "txt")
+            self.assertTrue(result["source_hash"].startswith("sha256:"))
 
     def test_dataset_manifest_matches_bundled_counts(self):
         manifest = ROOT / "assets/priority-review/data/source-manifest.json"
