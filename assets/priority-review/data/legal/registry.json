@@ -28,7 +28,7 @@
       "source_date": "2026-07-28",
       "source_published": "2026-07-30",
       "source_id": "CNIPA-85",
-      "source_note": "官方原文逐条核对第1-24条；规则条目由工程侧结构化，待专利法律专业人员审核后激活。",
+      "source_note": "官方原文逐条核对第1-24条；规则条目由工程侧结构化，待专利法律专业人员审核后激活。 Article 9 consent scope is limited to requests under Article 5 or Article 6(1); public-body/institution initiated requests are handled separately.",
       "rules": [
         {
           "rule_id": "2026-A4-SCOPE",
@@ -318,7 +318,15 @@
           "kind": "conditional_consent",
           "count_fact": "right_holder_count",
           "consent_fact": "all_right_holders_consented",
-          "source_id": "CNIPA-85-ART-9"
+          "source_id": "CNIPA-85-ART-9",
+          "required_for_grounds": [
+            "A5_1",
+            "A5_2",
+            "A5_3",
+            "A5_4",
+            "A5_5",
+            "A6_1"
+          ]
         },
         {
           "rule_id": "2026-A10-ELECTRONIC",
@@ -646,12 +654,28 @@
           "source_id": "CNIPA-76-ART-4"
         },
         {
-          "rule_id": "2017-A5-CONSENT",
+          "rule_id": "2017-A5-CONSENT-APPLICATIONS",
           "article": "5",
-          "title": "申请/复审全体同意；无效请求人或全体专利权人同意",
+          "title": "申请/复审请求人全体同意",
           "kind": "conditional_consent",
           "count_fact": "right_holder_count",
           "consent_fact": "all_right_holders_consented",
+          "allowed_case_types": [
+            "invention",
+            "utility_model",
+            "design",
+            "reexamination"
+          ],
+          "source_id": "CNIPA-76-ART-5"
+        },
+        {
+          "rule_id": "2017-A5-CONSENT-INVALIDATION",
+          "article": "5",
+          "title": "无效案件由无效请求人或全体专利权人同意",
+          "kind": "invalidation_consent",
+          "allowed_case_types": [
+            "invalidation"
+          ],
           "source_id": "CNIPA-76-ART-5"
         },
         {
