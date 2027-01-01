@@ -235,6 +235,17 @@ class V2CoreTests(unittest.TestCase):
         self.assertNotEqual(result["quality_gate"]["status"], "PASS")
         self.assertTrue(result["evaluation_id"])
 
+    def test_evaluation_rejects_baseline_tampering(self):
+        from engines.evaluation_service import evaluate_case
+        case = {"case_id": "TAMPER-1", "case_version": 1, "case_type": "utility_model",
+                "request_date": "2026-10-01", "claimed_grounds": ["A5_1"],
+                "ipc_codes": [], "documents": [], "facts": {},
+                "input_baseline_id": "0" * 64}
+        registry = ROOT / "assets/priority-review/data/legal/registry.json"
+        manifest = ROOT / "assets/priority-review/data/source-manifest.json"
+        with self.assertRaises(ValueError):
+            evaluate_case(case, str(registry), str(manifest), [])
+
     def test_evaluation_id_is_stable_for_same_frozen_inputs(self):
         from engines.evaluation_service import evaluate_case
         case = {"case_id": "STABLE-1", "case_version": 1, "case_type": "utility_model",
