@@ -1,0 +1,19 @@
+[
+  {
+    "evidence_id": "EV-001",
+    "evidence_type": "industrial_policy",
+    "source_document_id": "DOC-001",
+    "source_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "claim": "示例政策文件支持申请理由",
+    "source_location": {
+      "page": 3
+    },
+    "extraction_status": "extracted",
+    "authenticity_status": "unknown",
+    "relevance_status": "unassessed",
+    "review_status": "pending",
+    "supports_ground_ids": [
+      "A5_2"
+    ]
+  }
+]
