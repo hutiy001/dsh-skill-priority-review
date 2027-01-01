@@ -71,6 +71,14 @@ python scripts/run-tests.py
 
 或 `npm run verify:all`。
 
+## 发布验收包
+
+- [V2.0 Release Acceptance](docs/RELEASE_ACCEPTANCE.md)
+- 法律专业人员签核模板：`release/legal-review-signoff.template.json`
+- DSH 真机验收模板：`release/dsh-acceptance.template.json`
+- 黄金案例 Schema：`tests/golden_cases/case.schema.json`
+- 官方分类表逐行对照工具：`python scripts/reconcile-classification.py --table green --official <normalized-official-rows.json>`
+
 ## 尚未满足的正式发布门禁
 
 1. 专利法律专业人员审核并签署两套规则集。
