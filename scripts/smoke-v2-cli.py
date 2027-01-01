@@ -10,11 +10,14 @@ ROOT = Path(__file__).resolve().parents[1]
 with tempfile.TemporaryDirectory() as temp:
     json_out = Path(temp) / "result.json"
     md_out = Path(temp) / "report.md"
+    source_doc = Path(temp) / "application.txt"
+    source_doc.write_text("发明专利技术方案示例。", encoding="utf-8")
     command = [
         sys.executable,
         str(ROOT / "assets/priority-review/tools/v2_cli.py"),
         "evaluate",
         "--case", str(ROOT / "assets/priority-review/examples/case.v2.example.json"),
+        "--document", str(source_doc),
         "--json", str(json_out),
         "--md", str(md_out),
     ]
@@ -26,6 +29,7 @@ with tempfile.TemporaryDirectory() as temp:
     snapshot = json.loads(json_out.read_text(encoding="utf-8"))
     report = md_out.read_text(encoding="utf-8")
     assert snapshot["final_legal_conclusion_allowed"] is False
+    assert len(snapshot["classification"]["data_provenance"]["datasets"]) == 3
     assert snapshot["legal"]["status"].startswith("PROVISIONAL_")
     assert snapshot["quality_gate"]["status"] != "PASS"
     assert "辅助评估报告" in report
