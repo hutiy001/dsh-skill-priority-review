@@ -14,7 +14,10 @@
       "deleted_codes": 109,
       "relocated_codes": 63
     },
-    "warning": "Bundled mapping tables retain their original IPC baselines (green 2023, digital 2022, strategic mapping file records 2020.01). No IPC 2027.01 concordance has been applied. Matching current 2027 IPC codes against these historical tables must be marked provisional and reviewed using the official old/new concordance."
+    "warning": "Bundled mapping tables retain their original IPC baselines (green 2023, digital 2022, strategic mapping file records 2020.01). No IPC 2027.01 concordance has been applied. Matching current 2027 IPC codes against these historical tables must be marked provisional and reviewed using the official old/new concordance.",
+    "old_to_new_crosswalk_url": "https://www.cnipa.gov.cn/art/2026/12/29/art_3161_209926.html",
+    "new_to_old_crosswalk_url": "https://www.cnipa.gov.cn/art/2026/12/29/art_3161_209927.html",
+    "crosswalk_status": "official_tables_available_not_yet_imported_or_reconciled"
   },
   "datasets": [
     {
@@ -70,7 +73,8 @@
     "current_locarno_edition": "16th edition",
     "effective_from": "2027-01-01",
     "source_url": "https://www.cnipa.gov.cn/art/2026/12/29/art_75_209915.html",
-    "warning": "No Locarno 16th edition mapping or design-specific classification validation has been implemented."
+    "warning": "No Locarno 16th edition mapping or design-specific classification validation has been implemented.",
+    "transfer_table_url": "https://www.cnipa.gov.cn/art/2026/12/29/art_3163_209928.html"
   },
   "classification_interpretation": {
     "source_url": "https://www.cnipa.gov.cn/jact/front/mailpubdetail.do?sysid=12&transactId=490065",
