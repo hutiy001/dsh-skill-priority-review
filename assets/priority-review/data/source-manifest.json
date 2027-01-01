@@ -5,7 +5,7 @@
   "datasets": [
     {
       "dataset_id": "CN-GREEN-TECH",
-      "path": "../green.json",
+      "path": "green.json",
       "entry_count": 201,
       "ipc_base": "IPC 2023",
       "review_status": "unverified",
@@ -13,7 +13,7 @@
     },
     {
       "dataset_id": "CN-STRATEGIC-EMERGING-2021",
-      "path": "../strategic.json",
+      "path": "strategic.json",
       "entry_count": 388,
       "ipc_base": "IPC 2020.01",
       "review_status": "unverified",
@@ -21,7 +21,7 @@
     },
     {
       "dataset_id": "CN-KEY-DIGITAL-2023",
-      "path": "../digital.json",
+      "path": "digital.json",
       "entry_count": 584,
       "ipc_base": "IPC 2022",
       "review_status": "unverified",
