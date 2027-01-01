@@ -1,76 +1,75 @@
-# 优先审查评判技能 · dsh-skill-priority-review
+# 专利优先审查评判技能 · dsh-skill-priority-review
 
-拿不准一件专利技术方案能不能走**优先审查**？本技能按《专利优先审查管理办法》（2026-07-28 国家知识产权局令第 85 号公布，2026-09-01 施行）逐条核对形式要件与请求理由，并自动比对三张专利分类表，给出证据分级的符合性结论、命中条目（附 PDF 页码）和可直接抄进请求书的证明文件表述。
+将专利优先审查条件核对、IPC/分类参照匹配、材料缺口识别和报告生成组合为一个可追溯的辅助评判技能。技能名：`priority-review`。
 
-技能名：`priority-review`。任何智能体可加载。
+> **重要边界**：本技能是决策辅助工具，不是审批机关，不保证请求获准。三张分类表属于统计参照，不是法定资格名单。法律规则和分类数据的官方来源核验状态见注册表；未核验的规则不得作为确定性结论依据。
 
-## 它判什么
+## V2.0 本轮变更
 
-1. **硬门槛（第四条、第八条等）**：案件类型与阶段（发明须实审且未作首次处理）、分案/同日又申实用新型/本程序内已加快、预审合格或双边协议（不适用本办法）等，逐项给出 `PASS / MAYBE / FAIL / NA / UNKNOWN`，缺信息一律标"待核实"，不用默认值代替。
-2. **请求理由（第五条五种情形）**：逐项看支撑材料齐不齐；第（一）项（新兴产业和未来产业、关键核心技术攻关）自动比对三张表。
-3. **三表匹配（证据分级）**：
-   - **A**＝IPC 命中"全部涉及"，或数字表 IPC＋关键词双命中；
-   - **B**＝IPC 命中"部分涉及"或仅 IPC 命中（宽分类，引用前须核实技术实质）；
-   - **C**＝仅关键词命中（弱线索）；
-   - **X**＝命中但被表里"不含"的排除。
-4. **报告**：`--md` 输出的中文报告含结论、形式要件表、理由支撑表、命中条目（原编号/名称/PDF 页码）、须人工认定事项与证明文件表述；`--json` 留结构化数据。
+- 保留原 DSH 插件入口、Cordis bundle、原分类 JSON 和旧 CLI，采用渐进式模块化单体迁移。
+- 新增领域契约、事实/证据/评判 schema、规则注册中心、数据来源清单、仲裁引擎、质量闸门和不可覆盖的本地 JSON 快照存储。
+- 新增严格兼容 CLI，修正已知风险：缺失申请人数量不再推定为单一申请人；第八条“一般不予”不自动解释为绝对禁止；文字陈述不再等同已提交证据；旧办法案件不再套用新办法。
+- 当前 2017/2026 法律规则集及三张分类数据集均标记为待官方来源核验。该状态是有意设置的安全门禁，不得直接改为 verified/active。
+- 旧匹配/报告引擎仍保留；完整法律规则、IPC、证据和报告引擎拆分尚未全部完成。
 
-## 内置数据
+## 当前功能与数据
 
-| 文件 | 内容 | 条目数 |
-|---|---|---|
-| `assets/priority-review/data/green.json` | 《绿色技术专利分类体系》 | 201 |
-| `assets/priority-review/data/strategic.json` | 《战略性新兴产业分类与国际专利分类参照关系表（2021）（试行）》 | 388 |
-| `assets/priority-review/data/digital.json` | 《关键数字技术专利分类体系（2023）》 | 584 |
+| 数据文件 | 条目数 | IPC 基准 | 来源状态 |
+|---|---:|---|---|
+| `assets/priority-review/data/green.json` | 201 | IPC 2023 | 待官方核验 |
+| `assets/priority-review/data/strategic.json` | 388 | IPC 2020.01 | 待官方核验 |
+| `assets/priority-review/data/digital.json` | 584 | IPC 2022 | 待官方核验 |
 
-另有 `references/priority-measures-2026.md`（办法全文 24 条）与 `references/tables-notes.md`（三表说明与适用边界）。
+法律规则注册表：`assets/priority-review/data/legal/registry.json`。  
+分类数据清单：`assets/priority-review/data/source-manifest.json`。
 
 ## 安装
 
 ```powershell
 git clone https://github.com/hutiy001/dsh-skill-priority-review.git
-# 然后在 DSH 中：
 plugin_manager install_bundle <克隆目录>
 ```
 
-加载后技能目录出现 `priority-review`，按触发词自动或手动 `skill` 调用。技能正文每次加载重读，改 `SKILL.md` 立即生效。
+DSH 技能注册入口和资源定位保持兼容。
 
-脚本依赖 Python 3.8+，仅用标准库，无需安装第三方包。
+## 本地使用
 
-## 用法
+从仓库根目录执行：
 
 ```powershell
 $py = "python"
-$tool = "assets\priority-review\tools\priority_review.py"
+$tool = "assets\\priority-review\\adapters\\strict_legacy_cli.py"
 
-# 列出三张表
 & $py $tool tables
-
-# 按原编号查条目
 & $py $tool lookup --table digital --code 4.1.2
-
-# 只做分类表匹配
 & $py $tool match --case 申请文件.docx --ipc "H04L9/40,G06F9/455"
-
-# 完整评判并出报告
-& $py $tool judge --case 申请文件.txt --ipc "H04L9/40" --type 发明 `
-  --first-action no --pre-review no --bilateral no --divisional no --same-day-utility no `
-  --already-accelerated no --applicants-count 1 --electronic yes --recommended yes `
+& $py $tool judge --case 申请文件.txt --ipc "H04L9/40" --type 发明 \`
+  --first-action no --pre-review no --bilateral no --divisional no --same-day-utility no \`
+  --already-accelerated no --applicants-count 1 --electronic yes --recommended yes \`
   --grounds 1 --request-date 2026-12-01 --json out.json --md 报告.md
 ```
 
-## 边界（必读）
+兼容入口会对旧评判逻辑施加保守保护。注意：旧 CLI 的 `--policy`、`--evidence`、`--public-interest` 仍然是文本输入，不能证明实际材料已上传、可定位或经核验；不得将其视为完整证据对象。
 
-- 三张表是**统计参照关系，不是法定资格名单**；IPC 命中只证明"分类号下专利与该技术相关"。
-- 第五条前提"重要的创新价值以及转化运用前景"、第（一）项的实质认定，工具一律不判，报告单列为"须人工认定事项"。
-- 结论只会是"形式条件通过 / 可能符合 / 证据偏弱 / 不符合 / 不适用"，不会断言"肯定能通过"。
-- 请求日早于 2026-09-01 的案件适用 2017 年旧办法；双边/多边协议优先审查与快速预审按有关规定处理，不适用本办法。
-
-## 本地自测
+## 测试
 
 ```powershell
 node scripts/verify-bundle.mjs .
+python scripts/verify-data.py
+python scripts/run-tests.py
 ```
+
+或使用 `npm run verify:all`（要求环境提供 Node.js 与 Python）。
+
+黄金测试集目标为至少 100 个独立人工审核案例。当前仅建立规范，未伪造标准案例；未完成前不得宣称已达到专家验证门槛。
+
+## 架构文档
+
+- [Architecture](docs/ARCHITECTURE.md)
+- [Interfaces](docs/INTERFACES.md)
+- [Data governance](docs/DATA_GOVERNANCE.md)
+- [Security](docs/SECURITY.md)
+- [Migration](docs/MIGRATION.md)
 
 ## 许可
 
