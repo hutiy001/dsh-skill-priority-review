@@ -296,6 +296,26 @@ class V2CoreTests(unittest.TestCase):
         self.assertNotIn("strategic", strategic["version_mismatches"])
         self.assertNotIn("strategic", strategic["baseline_conflicts"])
 
+    def test_classification_reconciliation_script_exact_fixture(self):
+        import subprocess
+        local = json.loads((ROOT / "assets/priority-review/data/green.json").read_text(encoding="utf-8"))
+        official_fixture = Path(tempfile.gettempdir()) / "priority-review-official-fixture.json"
+        output = Path(tempfile.gettempdir()) / "priority-review-reconciliation-fixture.json"
+        official_fixture.write_text(json.dumps(local["entries"], ensure_ascii=False), encoding="utf-8")
+        try:
+            result = subprocess.run([
+                sys.executable, str(ROOT / "scripts/reconcile-classification.py"),
+                "--table", "green", "--official", str(official_fixture),
+                "--out", str(output)
+            ], cwd=str(ROOT), capture_output=True, text=True, check=True)
+            report = json.loads(output.read_text(encoding="utf-8"))
+            self.assertTrue(report["exact_row_reconciliation"])
+            self.assertEqual(report["matched_exact_rows"], len(local["entries"]))
+            self.assertEqual(report["review_status"], "pending_independent_human_review")
+        finally:
+            official_fixture.unlink(missing_ok=True)
+            output.unlink(missing_ok=True)
+
     def test_dataset_manifest_matches_bundled_counts(self):
         manifest = ROOT / "assets/priority-review/data/source-manifest.json"
         result = DataRegistry(str(manifest)).validate()
