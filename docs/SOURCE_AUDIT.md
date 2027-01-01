@@ -30,7 +30,7 @@
 - 官方分类表：https://www.cnipa.gov.cn/art/2026/12/29/art_3161_209924.html
 - 外观设计第16版洛迦诺分类表自2027-01-01实施：https://www.cnipa.gov.cn/art/2026/12/29/art_75_209915.html
 
-现有三个分类数据集仍保留其原始IPC基准（绿色技术IPC 2023、关键数字技术IPC 2022、战略性新兴产业数据文件记录IPC 2020.01）。未完成官方新旧IPC对照表迁移前，不得把旧基准数据标记成IPC 2027.01，也不得对新旧分类号作未经验证的等同匹配。
+现有三个分类数据集仍保留其原始IPC基准（绿色技术IPC 2023、关键数字技术IPC 2022、战略性新兴产业数据文件记录IPC 2006.01）。未完成官方新旧IPC对照表迁移前，不得把旧基准数据标记成IPC 2027.01，也不得对新旧分类号作未经验证的等同匹配。
 
 ## 发布门禁
 
@@ -45,3 +45,7 @@
 国家知识产权局专利文献部2026-06-24答复明确，同一IPC分类号可能对应多个行业领域，不能仅凭IPC分类号作为战略性新兴产业专利的判定依据，应结合分类表中的关键词进一步限定：https://www.cnipa.gov.cn/jact/front/mailpubdetail.do?sysid=12&transactId=490065
 
 关键数字技术分类体系官方说明同样要求结合关键词概述开展统计分析；一个IPC分类可对应多个技术分支，统计时应按规则去重。来源：https://www.cnipa.gov.cn/attach/0/d32119ae1faa4fbf9e308824862f87dd.pdf
+
+
+### Strategic emerging industries IPC baseline correction
+The local `strategic.json` previously carried an incorrect `IPC 2020.01` metadata label. CNIPA's official reply dated 2026-04-29 explicitly states the 2021 Strategic Emerging Industries / IPC reference table uses IPC 2006.01: https://www.cnipa.gov.cn/jact/front/mailpubdetail.do?sysid=6&transactId=531213. The JSON metadata and source manifest have been corrected to IPC 2006.01. This is a metadata correction only; the historical table's code rows still require full reconciliation.
