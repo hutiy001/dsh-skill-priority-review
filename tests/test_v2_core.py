@@ -38,11 +38,46 @@ class V2CoreTests(unittest.TestCase):
         with self.assertRaises(RuleRegistryError):
             registry.select("2026-02-31", "invention")
 
-    def test_legal_engine_refuses_unverified_rule_set(self):
+    def test_legal_engine_uses_source_verified_preview_but_blocks_final_verdict(self):
         registry = ROOT / "assets/priority-review/data/legal/registry.json"
-        result = evaluate_legal("2026-10-01", "invention", {}, str(registry))
-        self.assertEqual(result["status"], "UNKNOWN")
-        self.assertIsNone(result["rule_set_id"])
+        facts = {
+            "case_type": {"value": "invention", "verification_status": "user_confirmed"},
+            "claimed_grounds": {"value": ["A5_1"], "verification_status": "user_confirmed"},
+            "substantive_exam": {"value": True, "verification_status": "user_confirmed"},
+            "first_action_issued": {"value": False, "verification_status": "user_confirmed"},
+            "pre_review_fast_track": {"value": False, "verification_status": "user_confirmed"},
+            "bilateral_multilateral_track": {"value": False, "verification_status": "user_confirmed"},
+        }
+        result = evaluate_legal("2026-10-01", "invention", facts, str(registry))
+        self.assertEqual(result["rule_set_id"], "CN-PRIORITY-2026-85")
+        self.assertTrue(result["status"].startswith("PROVISIONAL_"))
+        self.assertFalse(result["final_legal_conclusion_allowed"])
+
+    def test_transition_selects_2017_for_pre_cutover_requests(self):
+        registry = ROOT / "assets/priority-review/data/legal/registry.json"
+        facts = {"case_type": {"value": "utility_model", "verification_status": "user_confirmed"},
+                 "claimed_grounds": {"value": ["A3_1"], "verification_status": "user_confirmed"}}
+        result = evaluate_legal("2026-08-31", "utility_model", facts, str(registry))
+        self.assertEqual(result["rule_set_id"], "CN-PRIORITY-2017-76")
+        self.assertFalse(result["final_legal_conclusion_allowed"])
+
+    def test_new_rule_scope_exclusion_is_not_misreported_as_merits_failure(self):
+        registry = ROOT / "assets/priority-review/data/legal/registry.json"
+        facts = {"case_type": {"value": "utility_model", "verification_status": "user_confirmed"},
+                 "claimed_grounds": {"value": ["A5_1"], "verification_status": "user_confirmed"},
+                 "pre_review_fast_track": {"value": True, "verification_status": "user_confirmed"}}
+        result = evaluate_legal("2026-10-01", "utility_model", facts, str(registry))
+        finding = next(x for x in result["findings"] if x["rule_id"] == "2026-A4-EXCLUSION-PRE")
+        self.assertEqual(finding["status"], "NOT_APPLICABLE")
+
+    def test_article_eight_is_a_risk_not_an_absolute_fail(self):
+        registry = ROOT / "assets/priority-review/data/legal/registry.json"
+        facts = {"case_type": {"value": "utility_model", "verification_status": "user_confirmed"},
+                 "claimed_grounds": {"value": ["A5_1"], "verification_status": "user_confirmed"},
+                 "divisional_parent_accelerated": {"value": True, "verification_status": "user_confirmed"}}
+        result = evaluate_legal("2026-10-01", "utility_model", facts, str(registry))
+        finding = next(x for x in result["findings"] if x["rule_id"] == "2026-A8-1")
+        self.assertEqual(finding["status"], "RISK")
 
     def test_ipc_engine_validates_and_matches_hierarchy(self):
         self.assertTrue(validate_ipc("H04L9/40"))
@@ -75,11 +110,25 @@ class V2CoreTests(unittest.TestCase):
             self.assertEqual(result["media_type"], "txt")
             self.assertTrue(result["source_hash"].startswith("sha256:"))
 
+    def test_evaluation_service_produces_provisional_snapshot_and_gates(self):
+        from engines.evaluation_service import evaluate_case
+        case = {"case_id": "E2E-1", "case_version": 1, "case_type": "utility_model",
+                "request_date": "2026-10-01", "claimed_grounds": ["A5_1"],
+                "ipc_codes": ["H04L9/40"], "documents": [], "facts": {}}
+        registry = ROOT / "assets/priority-review/data/legal/registry.json"
+        manifest = ROOT / "assets/priority-review/data/source-manifest.json"
+        result = evaluate_case(case, str(registry), str(manifest), [])
+        self.assertFalse(result["final_legal_conclusion_allowed"])
+        self.assertNotEqual(result["quality_gate"]["status"], "PASS")
+        self.assertTrue(result["evaluation_id"])
+
     def test_dataset_manifest_matches_bundled_counts(self):
         manifest = ROOT / "assets/priority-review/data/source-manifest.json"
         result = DataRegistry(str(manifest)).validate()
         self.assertEqual([x["entry_count"] for x in result["datasets"]], [201, 388, 584])
-        self.assertEqual(result["source_verification"], "unverified")
+        self.assertEqual(result["source_verification"], "verified")
+        self.assertFalse(result["reconciliation_complete"])
+        self.assertEqual(result["datasets"][2]["official_statistics"]["technology_branches"], 585)
 
     def test_arbitration_surfaces_conflict(self):
         result = arbitrate([
