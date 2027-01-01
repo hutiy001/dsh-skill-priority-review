@@ -3,11 +3,16 @@ from __future__ import annotations
 
 import hashlib
 from pathlib import Path
+import zipfile
 from typing import Any, Dict, List
 
 
 SUPPORTED = {".txt", ".md", ".docx", ".pdf"}
 MAX_BYTES = 50 * 1024 * 1024
+MAX_UNCOMPRESSED_DOCX_BYTES = 200 * 1024 * 1024
+MAX_DOCX_MEMBERS = 2000
+MAX_PDF_PAGES = 5000
+MAX_EXTRACTED_CHARS = 20_000_000
 
 
 class DocumentError(ValueError):
@@ -33,6 +38,15 @@ def parse_document(file_path: str) -> Dict[str, Any]:
         pages = [{"page": 1, "text": text}]
     elif suffix == ".docx":
         try:
+            with zipfile.ZipFile(path) as archive:
+                members = archive.infolist()
+                if len(members) > MAX_DOCX_MEMBERS:
+                    raise DocumentError("DOCX contains too many archive members")
+                if sum(item.file_size for item in members) > MAX_UNCOMPRESSED_DOCX_BYTES:
+                    raise DocumentError("DOCX uncompressed content exceeds safety limit")
+        except zipfile.BadZipFile as exc:
+            raise DocumentError("invalid DOCX archive") from exc
+        try:
             from docx import Document
         except ImportError as exc:
             raise DocumentError("DOCX parser unavailable; install optional python-docx dependency") from exc
@@ -52,11 +66,15 @@ def parse_document(file_path: str) -> Dict[str, Any]:
             raise DocumentError("PDF parser unavailable; install optional PyMuPDF dependency") from exc
         pages = []
         with fitz.open(stream=raw, filetype="pdf") as pdf:
+            if pdf.page_count > MAX_PDF_PAGES:
+                raise DocumentError("PDF exceeds 5000-page ingestion limit")
             for index, page in enumerate(pdf, 1):
                 pages.append({"page": index, "text": page.get_text("text")})
         text = "\n".join(item["text"] for item in pages)
         if not text.strip():
             warnings.append("PDF contains no extractable text; OCR is not performed by this adapter.")
+    if len(text) > MAX_EXTRACTED_CHARS:
+        raise DocumentError("extracted document text exceeds 20 million character limit")
     return {"document_id": digest.split(":", 1)[1][:16], "file_name": path.name,
             "media_type": suffix[1:], "size_bytes": size, "source_hash": digest,
             "text": text, "pages": pages, "warnings": warnings,
