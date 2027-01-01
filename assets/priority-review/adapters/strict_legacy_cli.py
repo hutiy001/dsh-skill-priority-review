@@ -7,6 +7,7 @@ submitted evidence.
 """
 from __future__ import annotations
 
+import argparse
 import importlib.util
 from pathlib import Path
 import sys
@@ -48,10 +49,18 @@ def _strict_check_case(facts):
     # The legacy CLI does not yet collect substantive-examination stage as a
     # separate fact. An invention application therefore remains UNKNOWN unless
     # a future caller supplies an explicit verified stage fact.
-    if facts.get("type") == "发明" and facts.get("substantive_exam") is not True:
-        rows.append({"item": "第四条第（一）项：实质审查阶段",
-                     "status": "unknown",
-                     "detail": "当前兼容 CLI 尚未收集独立的实审阶段核验事实，不能仅凭首次处理状态推定已进入实审阶段。"})
+    if facts.get("type") == "发明":
+        stage = facts.get("substantive_exam")
+        if stage is True:
+            pass
+        elif stage is False:
+            rows.append({"item": "第四条第（一）项：实质审查阶段",
+                         "status": "fail",
+                         "detail": "当前确认尚未进入实质审查阶段，不满足发明申请的阶段条件。"})
+        else:
+            rows.append({"item": "第四条第（一）项：实质审查阶段",
+                         "status": "unknown",
+                         "detail": "缺少独立的实审阶段核验；首次处理状态不能替代实审阶段事实。"})
 
     # The scope exclusions are two separate facts; missing values cannot be
     # interpreted as 'not applicable'.
@@ -77,6 +86,11 @@ def _strict_check_case(facts):
 def _strict_judge(facts, hits, ipc_list, text):
     # Ensure the legacy judge sees corrected fact semantics as well.
     legacy.check_case = _strict_check_case
+    stage = globals().get("_CLI_SUBSTANTIVE_EXAM")
+    if stage == "yes":
+        facts["substantive_exam"] = True
+    elif stage == "no":
+        facts["substantive_exam"] = False
     result = _original_judge(facts, hits, ipc_list, text)
     grounds = facts.get("grounds") or []
     revised = {}
@@ -129,8 +143,25 @@ def main(argv=None):
     legacy.check_case = _strict_check_case
     legacy.judge = _strict_judge
     parser = legacy.build_parser()
+    subparsers = next(action for action in parser._actions
+                      if isinstance(action, argparse._SubParsersAction))
+    subparsers.choices["judge"].add_argument(
+        "--substantive-exam", choices=("yes", "no"),
+        help="发明申请是否已进入实质审查阶段；必须单独核实")
     args = parser.parse_args(argv)
+    if args.cmd == "judge":
+        args._substantive_exam_value = args.substantive_exam
+        original_func = args.func
+        def run_with_stage(parsed):
+            parsed_facts = getattr(parsed, "_substantive_exam_value", None)
+            global _CLI_SUBSTANTIVE_EXAM
+            _CLI_SUBSTANTIVE_EXAM = parsed_facts
+            return original_func(parsed)
+        args.func = run_with_stage
     return args.func(args)
+
+
+_CLI_SUBSTANTIVE_EXAM = None
 
 
 if __name__ == "__main__":
