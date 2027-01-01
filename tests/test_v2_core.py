@@ -13,6 +13,7 @@ from core.state_machine import CaseWorkflow, InvalidTransition
 from core.version_manager import VersionManager
 from engines.arbitration_engine import arbitrate
 from governance.rule_registry import RuleRegistry, RuleRegistryError
+from governance.data_registry import DataRegistry
 from quality.quality_gate import evaluate_gates
 from storage.json_repository import JsonRepository, RepositoryError
 
@@ -31,6 +32,12 @@ class V2CoreTests(unittest.TestCase):
         registry = RuleRegistry(str(ROOT / "assets/priority-review/data/legal/registry.json"))
         with self.assertRaises(RuleRegistryError):
             registry.select("2026-02-31", "invention")
+
+    def test_dataset_manifest_matches_bundled_counts(self):
+        manifest = ROOT / "assets/priority-review/data/source-manifest.json"
+        result = DataRegistry(str(manifest)).validate()
+        self.assertEqual([x["entry_count"] for x in result["datasets"]], [201, 388, 584])
+        self.assertEqual(result["source_verification"], "unverified")
 
     def test_arbitration_surfaces_conflict(self):
         result = arbitrate([
