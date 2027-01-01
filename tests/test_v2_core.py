@@ -70,6 +70,23 @@ class V2CoreTests(unittest.TestCase):
         finding = next(x for x in result["findings"] if x["rule_id"] == "2026-A4-EXCLUSION-PRE")
         self.assertEqual(finding["status"], "NOT_APPLICABLE")
 
+    def test_article_five_ground_does_not_apply_to_invalidation(self):
+        registry = ROOT / "assets/priority-review/data/legal/registry.json"
+        facts = {"case_type": {"value": "invalidation", "verification_status": "user_confirmed"},
+                 "claimed_grounds": {"value": ["A5_1"], "verification_status": "user_confirmed"}}
+        result = evaluate_legal("2026-10-01", "invalidation", facts, str(registry))
+        finding = next(x for x in result["findings"] if x["rule_id"] == "2026-A5-1")
+        self.assertEqual(finding["status"], "NOT_APPLICABLE")
+
+    def test_article_nine_consent_is_limited_to_relevant_grounds(self):
+        registry = ROOT / "assets/priority-review/data/legal/registry.json"
+        facts = {"case_type": {"value": "invalidation", "verification_status": "user_confirmed"},
+                 "claimed_grounds": {"value": ["A6_3"], "verification_status": "user_confirmed"},
+                 "right_holder_count": {"value": 3, "verification_status": "user_confirmed"}}
+        result = evaluate_legal("2026-10-01", "invalidation", facts, str(registry))
+        finding = next(x for x in result["findings"] if x["rule_id"] == "2026-A9-CONSENT")
+        self.assertEqual(finding["status"], "NOT_APPLICABLE")
+
     def test_article_eight_is_a_risk_not_an_absolute_fail(self):
         registry = ROOT / "assets/priority-review/data/legal/registry.json"
         facts = {"case_type": {"value": "utility_model", "verification_status": "user_confirmed"},
@@ -84,6 +101,15 @@ class V2CoreTests(unittest.TestCase):
         self.assertFalse(validate_ipc("Z99Z99/99"))
         self.assertTrue(match_code("H04L9*", "H04L9/40"))
 
+    def test_evidence_passes_only_after_source_location_and_review(self):
+        verified = {"evidence_id": "E2", "evidence_type": "implementation",
+                    "source_document_id": "DOC2", "source_hash": "sha256:" + "b" * 64,
+                    "source_location": {"page": 1}, "extraction_status": "extracted",
+                    "authenticity_status": "verified", "relevance_status": "relevant",
+                    "review_status": "accepted", "supports_ground_ids": ["A5_3"]}
+        result = assess_ground("A5_3", ["implementation"], [verified])
+        self.assertEqual(result["status"], "SUFFICIENT")
+
     def test_evidence_requires_real_verified_source(self):
         pending = {"evidence_id": "E1", "evidence_type": "implementation",
                    "source_document_id": "DOC1", "source_hash": "sha256:" + "a" * 64,
@@ -93,14 +119,21 @@ class V2CoreTests(unittest.TestCase):
         result = assess_ground("A5_3", ["implementation"], [pending])
         self.assertEqual(result["status"], "UNKNOWN")
 
-    def test_case_manager_freezes_immutable_baseline(self):
+    def test_case_manager_freezes_baseline_and_creates_immutable_revision(self):
         with tempfile.TemporaryDirectory() as temp:
             manager = CaseManager(JsonRepository(temp))
             case = manager.create_case("CASE-MGR", "invention", "2026-10-01")
-            case["facts"] = [{"fact_id": "F1", "verification_status": "user_confirmed"}]
+            case["facts"] = [{"fact_id": "F1", "fact_key": "substantive_exam",
+                              "value": True, "verification_status": "user_confirmed"}]
             baseline = manager.freeze_baseline(case)
             self.assertEqual(baseline["case_version"], 1)
             self.assertTrue(baseline["snapshot_hash"].startswith("sha256:"))
+            revised = manager.revise_case(case, {"ipc_codes": ["H04L9/40"]})
+            self.assertEqual(revised["case_version"], 2)
+            stored = manager.repository.get("cases", "CASE-MGR-v1")
+            self.assertEqual(stored["case_version"], 1)
+            with self.assertRaises(ValueError):
+                manager.revise_case(case, {"case_id": "OTHER"})
 
     def test_document_engine_hashes_local_text(self):
         with tempfile.TemporaryDirectory() as temp:
