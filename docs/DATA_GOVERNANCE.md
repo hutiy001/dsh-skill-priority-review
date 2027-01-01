@@ -14,7 +14,7 @@ Each rule set remains `status=draft` and `rule_authoring_status=draft_legal_revi
 These are not equivalent counting units; row-level comparison is required before any dataset is marked reviewed.
 
 ## Classification versioning
-The local data preserve original IPC baselines: Green IPC 2023; Digital IPC 2022; Strategic file metadata IPC 2020.01. CNIPA uses IPC 2027.01 from 2027-01-01. Do not silently relabel historical tables or directly match new codes without the official revision concordance. Locarno 16th edition is also effective from 2027-01-01 and is not yet integrated.
+The local data preserve original IPC baselines: Green IPC 2023; Digital IPC 2022; Strategic file metadata IPC 2006.01. CNIPA uses IPC 2027.01 from 2027-01-01. Do not silently relabel historical tables or directly match new codes without the official revision concordance. Locarno 16th edition is also effective from 2027-01-01 and is not yet integrated.
 
 ## Change impact
 Any legal rule or classification-data change must update provenance, source date, effective date, manifest/hash, run validation and regression tests, and document affected rules/entries. Historical evaluations retain their original rule-set and data identifiers.
