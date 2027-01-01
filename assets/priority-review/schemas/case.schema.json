@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Priority Review Case",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "case_id",
+    "case_version",
+    "case_type",
+    "request_date",
+    "status"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.0"
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "case_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "case_type": {
+      "enum": [
+        "invention",
+        "utility_model",
+        "design",
+        "reexamination",
+        "invalidation"
+      ]
+    },
+    "request_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "applicants": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "ipc_codes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "input_baseline_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "type": "string"
+    }
+  }
+}
