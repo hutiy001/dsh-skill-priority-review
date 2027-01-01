@@ -45,6 +45,22 @@ def _strict_check_case(facts):
             row.update(status="unknown",
                        detail=row.get("detail", "") + " 条文表述为“一般不予”，不是无例外的绝对禁止；应作为高风险提示并由人工核实适用口径。")
 
+    # The legacy CLI does not yet collect substantive-examination stage as a
+    # separate fact. An invention application therefore remains UNKNOWN unless
+    # a future caller supplies an explicit verified stage fact.
+    if facts.get("type") == "发明" and facts.get("substantive_exam") is not True:
+        rows.append({"item": "第四条第（一）项：实质审查阶段",
+                     "status": "unknown",
+                     "detail": "当前兼容 CLI 尚未收集独立的实审阶段核验事实，不能仅凭首次处理状态推定已进入实审阶段。"})
+
+    # The scope exclusions are two separate facts; missing values cannot be
+    # interpreted as 'not applicable'.
+    for key, label in (("pre_review", "保护中心/快速维权中心预审快速审查"),
+                       ("bilateral", "双边或多边协议优先审查")):
+        if facts.get(key) is None:
+            rows.append({"item": "第四条第二款：" + label, "status": "unknown",
+                         "detail": "该项事实未核实；需确认是否属于第四条第二款所述其他程序。"})
+
     request_date = facts.get("request_date")
     if not request_date:
         rows.append({"item": "规则适用日期", "status": "unknown",
@@ -77,6 +93,12 @@ def _strict_judge(facts, hits, ipc_list, text):
                 "分类表命中仅为统计参照线索；技术实质、创新价值及转化运用前景须人工认定。")
         else:
             revised[ground] = assessment
+    if facts.get("type") == "无效":
+        # Article 6 is a separate legal pathway and is not yet implemented in
+        # the legacy Article 5 grounds evaluator.
+        revised = {g: ("needs_human_review",
+                       "无效宣告案件应适用办法第六条独立情形；旧评判器当前未实现第六条规则，禁止套用第五条理由。")
+                   for g in grounds}
     result["grounds"] = revised
 
     formal = result.get("formal", [])
