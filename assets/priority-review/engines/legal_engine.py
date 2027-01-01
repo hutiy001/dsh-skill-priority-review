@@ -269,6 +269,32 @@ def _evaluate_rule(rule: Dict[str, Any], facts: Dict[str, Any],
         return {"status": "PASS" if recommended is True else "FAIL",
                 "reason": "recommendation confirmed" if recommended is True else "required recommendation is absent"}
 
+    if kind == "recommendation_reason":
+        case_type, case_state = _fact_value(facts, "case_type")
+        if case_state != "KNOWN":
+            return {"status": "UNKNOWN", "reason": "case type is unconfirmed"}
+        if case_type == "invalidation":
+            third_party = _third_party_path(facts)
+            if third_party is True:
+                return {"status": "NOT_APPLICABLE", "reason": "third-party request does not use the party recommendation route"}
+            if third_party is None:
+                return {"status": "UNKNOWN", "reason": "invalidation requester pathway is unconfirmed"}
+        grounds = _ground_list(facts)
+        if grounds is None:
+            return {"status": "UNKNOWN", "reason": "claimed grounds are unconfirmed"}
+        if case_type in ("invention", "utility_model", "design") and set(grounds) == {"A5_4"}:
+            return {"status": "NOT_APPLICABLE", "reason": "Article 11(1) recommendation exception applies"}
+        recommended, recommended_state = _fact_value(facts, "recommended")
+        if recommended_state != "KNOWN":
+            return {"status": "UNKNOWN", "reason": "recommendation status is unconfirmed"}
+        if recommended is not True:
+            return {"status": "NOT_APPLICABLE", "reason": "no recommendation was submitted; the recommendation requirement is reported separately"}
+        reason, reason_state = _fact_value(facts, "recommendation_reason_provided")
+        if reason_state != "KNOWN":
+            return {"status": "UNKNOWN", "reason": "recommendation rationale is unconfirmed"}
+        return {"status": "PASS" if reason is True else "FAIL",
+                "reason": "recommendation rationale confirmed" if reason is True else "recommendation lacks an explanation of reasons"}
+
     if kind == "third_party_request":
         case_type, case_state = _fact_value(facts, "case_type")
         if case_state != "KNOWN":
