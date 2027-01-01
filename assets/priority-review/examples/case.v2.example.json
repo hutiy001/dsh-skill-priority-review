@@ -86,5 +86,6 @@
   "required_evidence_by_ground": {
     "A5_1": []
   },
-  "input_baseline_id": null
+  "input_baseline_id": null,
+  "ipc_version": "IPC 2027.01"
 }
