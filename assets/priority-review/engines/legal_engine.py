@@ -97,6 +97,11 @@ def _evaluate_rule(rule: Dict[str, Any], facts: Dict[str, Any],
                 "reason": "case type is in scope" if value in allowed else "case type is outside the listed scope"}
 
     if kind == "ground":
+        case_type, case_state = _fact_value(facts, "case_type")
+        if case_state != "KNOWN":
+            return {"status": "UNKNOWN", "reason": "case_type is unconfirmed"}
+        if case_type not in rule.get("allowed_case_types", []):
+            return {"status": "NOT_APPLICABLE", "reason": "ground does not apply to this case pathway"}
         grounds = _ground_list(facts)
         if grounds is None:
             return {"status": "UNKNOWN", "reason": "claimed_grounds is missing or unconfirmed"}
@@ -118,6 +123,12 @@ def _evaluate_rule(rule: Dict[str, Any], facts: Dict[str, Any],
                 "reason": "Article wording is 'generally not granted'; a positive trigger requires case-specific human review" if value is True else "no presumptive adverse trigger identified"}
 
     if kind == "conditional_consent":
+        grounds = _ground_list(facts)
+        if rule.get("required_for_grounds") and (grounds is None or not set(grounds).intersection(rule["required_for_grounds"])):
+            return {"status": "NOT_APPLICABLE", "reason": "consent rule does not apply to the selected statutory ground"}
+        requester, requester_state = _fact_value(facts, "requester_role")
+        if requester_state == "KNOWN" and requester in ("local_ip_office", "court", "arbitration_institution"):
+            return {"status": "NOT_APPLICABLE", "reason": "request is initiated by a public body/authorized institution"}
         count, count_state = _fact_value(facts, rule.get("count_fact"))
         if count_state != "KNOWN" or not isinstance(count, int) or count < 1:
             return {"status": "UNKNOWN", "reason": "right-holder count is missing or invalid"}
@@ -128,6 +139,17 @@ def _evaluate_rule(rule: Dict[str, Any], facts: Dict[str, Any],
             return {"status": "UNKNOWN", "reason": "all-right-holder consent is unconfirmed"}
         return {"status": "PASS" if consent is True else "FAIL",
                 "reason": "all right holders consented" if consent is True else "not all right holders consented"}
+
+    if kind == "invalidation_consent":
+        requester_is_petitioner, petitioner_state = _fact_value(facts, "requester_is_invalidation_petitioner")
+        all_patentees, patentees_state = _fact_value(facts, "all_patentees_consented")
+        if petitioner_state == "KNOWN" and requester_is_petitioner is True:
+            return {"status": "PASS", "reason": "invalidation requester is the party submitting the request"}
+        if patentees_state == "KNOWN" and all_patentees is True:
+            return {"status": "PASS", "reason": "all patent holders consented"}
+        if petitioner_state == "KNOWN" and patentees_state == "KNOWN":
+            return {"status": "FAIL", "reason": "neither the invalidation requester nor all patent holders have consented"}
+        return {"status": "UNKNOWN", "reason": "invalidation requester consent / all patent-holder consent is unconfirmed"}
 
     if kind == "conditional_electronic":
         case_type, case_state = _fact_value(facts, "case_type")
