@@ -1,28 +1,66 @@
-"""Classification matching with official-source and row-reconciliation gates."""
+"""Version-aware classification matching with strict historical IPC boundaries."""
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any, Dict, Iterable
 
 from engines.ipc_engine import match_classification
 from governance.data_registry import DataRegistry
 
 
-def evaluate(ipc_codes: Iterable[str], patent_text: str, manifest_path: str) -> Dict[str, Any]:
+def _version(value: str) -> str:
+    return str(value or "").upper().replace("IPC", "").strip()
+
+
+def evaluate(ipc_codes: Iterable[str], patent_text: str, manifest_path: str,
+             ipc_version: str = "IPC 2027.01") -> Dict[str, Any]:
     provenance = DataRegistry(manifest_path).validate()
-    hits = match_classification(ipc_codes, patent_text)
+    raw_hits = match_classification(ipc_codes, patent_text)
+    table_versions = {
+        Path(item["path"]).stem: item.get("ipc_base", "")
+        for item in provenance["datasets"]
+    }
+    input_version = _version(ipc_version)
+    compatible_hits = []
+    unmapped_candidates = []
+    for hit in raw_hits:
+        source_version = table_versions.get(hit.get("table"), "")
+        if source_version and _version(source_version) == input_version:
+            compatible_hits.append(hit)
+        else:
+            unmapped_candidates.append({
+                **hit,
+                "candidate_only": True,
+                "table_ipc_version": source_version,
+                "input_ipc_version": ipc_version,
+                "warning": "IPC edition mismatch; no verified concordance was applied."
+            })
     reconciliation_complete = provenance.get("reconciliation_complete") is True
-    status = "MATCHED_REVIEWED" if reconciliation_complete else "PROVISIONAL_MATCHES"
+    compatible_tables = [name for name, version in table_versions.items()
+                         if _version(version) == input_version]
+    fully_reviewed = reconciliation_complete and bool(compatible_tables)
+    status = "MATCHED_REVIEWED" if fully_reviewed else "PROVISIONAL_MATCHES"
     limitations = [
         "Classification tables are statistical reference relationships, not statutory eligibility criteria.",
         "CNIPA clarifies that the same IPC code may map to multiple industry categories; IPC alone cannot determine industry or legal eligibility. Apply table keywords and substantive technical review.",
         "Official source provenance is verified, but local extracted rows have not completed full row-by-row reconciliation.",
         "Bundled classification systems retain historical IPC baselines; current IPC 2027.01 concordance has not been completed.",
+        "Hits from a table with a different IPC edition are shown only as unmapped candidates and are excluded from compatible_hits.",
     ]
-    if reconciliation_complete:
+    if fully_reviewed:
         limitations = [
             "Classification tables are statistical reference relationships, not statutory eligibility criteria.",
             "CNIPA clarifies that IPC alone cannot determine industry status; table keywords and substantive technical review remain necessary.",
-            "The dataset's rows were reviewed against the official attachment; the historical IPC baseline still must be interpreted as published.",
         ]
-    return {"status": status, "hits": hits, "data_provenance": provenance,
-            "limitations": limitations}
+    return {
+        "status": status,
+        "input_ipc_version": ipc_version,
+        "table_ipc_versions": table_versions,
+        "compatible_hits": compatible_hits,
+        "hits": compatible_hits,
+        "unmapped_candidate_hits": unmapped_candidates,
+        "version_mismatches": [name for name, version in table_versions.items()
+                               if _version(version) != input_version],
+        "data_provenance": provenance,
+        "limitations": limitations,
+    }
