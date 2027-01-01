@@ -33,19 +33,21 @@ plugin_manager install_bundle <克隆目录>
 
 DSH 插件入口和技能资源路径保持兼容。
 
-## V2 统一评估
+## V2 案件工作流
 
-从仓库根目录执行：
-
-```powershell
-python assets/priority-review/tools/v2_cli.py evaluate --case assets/priority-review/examples/case.v2.example.json --document application.docx --document evidence.pdf --json out.json --md report.md
-```
-
-若证据单独存储：
+先导入文档、证据并冻结不可变输入基线（`--store` 应指向用户选择的安全本地目录）：
 
 ```powershell
-python assets/priority-review/tools/v2_cli.py evaluate --case case.json --evidence evidence.json --json out.json --md report.md
+python assets/priority-review/tools/v2_cli.py freeze --case case.json --document application.docx --document evidence.pdf --evidence evidence.json --store .\\priority-review-private --case-out case.frozen.json
 ```
+
+再基于冻结案件评估，并使用同一存储目录核验基线及保存评估快照：
+
+```powershell
+python assets/priority-review/tools/v2_cli.py evaluate --case case.frozen.json --store .\\priority-review-private --json out.json --md report.md
+```
+
+TXT/MD 使用标准库；DOCX/PDF 需 `pip install -r requirements-documents.txt`。扫描版PDF尚未内置OCR。
 
 事实必须使用 `{value, verification_status}` 结构；规则可用的确认状态仅为 `user_confirmed` 或 `reviewer_verified`。证据对象应包含文件哈希、页码/定位及真实性、相关性、审核状态。样例位于 `assets/priority-review/examples/`。
 
