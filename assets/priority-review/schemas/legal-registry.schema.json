@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Priority Review Legal Registry",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "jurisdiction",
+    "transition_rule",
+    "rule_sets"
+  ],
+  "properties": {
+    "schema_version": {
+      "enum": [
+        "1.0",
+        "1.1"
+      ]
+    },
+    "jurisdiction": {
+      "const": "CN"
+    },
+    "transition_rule": {
+      "type": "object",
+      "required": [
+        "rule_id",
+        "source_url",
+        "rule",
+        "date_field"
+      ]
+    },
+    "rule_sets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "rule_set_id",
+          "effective_from",
+          "case_types",
+          "status",
+          "source_verification",
+          "rule_authoring_status",
+          "source_url",
+          "rules"
+        ],
+        "properties": {
+          "rule_set_id": {
+            "type": "string"
+          },
+          "effective_from": {
+            "type": "string",
+            "format": "date"
+          },
+          "effective_to": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "case_types": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "enum": [
+              "draft",
+              "active"
+            ]
+          },
+          "source_verification": {
+            "enum": [
+              "unverified",
+              "verified"
+            ]
+          },
+          "rule_authoring_status": {
+            "enum": [
+              "draft_legal_review_required",
+              "reviewed"
+            ]
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "$ref": "legal-rule.schema.json"
+            }
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}
