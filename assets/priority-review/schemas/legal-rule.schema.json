@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Priority Review Legal Rule",
+  "type": "object",
+  "required": [
+    "rule_id",
+    "article",
+    "title",
+    "source_id"
+  ],
+  "properties": {
+    "rule_id": {
+      "type": "string"
+    },
+    "article": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string"
+    },
+    "source_id": {
+      "type": "string"
+    },
+    "severity": {
+      "type": "string"
+    },
+    "allowed": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "allowed_case_types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "ground_id": {
+      "type": "string"
+    },
+    "applies_when": {
+      "type": "object"
+    },
+    "condition": {
+      "type": "object"
+    },
+    "risk_fact": {
+      "type": "string"
+    },
+    "required_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "required_for_grounds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "exempt_if_grounds_exact": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "exempt_if_fact_true": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}
