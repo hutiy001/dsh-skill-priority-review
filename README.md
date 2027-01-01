@@ -38,14 +38,14 @@ DSH 技能注册入口和资源定位保持兼容。
 
 ```powershell
 $py = "python"
-$tool = "assets\\priority-review\\adapters\\strict_legacy_cli.py"
+$tool = "assets\priority-review\adapters\strict_legacy_cli.py"
 
 & $py $tool tables
 & $py $tool lookup --table digital --code 4.1.2
 & $py $tool match --case 申请文件.docx --ipc "H04L9/40,G06F9/455"
-& $py $tool judge --case 申请文件.txt --ipc "H04L9/40" --type 发明 \`
-  --first-action no --pre-review no --bilateral no --divisional no --same-day-utility no \`
-  --already-accelerated no --applicants-count 1 --electronic yes --recommended yes \`
+& $py $tool judge --case 申请文件.txt --ipc "H04L9/40" --type 发明 `
+  --first-action no --pre-review no --bilateral no --divisional no --same-day-utility no `
+  --already-accelerated no --applicants-count 1 --electronic yes --recommended yes `
   --grounds 1 --request-date 2026-12-01 --json out.json --md 报告.md
 ```
 
