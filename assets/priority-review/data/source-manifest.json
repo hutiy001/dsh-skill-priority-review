@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "source_verification": "unverified",
+  "policy": "All bundled source PDFs were user-supplied in the original project notes. Verify against official issuing-agency publications before marking a dataset verified or relying on it for a definitive legal conclusion.",
+  "datasets": [
+    {
+      "dataset_id": "CN-GREEN-TECH",
+      "path": "../green.json",
+      "entry_count": 201,
+      "ipc_base": "IPC 2023",
+      "review_status": "unverified",
+      "source_description": "User-supplied source PDF; official provenance pending."
+    },
+    {
+      "dataset_id": "CN-STRATEGIC-EMERGING-2021",
+      "path": "../strategic.json",
+      "entry_count": 388,
+      "ipc_base": "IPC 2020.01",
+      "review_status": "unverified",
+      "source_description": "User-supplied source PDF; official provenance pending."
+    },
+    {
+      "dataset_id": "CN-KEY-DIGITAL-2023",
+      "path": "../digital.json",
+      "entry_count": 584,
+      "ipc_base": "IPC 2022",
+      "review_status": "unverified",
+      "source_description": "User-supplied source PDF; official provenance pending."
+    }
+  ]
+}
