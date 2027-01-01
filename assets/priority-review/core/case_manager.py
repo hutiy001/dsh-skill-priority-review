@@ -9,6 +9,27 @@ from core.version_manager import VersionManager
 from storage.json_repository import JsonRepository
 
 
+
+
+
+def build_baseline(case: Dict[str, Any]) -> Dict[str, Any]:
+    """Build a deterministic immutable input baseline from a normalized case."""
+    if not case.get("case_id") or not isinstance(case.get("case_version"), int):
+        raise ValueError("case identity/version is required")
+    snapshot = {"case_id": case["case_id"], "case_version": case["case_version"],
+                "request_date": case.get("request_date"), "case_type": case.get("case_type"),
+                "applicants": case.get("applicants", []), "documents": case.get("documents", []),
+                "facts": case.get("facts", []), "ipc_codes": case.get("ipc_codes", []),
+                "claimed_grounds": case.get("claimed_grounds", []),
+                "evidence": case.get("evidence", []),
+                "required_evidence_by_ground": case.get("required_evidence_by_ground", {}),
+                "patent_text": case.get("patent_text", "")}
+    baseline_id = canonical_hash(snapshot).split(":", 1)[1]
+    return {"baseline_id": baseline_id, "case_id": case["case_id"],
+            "case_version": case["case_version"], "snapshot": snapshot,
+            "snapshot_hash": canonical_hash(snapshot), "created_at": utc_now()}
+
+
 class CaseManager:
     def __init__(self, repository: JsonRepository):
         self.repository = repository
@@ -62,17 +83,6 @@ class CaseManager:
             raise ValueError("case must be created by this manager before baseline freeze")
         if case.get("case_version") != self.versions[case["case_id"]].case_version:
             raise ValueError("cannot freeze a stale case version")
-        snapshot = {"case_id": case["case_id"], "case_version": case["case_version"],
-                    "request_date": case.get("request_date"), "case_type": case.get("case_type"),
-                    "applicants": case.get("applicants", []), "documents": case.get("documents", []),
-                    "facts": case.get("facts", []), "ipc_codes": case.get("ipc_codes", []),
-                    "claimed_grounds": case.get("claimed_grounds", []),
-                    "evidence": case.get("evidence", []),
-                    "required_evidence_by_ground": case.get("required_evidence_by_ground", {}),
-                    "patent_text": case.get("patent_text", "")}
-        baseline_id = canonical_hash(snapshot).split(":", 1)[1]
-        baseline = {"baseline_id": baseline_id, "case_id": case["case_id"],
-                    "case_version": case["case_version"], "snapshot": snapshot,
-                    "snapshot_hash": canonical_hash(snapshot), "created_at": utc_now()}
-        self.repository.put_immutable("baselines", baseline_id, baseline)
+        baseline = build_baseline(case)
+        self.repository.put_immutable("baselines", baseline["baseline_id"], baseline)
         return baseline
