@@ -49,4 +49,5 @@ class DataRegistry:
                 "source_verification": self.manifest.get("source_verification", "unverified"),
                 "dataset_reconciliation": self.manifest.get("dataset_reconciliation", "pending"),
                 "reconciliation_complete": reconciliation_complete,
-                "ipc_currency": self.manifest.get("ipc_currency", {})}
+                "ipc_currency": self.manifest.get("ipc_currency", {}),
+                "design_classification": self.manifest.get("design_classification", {})}
