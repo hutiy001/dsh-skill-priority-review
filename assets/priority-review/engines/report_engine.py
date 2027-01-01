@@ -1,0 +1,50 @@
+"""Deterministic Markdown/JSON reporting from a frozen evaluation snapshot."""
+from __future__ import annotations
+
+import json
+from typing import Any, Dict
+
+
+def render_json(snapshot: Dict[str, Any]) -> str:
+    return json.dumps(snapshot, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
+
+
+def render_markdown(snapshot: Dict[str, Any]) -> str:
+    lines = [
+        "# 专利优先审查辅助评估报告",
+        "",
+        f"- 案件编号：{snapshot.get('case_id')}",
+        f"- 案件版本：{snapshot.get('case_version')}",
+        f"- 评估编号：{snapshot.get('evaluation_id')}",
+        f"- 请求提交日期：{snapshot.get('request_date')}",
+        f"- 案件类型：{snapshot.get('case_type')}",
+        f"- 法律规则集：{snapshot.get('legal', {}).get('rule_set_id')}",
+        f"- 法律分析状态：{snapshot.get('legal', {}).get('status')}",
+        f"- 质量闸门：{snapshot.get('quality_gate', {}).get('status')}",
+        f"- 最终法律结论许可：{snapshot.get('final_legal_conclusion_allowed')}",
+        "",
+        "> 本报告是辅助预分析，不是国家知识产权局审批意见，也不构成正式法律意见。",
+        "",
+        "## 一、法律规则核对",
+        "",
+        "| 条款 | 核对项 | 状态 | 说明 |",
+        "|---|---|---|---|",
+    ]
+    for item in snapshot.get("legal", {}).get("findings", []):
+        lines.append(f"| {item.get('article','')} | {item.get('title','')} | {item.get('status','')} | {item.get('reason','')} |")
+    lines += ["", "## 二、分类表匹配", "",
+              f"- 状态：{snapshot.get('classification', {}).get('status')}",
+              f"- 命中条目：{len(snapshot.get('classification', {}).get('hits', []))}",
+              "- 分类表命中仅为统计参照，不等同于法定资格认定。", "",
+              "## 三、证据核验", "",
+              "| 请求理由 | 状态 | 说明 |", "|---|---|---|"]
+    for item in snapshot.get("evidence", []):
+        lines.append(f"| {item.get('ground_id')} | {item.get('status')} | {item.get('reason')} |")
+    lines += ["", "## 四、质量闸门", "",
+              "| 闸门 | 状态 | 说明 |", "|---|---|---|"]
+    for gate in snapshot.get("quality_gate", {}).get("gates", []):
+        lines.append(f"| {gate.get('gate')} | {gate.get('status')} | {gate.get('detail')} |")
+    lines += ["", "## 五、限制与人工复核", ""]
+    lines.extend(f"- {item}" for item in snapshot.get("limitations", []))
+    lines.append("")
+    return "\n".join(lines)
