@@ -34,7 +34,8 @@
         "ipc_subclasses": 202
       },
       "review_status": "pending_row_reconciliation",
-      "reconciliation_note": "Local JSON has 201 rows including hierarchy headings; official publication reports 202 IPC subclasses. These are different counting units and the 201 local rows must be reconciled against all table rows."
+      "reconciliation_note": "Local JSON has 201 rows including hierarchy headings; official publication reports 202 IPC subclasses. These are different counting units and the 201 local rows must be reconciled against all table rows.",
+      "ipc_base_verification": "verified"
     },
     {
       "dataset_id": "CN-STRATEGIC-EMERGING-2021",
@@ -67,7 +68,8 @@
         "ipc_subclasses": 117
       },
       "review_status": "pending_row_reconciliation",
-      "reconciliation_note": "Official source counts 585 total technology branches; local JSON contains 584 rows. Identify the missing or intentionally omitted row before marking reviewed."
+      "reconciliation_note": "Official source counts 585 total technology branches; local JSON contains 584 rows. Identify the missing or intentionally omitted row before marking reviewed.",
+      "ipc_base_verification": "verified"
     }
   ],
   "design_classification": {
