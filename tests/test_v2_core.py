@@ -225,6 +225,25 @@ class V2CoreTests(unittest.TestCase):
             self.assertEqual(result["media_type"], "txt")
             self.assertTrue(result["source_hash"].startswith("sha256:"))
 
+    def test_docx_table_content_is_preserved_in_extracted_text(self):
+        try:
+            from docx import Document
+        except ImportError:
+            self.skipTest("optional python-docx dependency not installed")
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "application.docx"
+            document = Document()
+            document.add_paragraph("说明书正文")
+            table = document.add_table(rows=1, cols=2)
+            table.cell(0, 0).text = "权利要求参数"
+            table.cell(0, 1).text = "0.5-2.0mm"
+            document.save(str(path))
+            result = parse_document(str(path))
+            self.assertIn("说明书正文", result["text"])
+            self.assertIn("权利要求参数", result["text"])
+            self.assertIn("0.5-2.0mm", result["text"])
+            self.assertEqual(result["pages"][0]["tables"][0]["table"], 1)
+
     def test_evaluation_service_produces_provisional_snapshot_and_gates(self):
         from engines.evaluation_service import evaluate_case
         case = {"case_id": "E2E-1", "case_version": 1, "case_type": "utility_model",
