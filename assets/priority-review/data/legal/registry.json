@@ -886,6 +886,16 @@
           "title": "2017-08-01施行",
           "kind": "deadline_reference",
           "source_id": "CNIPA-76-ART-15"
+        },
+        {
+          "rule_id": "2017-A8-THIRD-PARTY-INVALIDATION",
+          "article": "8(3)",
+          "title": "地方知识产权局/法院/仲裁调解组织可提出无效优先审查请求并说明理由",
+          "kind": "third_party_request",
+          "allowed_case_types": [
+            "invalidation"
+          ],
+          "source_id": "CNIPA-76-ART-8"
         }
       ]
     }
