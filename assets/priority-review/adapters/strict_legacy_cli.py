@@ -71,15 +71,31 @@ def _strict_check_case(facts):
                          "detail": "该项事实未核实；需确认是否属于第四条第二款所述其他程序。"})
 
     request_date = facts.get("request_date")
+    parsed_date = None
     if not request_date:
         rows.append({"item": "规则适用日期", "status": "unknown",
                      "detail": "缺少请求日期，不能选择适用的法律规则版本。"})
     else:
         try:
-            date.fromisoformat(str(request_date))
+            parsed_date = date.fromisoformat(str(request_date))
         except ValueError:
-            rows.append({"item": "规则适用日期", "status": "unknown",
-                         "detail": "请求日期格式或日期值无效，必须使用真实的 YYYY-MM-DD 日期。"})
+            for row in rows:
+                if row.get("item") == "施行日期":
+                    row.update(status="unknown",
+                               detail="请求日期格式或日期值无效，必须使用真实的 YYYY-MM-DD 日期。")
+            if not any(row.get("item") == "施行日期" for row in rows):
+                rows.append({"item": "规则适用日期", "status": "unknown",
+                             "detail": "请求日期格式或日期值无效，必须使用真实的 YYYY-MM-DD 日期。"})
+    if parsed_date and parsed_date < date(2026, 9, 1):
+        for row in rows:
+            if row.get("item") == "施行日期":
+                row.update(status="unknown",
+                           detail="请求日期属于旧办法适用期间；旧办法规则集尚未完成官方核验，不能作确定性判断。")
+
+    # No legal rule set is currently active+verified in the registry. Until
+    # official source review and publication, legal conclusions stay provisional.
+    rows.append({"item": "法律规则来源核验", "status": "unknown",
+                 "detail": "当前 2017/2026 规则集均未完成官方来源核验和发布；本次只能提供预分析，不得给出确定性法律适用结论。"})
     return rows
 
 
@@ -120,7 +136,10 @@ def _strict_judge(facts, hits, ipc_list, text):
     unknowns = [x for x in formal if x.get("status") == "unknown"]
     not_applicable = any(x.get("status") == "na" and
                          ("第四条第二款" in x.get("item", "")) for x in formal)
-    old_law = any(x.get("item") == "施行日期" and x.get("status") == "fail" for x in formal)
+    try:
+        old_law = date.fromisoformat(str(facts.get("request_date"))) < date(2026, 9, 1)
+    except (TypeError, ValueError):
+        old_law = False
     if not_applicable:
         result.update(level="NA", verdict="不适用本办法（按相关预审/协议规则处理）")
     elif old_law:
