@@ -71,5 +71,10 @@
     "effective_from": "2027-01-01",
     "source_url": "https://www.cnipa.gov.cn/art/2026/12/29/art_75_209915.html",
     "warning": "No Locarno 16th edition mapping or design-specific classification validation has been implemented."
+  },
+  "classification_interpretation": {
+    "source_url": "https://www.cnipa.gov.cn/jact/front/mailpubdetail.do?sysid=12&transactId=490065",
+    "source_date": "2026-06-24",
+    "rule": "IPC correspondence tables support macro statistical monitoring. The same IPC code can map to multiple industry categories; do not determine statutory or industry eligibility from IPC alone. Use the classification table's keyword restrictions and substantive technical review."
   }
 }
