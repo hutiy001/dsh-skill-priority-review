@@ -69,6 +69,7 @@ class V2CoreTests(unittest.TestCase):
         result = evaluate_legal("2026-10-01", "utility_model", facts, str(registry))
         finding = next(x for x in result["findings"] if x["rule_id"] == "2026-A4-EXCLUSION-PRE")
         self.assertEqual(finding["status"], "NOT_APPLICABLE")
+        self.assertEqual(result["preliminary_status"], "NOT_APPLICABLE")
 
     def test_article_five_ground_does_not_apply_to_invalidation(self):
         registry = ROOT / "assets/priority-review/data/legal/registry.json"
@@ -109,6 +110,19 @@ class V2CoreTests(unittest.TestCase):
                     "review_status": "accepted", "supports_ground_ids": ["A5_3"]}
         result = assess_ground("A5_3", ["implementation"], [verified])
         self.assertEqual(result["status"], "SUFFICIENT")
+
+    def test_evidence_rule_requires_accepted_source_and_location(self):
+        registry = ROOT / "assets/priority-review/data/legal/registry.json"
+        facts = {"case_type": {"value": "utility_model", "verification_status": "user_confirmed"},
+                 "claimed_grounds": {"value": ["A5_2"], "verification_status": "user_confirmed"}}
+        pending = [{"evidence_id": "P1", "evidence_type": "priority_request_form",
+                    "source_document_id": "D1", "source_hash": "sha256:" + "c" * 64,
+                    "source_location": {"page": 1}, "extraction_status": "extracted",
+                    "authenticity_status": "unknown", "relevance_status": "relevant",
+                    "review_status": "pending"}]
+        result = evaluate_legal("2026-10-01", "utility_model", facts, str(registry), pending)
+        finding = next(x for x in result["findings"] if x["rule_id"] == "2026-A11-APPLICATION-DOCS")
+        self.assertEqual(finding["status"], "UNKNOWN")
 
     def test_evidence_requires_real_verified_source(self):
         pending = {"evidence_id": "E1", "evidence_type": "implementation",
@@ -154,6 +168,17 @@ class V2CoreTests(unittest.TestCase):
         self.assertFalse(result["final_legal_conclusion_allowed"])
         self.assertNotEqual(result["quality_gate"]["status"], "PASS")
         self.assertTrue(result["evaluation_id"])
+
+    def test_evaluation_id_is_stable_for_same_frozen_inputs(self):
+        from engines.evaluation_service import evaluate_case
+        case = {"case_id": "STABLE-1", "case_version": 1, "case_type": "utility_model",
+                "request_date": "2026-10-01", "claimed_grounds": ["A5_1"],
+                "ipc_codes": ["H04L9/40"], "documents": [], "facts": {}}
+        registry = ROOT / "assets/priority-review/data/legal/registry.json"
+        manifest = ROOT / "assets/priority-review/data/source-manifest.json"
+        first = evaluate_case(case, str(registry), str(manifest), [])
+        second = evaluate_case(case, str(registry), str(manifest), [])
+        self.assertEqual(first["evaluation_id"], second["evaluation_id"])
 
     def test_dataset_manifest_matches_bundled_counts(self):
         manifest = ROOT / "assets/priority-review/data/source-manifest.json"
