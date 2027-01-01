@@ -104,6 +104,16 @@ class V2CoreTests(unittest.TestCase):
         finding = next(x for x in result["findings"] if x["rule_id"] == "2026-A9-CONSENT")
         self.assertEqual(finding["status"], "NOT_APPLICABLE")
 
+    def test_2017_invalidation_consent_accepts_either_all_requesters_or_all_patentees(self):
+        registry = ROOT / "assets/priority-review/data/legal/registry.json"
+        facts = {"case_type": {"value": "invalidation", "verification_status": "user_confirmed"},
+                 "claimed_grounds": {"value": ["A4_1"], "verification_status": "user_confirmed"},
+                 "requester_role": {"value": "party", "verification_status": "user_confirmed"},
+                 "all_invalidation_requesters_consented": {"value": True, "verification_status": "user_confirmed"}}
+        result = evaluate_legal("2026-08-31", "invalidation", facts, str(registry))
+        finding = next(x for x in result["findings"] if x["rule_id"] == "2017-A5-CONSENT-INVALIDATION")
+        self.assertEqual(finding["status"], "PASS")
+
     def test_third_party_invalidation_requester_must_match_article_six_ground(self):
         registry = ROOT / "assets/priority-review/data/legal/registry.json"
         base = {"case_type": {"value": "invalidation", "verification_status": "user_confirmed"},
