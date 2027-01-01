@@ -18,6 +18,7 @@ def build_baseline(case: Dict[str, Any]) -> Dict[str, Any]:
         raise ValueError("case identity/version is required")
     snapshot = {"case_id": case["case_id"], "case_version": case["case_version"],
                 "request_date": case.get("request_date"), "case_type": case.get("case_type"),
+                "ipc_version": case.get("ipc_version", "IPC 2027.01"),
                 "applicants": case.get("applicants", []), "documents": case.get("documents", []),
                 "facts": case.get("facts", []), "ipc_codes": case.get("ipc_codes", []),
                 "claimed_grounds": case.get("claimed_grounds", []),
@@ -48,7 +49,7 @@ class CaseManager:
         version = versions.new_case_version()
         case = {"schema_version": "2.0", "case_id": case_id,
                 "case_version": version, "case_type": case_type,
-                "request_date": request_date, "applicants": [],
+                "request_date": request_date, "ipc_version": "IPC 2027.01", "applicants": [],
                 "documents": [], "facts": [], "ipc_codes": [],
                 "claimed_grounds": [], "evidence": [],
                 "required_evidence_by_ground": {}, "patent_text": "",
