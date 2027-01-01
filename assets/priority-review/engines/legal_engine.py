@@ -123,6 +123,11 @@ def _evaluate_rule(rule: Dict[str, Any], facts: Dict[str, Any],
                 "reason": "Article wording is 'generally not granted'; a positive trigger requires case-specific human review" if value is True else "no presumptive adverse trigger identified"}
 
     if kind == "conditional_consent":
+        case_type, case_state = _fact_value(facts, "case_type")
+        if case_state != "KNOWN":
+            return {"status": "UNKNOWN", "reason": "case type is unconfirmed"}
+        if rule.get("allowed_case_types") and case_type not in rule["allowed_case_types"]:
+            return {"status": "NOT_APPLICABLE", "reason": "consent rule does not apply to this case pathway"}
         grounds = _ground_list(facts)
         if rule.get("required_for_grounds") and (grounds is None or not set(grounds).intersection(rule["required_for_grounds"])):
             return {"status": "NOT_APPLICABLE", "reason": "consent rule does not apply to the selected statutory ground"}
@@ -181,6 +186,13 @@ def _evaluate_rule(rule: Dict[str, Any], facts: Dict[str, Any],
             return {"status": "UNKNOWN", "reason": "case type is unconfirmed"}
         if case_type not in rule.get("allowed_case_types", []):
             return {"status": "NOT_APPLICABLE", "reason": "recommendation clause does not apply to this case pathway"}
+        requester, requester_state = _fact_value(facts, "requester_role")
+        if case_type == "invalidation" and requester_state == "KNOWN" and requester in ("local_ip_office", "court", "arbitration_institution"):
+            return {"status": "NOT_APPLICABLE", "reason": "third-party requester pathway uses Article 11(3), not party recommendation"}
+        if rule.get("exempt_if_fact_true"):
+            exempt, exempt_state = _fact_value(facts, rule["exempt_if_fact_true"])
+            if exempt_state == "KNOWN" and exempt is True:
+                return {"status": "NOT_APPLICABLE", "reason": "statutory exception applies"}
         grounds = _ground_list(facts)
         if grounds is None:
             return {"status": "UNKNOWN", "reason": "claimed grounds are missing"}
