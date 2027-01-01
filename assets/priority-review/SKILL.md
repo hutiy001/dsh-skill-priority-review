@@ -14,7 +14,7 @@ description: 专利优先审查符合性评判。依据《专利优先审查管�
 ## 二、评判流程（照做，不要跳）
 
 **第一步：收料。** 向用户要齐这些信息，缺什么就标"待核实"，**不得用默认值代替**：
-- 案件类型（发明/实用新型/外观设计/复审/无效）、请求日、是否已作出首次处理（是否收到过实审通知书）、是否分案/是否原申请已被准予加快、是否同日又申实用新型、本程序内是否已优先审查或其他加快、是否预审合格或双边协议、申请人数量及是否全体同意、是否电子申请、是否有主管部门或省级知识产权局推荐意见、拟主张的请求理由（第几项）。
+- 案件类型（发明/实用新型/外观设计/复审/无效）、请求日、是否已进入实质审查阶段、是否已作出首次处理（是否收到过审查通知书）、是否分案/是否原申请已被准予加快、是否同日又申实用新型、本程序内是否已优先审查或其他加快、是否预审合格或双边协议、申请人数量及是否全体同意、是否电子申请、是否有主管部门或省级知识产权局推荐意见、拟主张的请求理由（第几项）。
 - 技术方案文本（申请文件正文，.docx/.pdf/.txt/.md 均可）与**著录的 IPC 分类号**（申请人自填或尚未分类要注明"待分类号确认"）。分类号宁少勿乱：不要把说明书里举例提到的分类号当作本案分类号。
 - 哪个理由就备哪份材料：第（二）项要政策文件/目录；第（三）项要实施或他人实施证据；第（四）项要向外提实审的证据；第（五）项要重大意义说明；通通另需第（一）项的三表对应。
 
@@ -24,7 +24,7 @@ adapters/strict_legacy_cli.py tables
 adapters/strict_legacy_cli.py lookup --table green|strategic|digital --code 1.1.1.2
 adapters/strict_legacy_cli.py match --case 申请文件.docx --ipc "H04L9/40,G06F9/455"
 adapters/strict_legacy_cli.py judge --case 申请文件.txt --ipc "H04L9/40" --type 发明 \
-  --first-action no --pre-review no --bilateral no --divisional no --same-day-utility no \
+  --first-action no --substantive-exam yes --pre-review no --bilateral no --divisional no --same-day-utility no \
   --already-accelerated no --applicants-count 1 --electronic yes --recommended yes \
   --grounds 1 --request-date 2026-12-01 --json out.json --md 报告.md
 ```
