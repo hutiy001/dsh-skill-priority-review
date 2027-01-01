@@ -63,7 +63,8 @@ def evaluate_case(case: Dict[str, Any], registry_path: str, manifest_path: str,
     legal = evaluate_legal(case["request_date"], case["case_type"], facts,
                            registry_path, evidence, preview=True)
     classification = evaluate_classification(case.get("ipc_codes", []),
-                                               case.get("patent_text", ""), manifest_path)
+                                               case.get("patent_text", ""), manifest_path,
+                                               case.get("ipc_version", "IPC 2027.01"))
     grounds = case.get("claimed_grounds", [])
     guides_path = Path(manifest_path).parent / "legal" / "evidence-guides.json"
     evidence_guides = json.loads(guides_path.read_text(encoding="utf-8")) if guides_path.is_file() else {"grounds": {}}
