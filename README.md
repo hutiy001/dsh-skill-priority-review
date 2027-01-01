@@ -38,7 +38,7 @@ DSH 插件入口和技能资源路径保持兼容。
 从仓库根目录执行：
 
 ```powershell
-python assets/priority-review/tools/v2_cli.py evaluate --case assets/priority-review/examples/case.v2.example.json --json out.json --md report.md
+python assets/priority-review/tools/v2_cli.py evaluate --case assets/priority-review/examples/case.v2.example.json --document application.docx --document evidence.pdf --json out.json --md report.md
 ```
 
 若证据单独存储：
