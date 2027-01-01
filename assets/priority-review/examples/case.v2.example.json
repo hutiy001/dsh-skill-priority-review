@@ -49,7 +49,7 @@
     },
     {
       "fact_id": "F-COUNT",
-      "fact_key": "right_holder_count",
+      "fact_key": "relevant_party_count",
       "value": 1,
       "verification_status": "user_confirmed",
       "extraction_method": "manual"
