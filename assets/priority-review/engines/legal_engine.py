@@ -18,7 +18,9 @@ FACT_KEYS = {
     "same_day_utility_same_invention", "already_accelerated_same_procedure",
     "clearly_no_grant_prospect", "right_holder_count",
     "all_right_holders_consented", "electronic_filing_compliant",
-    "recommended", "request_submission_date", "integrity_violation_recognized_within_one_year",
+    "recommended", "recommendation_reason_provided", "request_submission_date",
+    "relevant_party_count", "requester_role", "request_reason_provided",
+    "false_material_submitted", "integrity_violation_recognized_within_one_year",
 }
 
 
