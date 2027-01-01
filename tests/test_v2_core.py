@@ -119,7 +119,12 @@ class V2CoreTests(unittest.TestCase):
                     "source_document_id": "D1", "source_hash": "sha256:" + "c" * 64,
                     "source_location": {"page": 1}, "extraction_status": "extracted",
                     "authenticity_status": "unknown", "relevance_status": "relevant",
-                    "review_status": "pending"}]
+                    "review_status": "pending"},
+                   {"evidence_id": "P2", "evidence_type": "ground_supporting_material",
+                    "source_document_id": "D2", "source_hash": "sha256:" + "d" * 64,
+                    "source_location": {"page": 2}, "extraction_status": "extracted",
+                    "authenticity_status": "verified", "relevance_status": "relevant",
+                    "review_status": "accepted"}]
         result = evaluate_legal("2026-10-01", "utility_model", facts, str(registry), pending)
         finding = next(x for x in result["findings"] if x["rule_id"] == "2026-A11-APPLICATION-DOCS")
         self.assertEqual(finding["status"], "UNKNOWN")
