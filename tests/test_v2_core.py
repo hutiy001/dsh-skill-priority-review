@@ -413,6 +413,32 @@ class V2CoreTests(unittest.TestCase):
             with self.assertRaises(RepositoryError):
                 repo.put_immutable("../outside", "CASE-2", {})
 
+    def test_unicode_and_space_object_ids_are_safe_and_reversible(self):
+        with tempfile.TemporaryDirectory() as temp:
+            repo = JsonRepository(temp)
+            case_id = "中国 专利案件 2027 / A"
+            # Path separators must be rejected rather than encoded.
+            with self.assertRaises(RepositoryError):
+                repo.put_immutable("cases", case_id, {"case_id": case_id})
+            safe_case_id = "中国 专利案件 2027 A"
+            repo.put_immutable("cases", safe_case_id, {"case_id": safe_case_id})
+            self.assertEqual(repo.get("cases", safe_case_id)["case_id"], safe_case_id)
+            wf1 = CaseWorkflow(safe_case_id, repository=repo)
+            wf1.transition("DOCUMENT_INGESTION", "tester", "开始导入")
+            # A newly instantiated workflow on the same case must not collide.
+            wf2 = CaseWorkflow(safe_case_id, repository=repo)
+            wf2.transition("DOCUMENT_INGESTION", "tester", "重新导入")
+            self.assertEqual(repo.count_objects("workflow-events"), 2)
+
+    def test_workflow_event_metadata_is_bounded_and_single_line(self):
+        with tempfile.TemporaryDirectory() as temp:
+            repo = JsonRepository(temp)
+            wf = CaseWorkflow("LOG-BOUND", repository=repo)
+            long_reason = "未公开权利要求全文：" + "A" * 1000 + "\nsecret-line"
+            event = wf.transition("DOCUMENT_INGESTION", "actor", long_reason)
+            self.assertLessEqual(len(event["reason"]), 200)
+            self.assertNotIn("\n", event["reason"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -3,6 +3,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import datetime, timezone
+import hashlib
+import re
 from typing import Dict, List, Optional, Any
 
 
@@ -29,6 +31,15 @@ class InvalidTransition(ValueError):
     pass
 
 
+_SAFE_CASE_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
+
+
+def _event_prefix(case_id: str) -> str:
+    if _SAFE_CASE_ID.fullmatch(case_id) and ".." not in case_id and not case_id.endswith("."):
+        return case_id
+    return "u-" + hashlib.sha256(case_id.encode("utf-8")).hexdigest()[:32]
+
+
 @dataclass
 class CaseWorkflow:
     case_id: str
@@ -43,11 +54,17 @@ class CaseWorkflow:
     def transition(self, target: str, actor: str, reason: str) -> Dict[str, str]:
         if target not in TRANSITIONS.get(self.state, set()):
             raise InvalidTransition(f"transition not allowed: {self.state} -> {target}")
+        # Keep short, single-line operational metadata only; never log full patent text.
+        safe_actor = "".join(ch for ch in str(actor) if ch not in "\r\n\t")[:64]
+        safe_reason = "".join(ch for ch in str(reason) if ch not in "\r\n\t")[:200]
         event = {"case_id": self.case_id, "from_state": self.state,
-                 "to_state": target, "actor": actor, "reason": reason,
+                 "to_state": target, "actor": safe_actor, "reason": safe_reason,
                  "timestamp": datetime.now(timezone.utc).isoformat()}
         if self.repository is not None:
-            event_id = f"{self.case_id}-{len(self.events) + 1:06d}"
+            prefix = _event_prefix(self.case_id)
+            existing = (self.repository.count_objects("workflow-events", prefix + "-")
+                        if hasattr(self.repository, "count_objects") else 0)
+            event_id = f"{prefix}-{existing + len(self.events) + 1:06d}"
             self.repository.put_immutable("workflow-events", event_id, event)
         self.events.append(event)
         self.state = target
