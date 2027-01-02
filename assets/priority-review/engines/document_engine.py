@@ -34,7 +34,8 @@ def parse_document(file_path: str) -> Dict[str, Any]:
     pages: List[Dict[str, Any]] = []
     warnings: List[str] = []
     if suffix in (".txt", ".md"):
-        text = raw.decode("utf-8", errors="replace")
+        # utf-8-sig strips a leading BOM so paragraph/hash comparisons stay clean.
+        text = raw.decode("utf-8-sig", errors="replace")
         pages = [{"page": 1, "text": text}]
     elif suffix == ".docx":
         try:
@@ -44,50 +45,72 @@ def parse_document(file_path: str) -> Dict[str, Any]:
                     raise DocumentError("DOCX contains too many archive members")
                 if sum(item.file_size for item in members) > MAX_UNCOMPRESSED_DOCX_BYTES:
                     raise DocumentError("DOCX uncompressed content exceeds safety limit")
-        except zipfile.BadZipFile as exc:
+        except DocumentError:
+            raise
+        except (zipfile.BadZipFile, OSError) as exc:
             raise DocumentError("invalid DOCX archive") from exc
         try:
             from docx import Document
         except ImportError as exc:
             raise DocumentError("DOCX parser unavailable; install optional python-docx dependency") from exc
-        document = Document(str(path))
-        paragraphs = [{"paragraph": i + 1, "text": p.text}
-                      for i, p in enumerate(document.paragraphs) if p.text.strip()]
-        tables = []
-        for ti, table in enumerate(document.tables, 1):
-            for ri, row in enumerate(table.rows, 1):
-                tables.append({"table": ti, "row": ri, "cells": [cell.text for cell in row.cells]})
+        try:
+            document = Document(str(path))
+            paragraphs = [{"paragraph": i + 1, "text": p.text}
+                          for i, p in enumerate(document.paragraphs) if p.text.strip()]
+            tables = []
+            for ti, table in enumerate(document.tables, 1):
+                for ri, row in enumerate(table.rows, 1):
+                    tables.append({"table": ti, "row": ri, "cells": [cell.text for cell in row.cells]})
+        except Exception as exc:
+            # Do not surface parser exception text: it may contain unredacted
+            # patent content or applicant identifiers from malicious documents.
+            raise DocumentError("invalid or corrupted DOCX content") from exc
         # Tables often contain claim charts, parameter lists and applicant
         # metadata. Keep them in extracted text as well as structured locators;
         # omitting them would silently discard material relevant to review.
         table_text = [
-            "\\t".join(cell for cell in row["cells"] if cell)
+            "\t".join(cell for cell in row["cells"] if cell)
             for row in tables
         ]
-        text = "\\n".join(
+        text = "\n".join(
             part for part in
-            ["\\n".join(item["text"] for item in paragraphs),
-             "\\n".join(table_text)]
+            ["\n".join(item["text"] for item in paragraphs),
+             "\n".join(table_text)]
             if part
         )
         pages = [{"page": None, "paragraphs": paragraphs, "tables": tables}]
     else:
         try:
-            import fitz
+            try:
+                import pymupdf as fitz
+            except ImportError:
+                import fitz
         except ImportError as exc:
             raise DocumentError("PDF parser unavailable; install optional PyMuPDF dependency") from exc
         pages = []
-        with fitz.open(stream=raw, filetype="pdf") as pdf:
+        try:
+            pdf = fitz.open(stream=raw, filetype="pdf")
+        except Exception as exc:
+            raise DocumentError("invalid or encrypted PDF document") from exc
+        with pdf:
             if pdf.page_count > MAX_PDF_PAGES:
                 raise DocumentError("PDF exceeds 5000-page ingestion limit")
             for index, page in enumerate(pdf, 1):
-                pages.append({"page": index, "text": page.get_text("text")})
+                try:
+                    page_text = page.get_text("text")
+                except Exception:
+                    page_text = ""
+                    warnings.append(
+                        f"PDF page {index} could not be extracted; treated as empty (OCR not performed)."
+                    )
+                pages.append({"page": index, "text": page_text})
         text = "\n".join(item["text"] for item in pages)
         if not text.strip():
-            warnings.append("PDF contains no extractable text; OCR is not performed by this adapter.")
+            warnings.append("PDF contains no extractable text; OCR is not performed by this adapter; "
+                            "empty text must not be interpreted as absence of relevant content.")
     if len(text) > MAX_EXTRACTED_CHARS:
         raise DocumentError("extracted document text exceeds 20 million character limit")
     return {"document_id": digest.split(":", 1)[1][:16], "file_name": path.name,
             "media_type": suffix[1:], "size_bytes": size, "source_hash": digest,
             "text": text, "pages": pages, "warnings": warnings,
-            "parser": "document_engine", "parser_version": "2.0.0-alpha.1"}
+            "parser": "document_engine", "parser_version": "2.0.0-alpha.2"}
