@@ -297,6 +297,28 @@ class V2CoreTests(unittest.TestCase):
             self.assertEqual(second["created_at"], first["created_at"])
             self.assertEqual(len(list((Path(temp) / "evaluations").glob("*.json"))), 1)
 
+    def test_markdown_report_is_traceable_to_rules_baseline_and_escapes_pipes(self):
+        from engines.evaluation_service import evaluate_case
+        from engines.report_engine import render_json, render_markdown
+        case = {"case_id": "REPORT-1", "case_version": 1, "case_type": "utility_model",
+                "request_date": "2026-10-01", "claimed_grounds": ["A5_1"],
+                "ipc_codes": ["H04L9/40"], "documents": [], "facts": {}}
+        registry = ROOT / "assets/priority-review/data/legal/registry.json"
+        manifest = ROOT / "assets/priority-review/data/source-manifest.json"
+        with tempfile.TemporaryDirectory() as temp:
+            repository = JsonRepository(temp)
+            snapshot = evaluate_case(case, str(registry), str(manifest), [], repository)
+        report = render_markdown(snapshot)
+        self.assertIn("规则ID | 条款", report)
+        self.assertIn("输入基线ID", report)
+        self.assertIn(snapshot["legal"]["rule_set_id"], report)
+        for finding in snapshot["legal"]["findings"]:
+            self.assertIn(finding["rule_id"], report)
+        self.assertEqual(json.loads(render_json(snapshot)), snapshot)
+        escaped = render_markdown({"case_id": "A|B", "legal": {"findings": [],
+                                   "rule_set_id": "R|1"}, "evidence": [], "quality_gate": {"gates": []}})
+        self.assertIn("R\\|1", escaped)
+
     def test_classification_does_not_cross_match_historical_ipc_editions(self):
         from engines.classification_engine import evaluate as evaluate_classification
         manifest = ROOT / "assets/priority-review/data/source-manifest.json"
