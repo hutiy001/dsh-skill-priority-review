@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Canonical official classification row",
+  "type": "object",
+  "required": [
+    "row_id",
+    "table_id",
+    "code",
+    "name",
+    "ipc_expression",
+    "source_locator"
+  ],
+  "properties": {
+    "row_id": {
+      "type": "string"
+    },
+    "table_id": {
+      "enum": [
+        "green",
+        "strategic",
+        "digital"
+      ]
+    },
+    "code": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "ipc_expression": {
+      "type": "string"
+    },
+    "keywords": {
+      "type": "string"
+    },
+    "source_locator": {
+      "type": "object",
+      "required": [
+        "page"
+      ],
+      "properties": {
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "paragraph": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "table": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "row": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  }
+}

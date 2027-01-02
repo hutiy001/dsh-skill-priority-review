@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0",
+  "purpose": "Non-exhaustive evidence preparation guide for casework. These are practical evidence categories, not exhaustive statutory requirements or a substitute for legal review.",
+  "source_basis": [
+    "CNIPA-85-ART-5",
+    "CNIPA-85-ART-6",
+    "CNIPA-85-ART-11",
+    "CNIPA-76-ART-3",
+    "CNIPA-76-ART-4",
+    "CNIPA-76-ART-8"
+  ],
+  "grounds": {
+    "A5_1": {
+      "suggested_types": [
+        "technical_description",
+        "classification_reference"
+      ],
+      "note": "技术实质、产业/关键技术对应关系；分类参照仅作统计线索。"
+    },
+    "A5_2": {
+      "suggested_types": [
+        "industrial_policy"
+      ],
+      "note": "省级或设区市政府重点鼓励产业的现行政策、目录及适用范围说明。"
+    },
+    "A5_3": {
+      "suggested_types": [
+        "implementation_evidence"
+      ],
+      "note": "产品销售/交付、生产记录、实施准备合同、设备采购、试产记录或他人实施证据。"
+    },
+    "A5_4": {
+      "suggested_types": [
+        "cn_first_filing",
+        "foreign_filing",
+        "foreign_substantive_exam_request"
+      ],
+      "note": "中国首次申请文件、相同主题比对、境外申请及境外实质审查请求/受理凭证。"
+    },
+    "A5_5": {
+      "suggested_types": [
+        "public_interest_material"
+      ],
+      "note": "国家利益或公共利益重大意义的事实材料、影响范围和因果说明。"
+    },
+    "A6_1": {
+      "suggested_types": [
+        "infringement_dispute_material",
+        "administrative_or_court_filing"
+      ],
+      "note": "侵权纠纷材料及已向地方知识产权局请求处理或向法院起诉的凭证。"
+    },
+    "A6_2": {
+      "suggested_types": [
+        "cnipa_adjudication_or_mediation_request"
+      ],
+      "note": "向国家知识产权局提出相关行政裁决或调解的受理/提交凭证。"
+    },
+    "A6_3": {
+      "suggested_types": [
+        "arbitration_request"
+      ],
+      "note": "实施许可合同纠纷及已向仲裁机构请求仲裁的凭证。"
+    },
+    "A6_4": {
+      "suggested_types": [
+        "public_interest_material"
+      ],
+      "note": "国家利益或公共利益重大意义的事实材料及说明。"
+    },
+    "A3_1": {
+      "suggested_types": [
+        "industrial_policy",
+        "technical_description"
+      ],
+      "note": "旧办法国家重点发展产业对应依据。"
+    },
+    "A3_2": {
+      "suggested_types": [
+        "industrial_policy"
+      ],
+      "note": "旧办法地方重点鼓励产业政策文件。"
+    },
+    "A3_3": {
+      "suggested_types": [
+        "technology_update_evidence"
+      ],
+      "note": "互联网/大数据/云计算领域及技术或产品更新速度快的事实材料。"
+    },
+    "A3_4": {
+      "suggested_types": [
+        "implementation_evidence"
+      ],
+      "note": "实施准备、已实施或他人实施的证明。"
+    },
+    "A3_5": {
+      "suggested_types": [
+        "cn_first_filing",
+        "foreign_filing"
+      ],
+      "note": "相同主题中国首次申请及境外申请材料。"
+    },
+    "A3_6": {
+      "suggested_types": [
+        "public_interest_material"
+      ],
+      "note": "国家利益或公共利益重大意义材料。"
+    },
+    "A4_1": {
+      "suggested_types": [
+        "infringement_dispute_material",
+        "administrative_or_court_filing",
+        "arbitration_request"
+      ],
+      "note": "旧办法无效案件侵权纠纷及处理/起诉/仲裁调解材料。"
+    },
+    "A4_2": {
+      "suggested_types": [
+        "public_interest_material"
+      ],
+      "note": "旧办法无效案件国家利益或公共利益重大意义材料。"
+    }
+  }
+}

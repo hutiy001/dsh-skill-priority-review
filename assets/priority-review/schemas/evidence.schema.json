@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Priority Review Evidence",
+  "type": "object",
+  "required": [
+    "evidence_id",
+    "evidence_type",
+    "source_document_id",
+    "source_hash",
+    "claim",
+    "extraction_status",
+    "authenticity_status",
+    "relevance_status",
+    "review_status"
+  ],
+  "properties": {
+    "evidence_id": {
+      "type": "string"
+    },
+    "evidence_type": {
+      "type": "string"
+    },
+    "source_document_id": {
+      "type": "string"
+    },
+    "source_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "claim": {
+      "type": "string"
+    },
+    "source_location": {
+      "type": "object"
+    },
+    "extraction_status": {
+      "enum": [
+        "extracted",
+        "failed",
+        "needs_review"
+      ]
+    },
+    "authenticity_status": {
+      "enum": [
+        "unknown",
+        "verified",
+        "disputed"
+      ]
+    },
+    "relevance_status": {
+      "enum": [
+        "unassessed",
+        "relevant",
+        "partially_relevant",
+        "irrelevant"
+      ]
+    },
+    "review_status": {
+      "enum": [
+        "pending",
+        "accepted",
+        "rejected"
+      ]
+    },
+    "supports_ground_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

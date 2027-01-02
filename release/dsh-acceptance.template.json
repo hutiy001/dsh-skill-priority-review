@@ -1,0 +1,76 @@
+{
+  "template_version": "1.0",
+  "tested_commit_sha": "",
+  "environment": {
+    "dsh_version": "",
+    "os": "",
+    "python_version": "",
+    "plugin_manager_version": ""
+  },
+  "tests": [
+    {
+      "id": "DSH-01",
+      "name": "Clean bundle installation and skill discovery",
+      "status": "NOT_RUN",
+      "evidence": ""
+    },
+    {
+      "id": "DSH-02",
+      "name": "Installed resource path resolution",
+      "status": "NOT_RUN",
+      "evidence": ""
+    },
+    {
+      "id": "DSH-03",
+      "name": "Legacy CLI tables/lookup/match/judge",
+      "status": "NOT_RUN",
+      "evidence": ""
+    },
+    {
+      "id": "DSH-04",
+      "name": "V2 freeze/evaluate/report with TXT",
+      "status": "NOT_RUN",
+      "evidence": ""
+    },
+    {
+      "id": "DSH-05",
+      "name": "DOCX table extraction and Chinese content",
+      "status": "NOT_RUN",
+      "evidence": ""
+    },
+    {
+      "id": "DSH-06",
+      "name": "PDF text extraction and scanned-PDF OCR warning",
+      "status": "NOT_RUN",
+      "evidence": ""
+    },
+    {
+      "id": "DSH-07",
+      "name": "Offline run and no outbound patent-data transfer",
+      "status": "NOT_RUN",
+      "evidence": ""
+    },
+    {
+      "id": "DSH-08",
+      "name": "Unicode/spaces/large/corrupt file handling",
+      "status": "NOT_RUN",
+      "evidence": ""
+    },
+    {
+      "id": "DSH-09",
+      "name": "Baseline tamper detection and immutable revision",
+      "status": "NOT_RUN",
+      "evidence": ""
+    },
+    {
+      "id": "DSH-10",
+      "name": "Reinstall/upgrade/rollback",
+      "status": "NOT_RUN",
+      "evidence": ""
+    }
+  ],
+  "reviewer": "",
+  "tested_at": "",
+  "redacted_logs_reference": "",
+  "overall_status": "NOT_RUN"
+}

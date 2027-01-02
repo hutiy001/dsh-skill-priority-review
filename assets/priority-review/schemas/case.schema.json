@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Priority Review Case",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "case_id",
+    "case_version",
+    "case_type",
+    "request_date",
+    "status"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.0"
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "case_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "case_type": {
+      "enum": [
+        "invention",
+        "utility_model",
+        "design",
+        "reexamination",
+        "invalidation"
+      ]
+    },
+    "request_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Priority-review request submission date; controls transitional rule selection."
+    },
+    "applicants": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "facts": {
+      "oneOf": [
+        {
+          "type": "array",
+          "items": {
+            "$ref": "facts.schema.json"
+          }
+        },
+        {
+          "type": "object"
+        }
+      ]
+    },
+    "ipc_codes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "claimed_grounds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "evidence.schema.json"
+      }
+    },
+    "required_evidence_by_ground": {
+      "type": "object"
+    },
+    "patent_text": {
+      "type": "string"
+    },
+    "input_baseline_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "type": "string"
+    },
+    "ipc_version": {
+      "type": "string",
+      "default": "IPC 2027.01",
+      "description": "Edition of the IPC codes supplied in ipc_codes; never infer from request date."
+    }
+  }
+}

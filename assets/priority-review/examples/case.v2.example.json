@@ -1,0 +1,91 @@
+{
+  "schema_version": "2.0",
+  "case_id": "CASE-EXAMPLE-001",
+  "case_version": 1,
+  "case_type": "invention",
+  "request_date": "2027-01-01",
+  "status": "CREATED",
+  "applicants": [
+    {
+      "name": "示例申请人"
+    }
+  ],
+  "documents": [],
+  "facts": [
+    {
+      "fact_id": "F-CASE-TYPE",
+      "fact_key": "case_type",
+      "value": "invention",
+      "verification_status": "user_confirmed",
+      "extraction_method": "manual"
+    },
+    {
+      "fact_id": "F-STAGE",
+      "fact_key": "substantive_exam",
+      "value": true,
+      "verification_status": "user_confirmed",
+      "extraction_method": "manual"
+    },
+    {
+      "fact_id": "F-FIRST",
+      "fact_key": "first_action_issued",
+      "value": false,
+      "verification_status": "user_confirmed",
+      "extraction_method": "manual"
+    },
+    {
+      "fact_id": "F-PRE",
+      "fact_key": "pre_review_fast_track",
+      "value": false,
+      "verification_status": "user_confirmed",
+      "extraction_method": "manual"
+    },
+    {
+      "fact_id": "F-BILATERAL",
+      "fact_key": "bilateral_multilateral_track",
+      "value": false,
+      "verification_status": "user_confirmed",
+      "extraction_method": "manual"
+    },
+    {
+      "fact_id": "F-COUNT",
+      "fact_key": "relevant_party_count",
+      "value": 1,
+      "verification_status": "user_confirmed",
+      "extraction_method": "manual"
+    },
+    {
+      "fact_id": "F-AGREE",
+      "fact_key": "all_right_holders_consented",
+      "value": true,
+      "verification_status": "user_confirmed",
+      "extraction_method": "manual"
+    },
+    {
+      "fact_id": "F-EFILE",
+      "fact_key": "electronic_filing_compliant",
+      "value": true,
+      "verification_status": "user_confirmed",
+      "extraction_method": "manual"
+    },
+    {
+      "fact_id": "F-REC",
+      "fact_key": "recommended",
+      "value": true,
+      "verification_status": "user_confirmed",
+      "extraction_method": "manual"
+    }
+  ],
+  "ipc_codes": [
+    "H04L9/40"
+  ],
+  "claimed_grounds": [
+    "A5_1"
+  ],
+  "evidence": [],
+  "required_evidence_by_ground": {
+    "A5_1": []
+  },
+  "input_baseline_id": null,
+  "ipc_version": "IPC 2027.01"
+}

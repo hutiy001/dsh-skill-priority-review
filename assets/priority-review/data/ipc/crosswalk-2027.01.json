@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "target_version": "IPC 2027.01",
+  "status": "pending_import_and_review",
+  "source_urls": [
+    "https://www.cnipa.gov.cn/art/2026/12/29/art_3161_209926.html",
+    "https://www.cnipa.gov.cn/art/2026/12/29/art_3161_209927.html"
+  ],
+  "mappings": [],
+  "limitations": [
+    "Official 2027.01 concordance is published but has not been imported or reviewed.",
+    "The official 2027.01 table maps the immediately previous edition; older bundled tables require a verified chain of historical concordances.",
+    "Do not infer a mapping when a source code has no explicit reviewed mapping."
+  ]
+}
