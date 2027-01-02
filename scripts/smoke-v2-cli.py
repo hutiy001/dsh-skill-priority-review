@@ -47,4 +47,13 @@ with tempfile.TemporaryDirectory() as temp:
     assert snapshot["quality_gate"]["gates"][0]["status"] == "PASS"
     assert snapshot["quality_gate"]["gates"][1]["status"] == "PASS"
     assert "辅助评估报告" in report
+
+    # Deterministic re-evaluation of the same frozen baseline must be idempotent.
+    repeat = subprocess.run(evaluate_command, cwd=str(ROOT), text=True, capture_output=True)
+    if repeat.returncode != 0:
+        print(repeat.stdout)
+        print(repeat.stderr, file=sys.stderr)
+        raise SystemExit(repeat.returncode)
+    assert json.loads(json_out.read_text(encoding="utf-8")) == snapshot
+    assert md_out.read_text(encoding="utf-8") == report
     print("V2 CLI FREEZE + EVALUATE SMOKE TEST: PASS")

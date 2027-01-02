@@ -282,6 +282,21 @@ class V2CoreTests(unittest.TestCase):
         second = evaluate_case(case, str(registry), str(manifest), [])
         self.assertEqual(first["evaluation_id"], second["evaluation_id"])
 
+    def test_repeated_evaluation_with_repository_is_idempotent(self):
+        from engines.evaluation_service import evaluate_case
+        case = {"case_id": "IDEMPOTENT-1", "case_version": 1, "case_type": "utility_model",
+                "request_date": "2026-10-01", "claimed_grounds": ["A5_1"],
+                "ipc_codes": ["H04L9/40"], "documents": [], "facts": {}}
+        registry = ROOT / "assets/priority-review/data/legal/registry.json"
+        manifest = ROOT / "assets/priority-review/data/source-manifest.json"
+        with tempfile.TemporaryDirectory() as temp:
+            repository = JsonRepository(temp)
+            first = evaluate_case(case, str(registry), str(manifest), [], repository)
+            second = evaluate_case(case, str(registry), str(manifest), [], repository)
+            self.assertEqual(second, first)
+            self.assertEqual(second["created_at"], first["created_at"])
+            self.assertEqual(len(list((Path(temp) / "evaluations").glob("*.json"))), 1)
+
     def test_classification_does_not_cross_match_historical_ipc_editions(self):
         from engines.classification_engine import evaluate as evaluate_classification
         manifest = ROOT / "assets/priority-review/data/source-manifest.json"

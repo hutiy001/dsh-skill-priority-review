@@ -12,7 +12,7 @@ from engines.classification_engine import evaluate as evaluate_classification
 from engines.evidence_engine import assess_ground
 from engines.arbitration_engine import arbitrate
 from quality.quality_gate import evaluate_gates
-from storage.json_repository import JsonRepository
+from storage.json_repository import JsonRepository, RepositoryError
 
 
 def _facts_map(case: Dict[str, Any]) -> Dict[str, Any]:
@@ -147,6 +147,27 @@ def evaluate_case(case: Dict[str, Any], registry_path: str, manifest_path: str,
             "Human review is required for technical merits, innovation value, transfer prospects and evidence sufficiency.",
         ],
     }
-    if repository is not None:
-        repository.put_immutable("evaluations", snapshot["evaluation_id"], snapshot)
-    return snapshot
+    if repository is None:
+        return snapshot
+    return _persist_evaluation(repository, snapshot)
+
+
+def _persist_evaluation(repository: JsonRepository, snapshot: Dict[str, Any]) -> Dict[str, Any]:
+    """Idempotent immutable persistence for deterministic re-evaluation.
+
+    ``evaluation_id`` is a content hash of the deterministic payload, so a
+    repeated evaluation of the same frozen baseline must return the stored
+    record (including its original ``created_at``) instead of crashing on the
+    immutable write. A hash collision with different content is a hard error.
+    """
+    evaluation_id = snapshot["evaluation_id"]
+    try:
+        repository.put_immutable("evaluations", evaluation_id, snapshot)
+        return snapshot
+    except RepositoryError:
+        pass
+    stored = repository.get("evaluations", evaluation_id)
+    deterministic_fields = set(snapshot) - {"created_at"}
+    if any(stored.get(key) != snapshot.get(key) for key in deterministic_fields):
+        raise ValueError("evaluation id collision: stored snapshot differs from computed result")
+    return stored
