@@ -41,10 +41,16 @@ python assets/priority-review/tools/v2_cli.py evaluate `
 若有独立证据清单：
 
 ```powershell
-python assets/priority-review/tools/v2_cli.py evaluate `
+python assets/priority-review/tools/v2_cli.py freeze `
   --case case.json --evidence evidence.json `
+  --store .\\priority-review-private --case-out case.frozen.json
+
+python assets/priority-review/tools/v2_cli.py evaluate `
+  --case case.frozen.json --store .\\priority-review-private `
   --json out.json --md report.md
 ```
+
+`evaluate` 只消费冻结后的 `case.frozen.json`，不接受 `--evidence`：任何新增证据都必须通过 `freeze` 生成新的基线/修订，避免评估期绕过基线校验。
 
 案件结构参考 `examples/case.v2.example.json`，证据结构参考 `examples/evidence.v2.example.json`。事实必须使用 `{value, verification_status}` 对象；可用于规则判断的状态仅限 `user_confirmed` 或 `reviewer_verified`。未核实事实保持 UNKNOWN，不得填默认值。
 
